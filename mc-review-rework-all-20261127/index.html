@@ -63,6 +63,7 @@ code{font-size:12px;word-break:break-all}
 <h1>🎸 返工复核汇总 <span class="hl">205辆</span></h1>
 <p>用法：三批返工（一批 132、二批 70、二轮 3）汇总在一页，按 1–205 顺序重排，每卡同时标原批次＋原号码。每辆只看返工后图，点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可<b>跳转到号码</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。11 辆无修后图/未返工的车放的是现状图，卡片已标“未返工”。</p>
 <p class="stat">返工汇总：共 <b>205</b> 辆 · ✅ 已推 <b>195</b> · ⚠️ 未返工 <b>10</b> · index <b>687</b>（2026-11-29）</p>
+<p>🆕 2026-11-29 nipporitoneri-330 从零重建（MC 22:27 指令，2 个 commit：car1 <code>bfc3a78</code>、car2 <code>9c12841</code>，models-pipeline HEAD <code>9c12841</code>）：侧面修正 4 扇半宽门 → 每侧 2 扇全宽门（图纸半幅证据）；两车司机脸与 live 逐字节一致；玻璃 57%＋裙板 X 盒 UV 各向异性未动（待 MC 定）。汇总页已推总数不变（195），因 330 此前已在已推之列。</p>
 <p>🆕 2026-11-29 套件建模批（23 辆）：7 辆新推（16 个 commit：105 <code>1d4d80b</code>、bec819 <code>f7c409c</code>／<code>4f85036</code>、sendai-sub-3000 <code>1a02af2</code>／<code>74db949</code>／<code>7c9db57</code>、yokohamasub-10000 <code>190a989</code>／<code>5681e72</code>、nagoyasub-2000 <code>f1fb655</code>／<code>4ac0998</code>／<code>da67a10</code>／<code>e54e995</code>、783 <code>126455c</code>／<code>cf69481</code>、e253 <code>210540d</code>／<code>835a4cf</code>）＋11 辆像素核实合规不推；另 3 辆（183／251／8500）模型未动、只因页图渲染器 bug 重渲（H1 渲染器背面剔除反／flipY 反／fy 公式反，端面图曾呈内部隧道假象）。已推总数不变（195），因 5 辆新推车以前批次已推过。</p>
 <p>🆕 2026-11-28 司机端全部重做（24 辆）：8 辆已推（11 个 commit）＋16 辆 live 合规无新推；#46 jr-kyusyu-783 由未返工改为已推，已推总数 194→195、未返工 11→10；#27 jr-east-251、#124 nagoyasub-7000 由 live 合规改为已推（此前已有提交在链内，计数不变）。</p>
 <p>🆕 2026-11-28 司机端返工：29 辆卡片已刷新（18 已推＋10 live 合规无新推＋1 辆 #46 jr-kyusyu-783 停下未推）；#5 fujikyu-8500 由未返工改为已推，#46 由已推改为未返工，已推总数仍 194、未返工仍 11。8 辆通过的车见 <a href="https://ooep.github.io/jr3d-audit/mc-review-rework5-20261127/">第五轮司机端返工复核页（29 辆）</a>页头。</p>
@@ -2251,15 +2252,15 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-132" data-num="132" data-slug="nipporitoneri-330" data-orig="第一批 #374" data-pushed="pushed">
   <div class="chead"><span class="num">#132</span> <span class="orig">第一批 #374</span> <span class="slug">nipporitoneri-330</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">贴图颠倒（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>R4 逐行填充把风挡两侧填成黑色，风挡读起来仍是 62% 灰玻璃＋两侧黑板——看起来被“浓缩”了；X 盒（联挂器）位置错，在脸纹理 y1.39–1.57，约高出 1 m；裙板黑得太多（上 37% 浅灰＋下 63% 纯黑，实车保险杠只占底部约 36%）。<br><b>修法：</b>司机端全部重做批：合规不推：live 脸 ＝ G4 TL 件均匀 7.697× 重建（md5 一致）；渲染目检风挡／5 灯／银杏标／绿粉条／裙板 X 盒均在位；TL 件 NCC 失真是窗口白边所致。<br><b>像素证据：</b>live 脸与 G4 TL 件 md5 一致；端面目检 5 灯＋银杏标＋绿粉条＋裙板 X 盒均在位。<br><b>提交：</b>合规无新推（末触 <code>45ff6e9</code>）</div>
+  <div class="cinfo"><b>根因：</b>R4 逐行填充把风挡两侧填成黑色，风挡读起来仍是 62% 灰玻璃＋两侧黑板——看起来被“浓缩”了；X 盒（联挂器）位置错，在脸纹理 y1.39–1.57，约高出 1 m；裙板黑得太多（上 37% 浅灰＋下 63% 纯黑，实车保险杠只占底部约 36%）。<br><b>修法：</b>从零重建（2026-11-29，MC 22:27 指令）：不复用现有模型，按套件页从零新建 2 辆编组；侧面改取图纸半幅重建，每侧恢复 2 扇全宽门（live 整板拉满致每侧 4 扇半宽门，门宽约 0.65 m vs 实车约 1.3 m；图纸半幅与立面逐门核对一致）；两车司机脸与 live 逐字节一致（car1 front、car2 end1，MAE 0.00、NCC 1.0000）；前批末触 <code>45ff6e9</code>。<br><b>像素证据：</b>同机位渲染 MAE vs live：侧面 51.73（有意修正）、斜视角 2.818、端面 0.055（脸相同）；GLB car1 2,351,672 B（blob <code>bbc6afc</code>…）、car2 2,349,648 B（blob <code>4a02fb4</code>…）；consist.json 与 live 逐字节一致；index 687 不变。<br><b>提交：</b><code>bfc3a78</code>＋<code>9c12841</code>（car1＋car2 从零重建，已推）</div>
   <div class="warnline">⚠️ 待 MC 定：玻璃按图纸 57%（实车约 82%）；裙板 UV 各向异性致 X 盒物理高度 0.21 m vs 图纸 0.26 m。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_h25_1.png" alt="nipporitoneri-330 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_h25_2.png" alt="nipporitoneri-330 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_h25_3.png" alt="nipporitoneri-330 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_330_1.png" alt="nipporitoneri-330 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_330_2.png" alt="nipporitoneri-330 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 侧面（每侧 2 扇全宽门）</div><img loading="lazy" src="../mc-review-rework5-20261127/img/nipporitoneri-330_330_3.png" alt="nipporitoneri-330 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>

@@ -53,8 +53,8 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <body>
 <header>
 <h1>🎸 第五轮司机端返工复核 <span class="hl">24辆</span></h1>
-<p>用法：MC 2026-11-28 16:25 复核第五轮 37 辆：8 辆通过、29 辆未审；18:09 再复核这 29 辆：4 辆通过、25 辆未审；19:48 MC 指令 25 辆的头全部重做，20:10 #30 jr-east-485 通过毕业，本批剩 24 辆；2026-11-29 01:57 MC 指令按 23 辆套件页再做一遍。本页只放这 24 辆的司机端重做后图（斜视角＋两端端面），号码为<b>汇总页号（#5–#201，不连续）</b>，每卡同时标原批次＋原号码。每辆只看修后图，不放修前／对比图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可<b>跳转到汇总页号码</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。11 辆合规无新推的车放的是 live 现状图，卡片已标“live 合规”。</p>
-<p class="stat">共 <b>24</b> 辆 · ✅ 已推 <b>13</b> · ✅ live 合规无新推 <b>11</b> · index <b>687</b> 个模型（models-pipeline <b>835a4cf</b>，2026-11-29）</p>
+<p>用法：MC 2026-11-28 16:25 复核第五轮 37 辆：8 辆通过、29 辆未审；18:09 再复核这 29 辆：4 辆通过、25 辆未审；19:48 MC 指令 25 辆的头全部重做，20:10 #30 jr-east-485 通过毕业，本批剩 24 辆；2026-11-29 01:57 MC 指令按 23 辆套件页再做一遍。本页只放这 24 辆的司机端重做后图（斜视角＋两端端面；#132 nipporitoneri-330 第三张为侧面取证图），号码为<b>汇总页号（#5–#201，不连续）</b>，每卡同时标原批次＋原号码。每辆只看修后图，不放修前／对比图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可<b>跳转到汇总页号码</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。10 辆合规无新推的车放的是 live 现状图，卡片已标“live 合规”。</p>
+<p class="stat">共 <b>24</b> 辆 · ✅ 已推 <b>14</b> · ✅ live 合规无新推 <b>10</b> · index <b>687</b> 个模型（models-pipeline <b>9c12841</b>，2026-11-29）</p>
 <p>已通过的 8 辆（只在下方文字里，不出卡）：</p>
 <ul>
 <li><b>#111 meitetsu-1800、#115 meitetsu-5000、#117 minamiaso-mt3000、#129 nankai-30000、#165 sotetsu-12000、#181 tokyometro-07、#189 tokyu-2020、#195 tokyu-6020</b>——MC 2026-11-28 16:25 复核通过，以后不用显示在页面里。</li>
@@ -67,14 +67,15 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <ul>
 <li><b>#30 jr-east-485</b>——MC 2026-11-28 20:10 复核通过毕业（满幅修复 1171f85/1010b48；圆灯横椭圆一并接受，不回 382 px 版）。</li>
 </ul>
+<p>🆕 2026-11-29 nipporitoneri-330 从零重建（MC 22:27 指令，2 个 commit：car1 <code>bfc3a78</code>、car2 <code>9c12841</code>，models-pipeline HEAD <code>9c12841</code>）：侧面修正 4 扇半宽门 → 每侧 2 扇全宽门（图纸半幅证据）；两车司机脸与 live 逐字节一致；玻璃 57%＋裙板 X 盒 UV 各向异性未动（待 MC 定）。R5 页已推 13→14、合规 11→10；汇总页已推总数不变（195），因 330 此前已在已推之列。</p>
 <p>🆕 2026-11-29 套件建模批（23 辆）：7 辆新推（16 个 commit：105 <code>1d4d80b</code>、bec819 <code>f7c409c</code>／<code>4f85036</code>、sendai-sub-3000 <code>1a02af2</code>／<code>74db949</code>／<code>7c9db57</code>、yokohamasub-10000 <code>190a989</code>／<code>5681e72</code>、nagoyasub-2000 <code>f1fb655</code>／<code>4ac0998</code>／<code>da67a10</code>／<code>e54e995</code>、783 <code>126455c</code>／<code>cf69481</code>、e253 <code>210540d</code>／<code>835a4cf</code>）＋11 辆像素核实合规不推；另 3 辆（183／251／8500）模型未动、只因页图渲染器 bug 重渲——原 H1 渲染器三处 bug（背面剔除反、flipY 反、fy 公式反）致端面图呈内部隧道假象，已用修正版渲染器重渲。R5 页已推 8→13、合规 16→11；汇总页已推总数不变（195），因 5 辆新推车以前批次已推过。</p>
 <p>本批 24 辆：8 辆修复推送（11 个 commit：yokohamasub-10000 b126ccf、kintetsu-5800 7ed5b47、nagoyasub-7000 6db18ca、jr-kyusyu-kiha71 772bf96、keihan-8000 0ae69bc、jr-east-251 57f2ab6／e42d482、jr-kyusyu-783 b45e4e0／70d5d76、jr-hokkaido-kiha283 49262cd／0005c19）＋16 辆像素核实合规不推。#30 jr-east-485 已于 20:10 通过毕业，不再出卡。汇总页（205 辆，本批 24 张卡已刷新）：<a href="https://ooep.github.io/jr3d-audit/mc-review-rework-all-20261127/">mc-review-rework-all-20261127</a>。卡片上的“MC 返工原因”是第四轮复核（2026-11-28 01:09）的 verdict；第一批／第二批原始理由与它不同时，卡上另注“原始理由”，仅供参考。</p>
 </header>
 <div class="lessons"><h2>📝 第五轮返工经验总结（10 条）</h2><p>这 37 辆返工里总结出来的要点，下次建模、返工直接对照：</p><ol><li><b>纸模脸件普遍无风挡，须按实车重画（CAB1 共性）：</b>183／251／485／kiha183／kiha283 的脸件本身没有风挡——风挡是图纸另件或根本没有，建模时从未贴上脸。按实车照片重画双风挡＋中柱＋雨刮，灯按实车米制定位（183 绿灯块上移 0.3 m、485 灯上移 0.25 m）；头标／行先框无文字是共用贴图镜像所限，不是漏画。</li><li><b>贴图翻转≠头型修复，头型须重建几何（HEAD）：</b>R4 只翻贴图，几何仍是长方体盒子（侧面轮廓顶部／底部／半宽全恒定，屋顶线水平到端面再直角下折＝MC 看到的 く）。分级网格前盖（25×15＝648 三角替 29 扇形三角）＋分段 profile warp 重建真头型，鼻尖回到中低部（2020／6020 在 y 1.88–2.48，y10000 下脸垂直至 y 1.61 再约 10° 后倾）；mt3000 按图纸实测轮廓 loft 重建（鼻长 0.62 m，17° 直面＋Hermite 屋顶）。</li><li><b>R4 平色常数填法就是 MC 禁的纯色块（GLUE1）：</b>105 用平色常数 (228,182,70) 把蓝腰带涂成平黄，正是 MC 01:10 点名的纯色块。胶耳填充须逐行跟踪边缘色融合——轮廓暗线旁 10 px 窄窗众数取面色＋5 行中位平滑，玻璃行填玻璃色、带行填带色；带包绕规则与玻璃规则已删（前者曾把腰带涂黄，后者曾把玻璃行涂绛红留竖纹）。</li><li><b>同色胶耳：只测白色会漏（GLUE1／GLUE2）：</b>105 黄耳、700 深绿耳、7000 灰绿／深绿竖条——白色指标通过 ≠ 胶耳已清，须按色带分段查。耳色“接近”判定须用外缘 12 px（远离轮廓）＋±15 行稳定性：整条外缘中值会读到折痕阴影带（22600）或暗折痕（07 右耳）而误判；黑灯带是通宽面板，耳也不能把它传播掉（5800 keep_dark）。</li><li><b>转向架验收须查侧架＋设备箱，不能只数轮子（BOGIE）：</b>R4“每辆正好 4 只轮盘、车底设备完整”是错的——live under 只有 4 只轮盘、不透明度仅 ~20%，侧架＋设备箱全是原始建模漏画（与原始建模提交逐像素相同，非返工误删）。补后不透明度 ~47–51%（侧架＋带边框／门缝／搭扣／通风口的设备箱）；轮盘原位不动（真圆、轮位与图纸吻合 ≤0.14 m）。</li><li><b>编组拼法 23:27 再确认（FORM）：</b>缺车是对面先头车镜像或相同中间车才能补。名古屋 2000 补成完整 6 辆（中间车克隆＋尾车 Y180 翻转）；相鉄 12000 补成完整 10 辆（中间车截断重建＋另一头翻转，编组顺序须首车未翻转、尾车翻转，否则两端都是贯通门）；e261 只拼出 1 辆缺车（6 号车与 7 号车同 5 大窗＋门在高号端，克隆＋去弓）成 3 辆子集 [1, 6, 7]。</li><li><b>8500 拼不了有证伪证据（FORM）：</b>8501 9 窗 vs 8551 7 展望窗 vs 8601 8 窗；9 窗按 183 px 间距需 1,604 px 窗带、现有仅 1,233 px，拼接须把门位间距全重排、按照片重设计整张侧面——属虚构新车侧面、超红线，不做。缺的图已列清：KuMoHa 8501 的 net（库里唯一的 8500 PDF 只有 8551＋8601 两张 net）。</li><li><b>电锅头参照 kiha261，司机面贴图从图纸重截＋对照实车（CAB2）：</b>783／kiha71／8000 属电锅头型，照已通过的 kiha261（#43）画法做。kiha71 错在裙板不在脸——司机室件转 90° 取错源，裙板须从侧立面正视图取；330 风挡按每行实测亮度填成连续玻璃（固定深色会让玻璃看起来更小）；90000 行先表示移到顶部中央、风挡用真实玻璃拉宽到 88%，水印一字未动。</li><li><b>朝向／位置错要修几何或索引，不要只动贴图（MISC）：</b>21020 尾车 Y180 烘焙旋转＋贴图索引对调（front↔end1），刚体运动、贴图像素一字未动；keio-1000 前盖贴图纵横比失真 1.53 倍，须按 135.6 px/m 等比重大建（脸部 332 行零重采样平移）＋补白裙板；05 车钩从脑门移到裙板底部中央（图纸原画移植，不是重画示意块）。</li><li><b>动手前先核 live：图旧还是模型错（GLUE1／GLUE2）：</b>11 辆 live 真有耳，不是旧页图——R4 页图与 R4 修后源渲染 MD5 一致，MC 看到的就是修后模型，第四轮修得不彻底（锚点错、带包绕涂错带、玻璃规则留竖纹、只修裙板没修脸）。先对 live 渲染比对再动手；sendai 29 个内翻三角与 live 相同（R4 warp 零面积遗留，总面积 ~1e-7 m²，渲染不可见），不动几何；每辆车头都要查耳、有耳必删，斜视角放大目检验收。</li></ol></div>
 <div class="filters" id="filters">
 <button data-f="all" class="on">全部 24</button>
-<button data-f="pushed">✅已推 13</button>
-<button data-f="unpushed">未推 11</button>
+<button data-f="pushed">✅已推 14</button>
+<button data-f="unpushed">未推 10</button>
 <button data-f="unreviewed">未审</button>
 <button data-f="reviewed">已审</button>
 <input type="search" id="q" placeholder="搜 slug，如 toei-5500">
@@ -479,19 +480,19 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card" id="car-132" data-num="132" data-slug="nipporitoneri-330" data-orig="第一批 #374" data-status="unpushed">
+<section class="card" id="car-132" data-num="132" data-slug="nipporitoneri-330" data-orig="第一批 #374" data-status="pushed">
   <div class="chead"><span class="num">#132</span> <span class="orig">汇总页 #132 · 第一批 #374</span> <span class="slug">nipporitoneri-330</span>
-  <span class="badge pushed">✅ live 合规</span></div>
-  <div class="pushline">✅ <b>live 合规、无新 commit</b>　本次审计合规（2026-11-28 司机端全部重做批，合规无新推）；末触 <code>45ff6e9</code>（car1＋car2，models-pipeline）</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>bfc3a78</code>＋<code>9c12841</code>（car1＋car2 从零重建，models-pipeline）<br><span style="color:#666">从零重建 2026-11-29，models-pipeline HEAD <code>9c12841</code></span></div>
   <div class="cnote"><b>MC 返工原因：</b>其他：司机室的图不行你给人家浓缩这么小干嘛</div>
   <div class="cnote"><b>原始理由：</b>贴图颠倒</div>
   <div class="cnote"><b>根因：</b>R4 逐行填充把风挡两侧填成黑色，风挡读起来仍是 62% 灰玻璃＋两侧黑板——看起来被“浓缩”了；X 盒（联挂器）位置错，在脸纹理 y1.39–1.57，约高出 1 m；裙板黑得太多（上 37% 浅灰＋下 63% 纯黑，实车保险杠只占底部约 36%）。</div>
-  <div class="cnote"><b>司机端全部重做（2026-11-28）：</b>合规不推：live 脸 ＝ G4 TL 件均匀 7.697× 重建（md5 一致）；渲染目检风挡／5 灯／银杏标／绿粉条／裙板 X 盒均在位；TL 件 NCC 失真是窗口白边所致。</div>
-  <div class="cnote"><b>像素证据：</b>live 脸与 G4 TL 件 md5 一致；端面目检 5 灯＋银杏标＋绿粉条＋裙板 X 盒均在位。</div>
+  <div class="cnote"><b>从零重建（2026-11-29，MC 22:27 指令）：</b>不复用现有模型，按套件页从零新建 2 辆编组；侧面改取图纸半幅重建，每侧恢复 2 扇全宽门（live 整板拉满致每侧 4 扇半宽门，门宽约 0.65 m vs 实车约 1.3 m；图纸半幅与立面逐门核对一致）；两车司机脸与 live 逐字节一致（car1 front、car2 end1，MAE 0.00、NCC 1.0000）；前批末触 <code>45ff6e9</code>。</div>
+  <div class="cnote"><b>像素证据：</b>同机位渲染 MAE vs live：侧面 51.73（有意修正）、斜视角 2.818、端面 0.055（脸相同）；GLB car1 2,351,672 B（blob <code>bbc6afc</code>…）、car2 2,349,648 B（blob <code>4a02fb4</code>…）；consist.json 与 live 逐字节一致；index 687 不变。</div>
   <div class="warnline">⚠️ 待 MC 定：玻璃按图纸 57%（实车约 82%）；裙板 UV 各向异性致 X 盒物理高度 0.21 m vs 图纸 0.26 m。</div>
-  <div class="cimg"><img loading="lazy" src="img/nipporitoneri-330_h25_1.png" alt="nipporitoneri-330 现状图（live 合规，未返工）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">现状图（live 合规，未返工）——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/nipporitoneri-330_h25_2.png" alt="nipporitoneri-330 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="img/nipporitoneri-330_h25_3.png" alt="nipporitoneri-330 特写"></div>
+  <div class="cimg"><img loading="lazy" src="img/nipporitoneri-330_330_1.png" alt="nipporitoneri-330 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修后图——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/nipporitoneri-330_330_2.png" alt="nipporitoneri-330 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 侧面（每侧 2 扇全宽门）</div><img loading="lazy" src="img/nipporitoneri-330_330_3.png" alt="nipporitoneri-330 侧面（每侧 2 扇全宽门）"></div>
   <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
