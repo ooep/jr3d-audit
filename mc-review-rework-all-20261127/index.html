@@ -62,7 +62,8 @@ code{font-size:12px;word-break:break-all}
 <header>
 <h1>🎸 返工复核汇总 <span class="hl">205辆</span></h1>
 <p>用法：三批返工（一批 132、二批 70、二轮 3）汇总在一页，按 1–205 顺序重排，每卡同时标原批次＋原号码。每辆只看返工后图，点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可<b>跳转到号码</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。11 辆无修后图/未返工的车放的是现状图，卡片已标“未返工”。</p>
-<p class="stat">返工汇总：共 <b>205</b> 辆 · ✅ 已推 <b>195</b> · ⚠️ 未返工 <b>10</b> · index <b>687</b>（2026-11-29）</p>
+<p class="stat">返工汇总：共 <b>205</b> 辆 · ✅ 已推 <b>195</b> · ⚠️ 未返工 <b>10</b> · index <b>687</b>（2026-11-30）</p>
+<p>🆕 2026-11-30 外包批（MC 01:10“不用改、直接用，只核兼容性”，19 辆）：5 辆照原样推（14 个 commit：bec819 <code>5799427</code>／<code>8858dc8</code>、keihan-700 <code>af67ac3</code>／<code>8c08352</code>、matuura-mr600 <code>82a355b</code>、nagoyasub-2000 <code>d12fecb</code>／<code>94a8d7f</code>／<code>684442c</code>／<code>9dfa4d3</code>／<code>f37bbfc</code>／<code>8b11597</code>、kintetsu-22600 <code>c95091e</code>／<code>82420c1</code>／<code>c1965f2</code>，models-pipeline HEAD <code>c1965f2</code>）；22600 编组顺序随包纠正为 Mc–T–M（live 错 Mc–M–T）；另 5 辆带偏差、9 辆不兼容留待 MC 定，见<a href="https://ooep.github.io/jr3d-audit/mc-review-external-20261130/">外包批专页</a>。汇总页已推总数不变（195），因 5 辆此前均已在已推之列。</p>
 <p>🆕 2026-11-29 nipporitoneri-330 从零重建（MC 22:27 指令，2 个 commit：car1 <code>bfc3a78</code>、car2 <code>9c12841</code>，models-pipeline HEAD <code>9c12841</code>）：侧面修正 4 扇半宽门 → 每侧 2 扇全宽门（图纸半幅证据）；两车司机脸与 live 逐字节一致；玻璃 57%＋裙板 X 盒 UV 各向异性未动（待 MC 定）。汇总页已推总数不变（195），因 330 此前已在已推之列。</p>
 <p>🆕 2026-11-29 套件建模批（23 辆）：7 辆新推（16 个 commit：105 <code>1d4d80b</code>、bec819 <code>f7c409c</code>／<code>4f85036</code>、sendai-sub-3000 <code>1a02af2</code>／<code>74db949</code>／<code>7c9db57</code>、yokohamasub-10000 <code>190a989</code>／<code>5681e72</code>、nagoyasub-2000 <code>f1fb655</code>／<code>4ac0998</code>／<code>da67a10</code>／<code>e54e995</code>、783 <code>126455c</code>／<code>cf69481</code>、e253 <code>210540d</code>／<code>835a4cf</code>）＋11 辆像素核实合规不推；另 3 辆（183／251／8500）模型未动、只因页图渲染器 bug 重渲（H1 渲染器背面剔除反／flipY 反／fy 公式反，端面图曾呈内部隧道假象）。已推总数不变（195），因 5 辆新推车以前批次已推过。</p>
 <p>🆕 2026-11-28 司机端全部重做（24 辆）：8 辆已推（11 个 commit）＋16 辆 live 合规无新推；#46 jr-kyusyu-783 由未返工改为已推，已推总数 194→195、未返工 11→10；#27 jr-east-251、#124 nagoyasub-7000 由 live 合规改为已推（此前已有提交在链内，计数不变）。</p>
@@ -915,7 +916,7 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">胶耳未清（第五轮）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>live 确有耳（第四轮修法锚点错误导致）：右侧纯白梯形耳约 15% 宽＋裙板斜纹三角；R4 页图与 R4 修后源渲染 MD5 一致，MC 看到的就是修后模型——第四轮修得不彻底。<br><b>修法：</b>套件建模批（2026-11-29）：镜像字已修——基线里镜像的墙有两面，分属两辆车（car1 的 −x 侧与 car2 的 +x 侧；car2 是 car1 首尾镜像，H2 只查了 car1 没查 car2）。修法：拆 side／sideR，右片用图纸原图新裁（car1 2596×320、car2 2596×326），镜像壁 u→1−u；不用纯 UV 翻转（会把司机窗／门移到连挂端，贴图左右镜像差 30.9%）；几何逐顶点原样。<br><b>像素证据：</b>水密／体积与基线相同（11,126 三角、160.2 m³、0／0／0）；四面墙放大判读全部正读；GLB 各增约 790 KB（新增 sideR 贴图）。<br><b>提交：</b><code>f7c409c</code>＋<code>4f85036</code>（car1＋car2 镜像字修复，套件建模批已推）</div>
+  <div class="cinfo"><b>根因：</b>live 确有耳（第四轮修法锚点错误导致）：右侧纯白梯形耳约 15% 宽＋裙板斜纹三角；R4 页图与 R4 修后源渲染 MD5 一致，MC 看到的就是修后模型——第四轮修得不彻底。<br><b>修法：</b>套件建模批（2026-11-29）：镜像字已修——基线里镜像的墙有两面，分属两辆车（car1 的 −x 侧与 car2 的 +x 侧；car2 是 car1 首尾镜像，H2 只查了 car1 没查 car2）。修法：拆 side／sideR，右片用图纸原图新裁（car1 2596×320、car2 2596×326），镜像壁 u→1−u；不用纯 UV 翻转（会把司机窗／门移到连挂端，贴图左右镜像差 30.9%）；几何逐顶点原样。<br><b>像素证据：</b>水密／体积与基线相同（11,126 三角、160.2 m³、0／0／0）；四面墙放大判读全部正读；GLB 各增约 790 KB（新增 sideR 贴图）。<br><b>提交：</b><code>5799427</code>＋<code>8858dc8</code>（car1＋car2 外包批照原样推，已推，HEAD <code>c1965f2</code>）<br><b>外包批（2026-11-30，HEAD c1965f2）：</b>兼容照原样推：20.000×2.950×3.600 m；侧面文字两车两侧均正读；脸正立；水密 0／0／0。</div>
   <div class="warnline">⚠️ 待 MC 定：中段蓄电池缺失（builder 遗漏，套件明令不虚构）；右片车门比左片高 2 net px（图纸自身差异，原样保留）；car2 侧面贴图高 326 vs car1 的 320（builder 原样）。</div>
   
   <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-bec819_kits_1.png" alt="jr-kyusyu-bec819 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
@@ -1293,10 +1294,10 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-74" data-num="74" data-slug="keihan-700" data-orig="第一批 #234" data-pushed="pushed">
   <div class="chead"><span class="num">#74</span> <span class="orig">第一批 #234</span> <span class="slug">keihan-700</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">胶耳未清（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：胶耳未清</div>
-  <div class="cinfo"><b>根因：</b>live 确有耳：司机面＋连挂端两侧，深绿梯形耳通高；第四轮把玻璃色误传到侧带，只修裙板、“脸干净”是亮度判据失明。<br><b>修法：</b>司机端全部重做批：合规不推（附注拉伸）：方向 rot180（行先框定：图纸右下→live 左上）；脸 NCC 0.827；白矩形 rows 343–348 是图纸内容，不动；头型平面，图纸亦平。<br><b>像素证据：</b>行先框图纸右下（件内 x103–139、rows 128–135）→ live 左上（x111–199、rows 30–56），下→上且右→左 ＝ 旋转 180°；vflip 会把框留在右侧，不符。<br><b>提交：</b>合规无新推（末触 <code>a7a2f80</code>）</div>
+  <div class="cinfo"><b>根因：</b>live 确有耳：司机面＋连挂端两侧，深绿梯形耳通高；第四轮把玻璃色误传到侧带，只修裙板、“脸干净”是亮度判据失明。<br><b>修法：</b>司机端全部重做批：合规不推（附注拉伸）：方向 rot180（行先框定：图纸右下→live 左上）；脸 NCC 0.827；白矩形 rows 343–348 是图纸内容，不动；头型平面，图纸亦平。<br><b>像素证据：</b>行先框图纸右下（件内 x103–139、rows 128–135）→ live 左上（x111–199、rows 30–56），下→上且右→左 ＝ 旋转 180°；vflip 会把框留在右侧，不符。<br><b>提交：</b><code>af67ac3</code>＋<code>8c08352</code>（car1＋car2 外包批照原样推，已推，HEAD <code>c1965f2</code>）<br><b>外包批（2026-11-30，HEAD c1965f2）：</b>兼容照原样推：车体高 3.975 m（−0.1%）；拉伸 10.4–12.6% 与 live 待定的 10% 同量级；菱形受电弓折叠状；朝向、脸、轮子均正确。</div>
   <div class="warnline">⚠️ 待 MC 定：约 10% 竖向拉伸（米制）是否重贴（须重推 UV＋补缺口；本组建议接受现状，小于 485 先例 21.7%）。</div>
   
   <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-700_h25_1.png" alt="keihan-700 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
@@ -1561,11 +1562,11 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-90" data-num="90" data-slug="kintetsu-22600" data-orig="第一批 #271" data-pushed="pushed">
   <div class="chead"><span class="num">#90</span> <span class="orig">第一批 #271</span> <span class="slug">kintetsu-22600</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">贴图颠倒；另定夺事项 ⑤ 近铁 22600 car3 无司机端面（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>live 司机面确实有耳（白锯齿纸条，两侧各三处＋底角），不是旧页图；R4 只修了司机端裙板白围裙，未动司机面贴图。<br><b>修法：</b>司机端全部重做批：合规不推（双车钩盒除外）：脸 NCC 0.985（vflip，拉伸 1.017）；风挡 97% ＝ 图纸 97.2%；无鼻侧头标牌（Ace 本无）；头型平面，图纸亦平。<br><b>像素证据：</b>脸 NCC 0.985；端面正视图双车钩盒清晰可见（上下两只车钩盒叠加）。<br><b>提交：</b>合规无新推（末触 <code>a0a78a8</code>）</div>
-  <div class="warnline">⚠️ 待 MC 定：双车钩盒：删脸底黑带＋车钩盒，或改裙板？（脸底黑带＋车钩盒 front rows ~380–447、y1.12–1.56 与下方真实裙板车钩盒上下叠加；端面＋3／4 视角均可见，非相机伪影）；编组 3 辆子集 vs 实车 4 辆（缺ク22900）。</div>
+  <div class="cinfo"><b>根因：</b>live 司机面确实有耳（白锯齿纸条，两侧各三处＋底角），不是旧页图；R4 只修了司机端裙板白围裙，未动司机面贴图。<br><b>修法：</b>司机端全部重做批：合规不推（双车钩盒除外）：脸 NCC 0.985（vflip，拉伸 1.017）；风挡 97% ＝ 图纸 97.2%；无鼻侧头标牌（Ace 本无）；头型平面，图纸亦平。<br><b>像素证据：</b>脸 NCC 0.985；端面正视图双车钩盒清晰可见（上下两只车钩盒叠加）。<br><b>提交：</b><code>c95091e</code>＋<code>82420c1</code>＋<code>c1965f2</code>（car1–car3 外包批照原样推，已推，HEAD <code>c1965f2</code>）<br><b>外包批（2026-11-30，HEAD c1965f2）：</b>兼容照原样推：尺寸合规，高 −2.4% 与 live 共有；<b>编组顺序已纠正为正确的 Mc–T–M</b>（live 错 Mc–M–T，受电弓验证：car1 Mc 有弓、car2 T 无弓、car3 M 有弓）；脸图纸真裁切（NCC 0.9349）；Ace 标记双面正读；外包版已改为单车钩盒＋黑带。</div>
+  <div class="warnline">⚠️ 待 MC 定：编组 3 辆子集 vs 实车 4 辆（缺ク22900）；外包版单车钩盒＋黑带，live 双盒叠置问题已不在外包版上。</div>
   <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-22600_h25_1.png" alt="kintetsu-22600 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-22600_h25_2.png" alt="kintetsu-22600 特写"></div>
   <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-22600_h25_3.png" alt="kintetsu-22600 特写"></div>
@@ -1854,10 +1855,10 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-108" data-num="108" data-slug="matuura-mr600" data-orig="第一批 #325" data-pushed="pushed">
   <div class="chead"><span class="num">#108</span> <span class="orig">第一批 #325</span> <span class="slug">matuura-mr600</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">贴图颠倒（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>图纸风挡画得比实车高约 0.5 m，脸下部被压缩，MR 标志落在脸面最底缘（实车 y~1.71–2.01，模型 y~1.19–1.34）；MR 标志压在深色玻璃上（右窗深色下部延伸进白带区）。<br><b>修法：</b>司机端全部重做批：合规不推：live 脸与 Plan A 定稿 md5 一致；脸件 vs 前立面自洽（风挡 y2.34–3.32 vs 2.22–3.27）；分带 NCC 0.94／0.77／0.85／0.93，低分带系已披露未贴底带（Plan A 已知代价）。<br><b>像素证据：</b>Plan A 定稿与图纸 NCC＝1.0；风挡回图纸高度。<br><b>提交：</b>合规无新推（末触 <code>01f1ce0</code>）</div>
+  <div class="cinfo"><b>根因：</b>图纸风挡画得比实车高约 0.5 m，脸下部被压缩，MR 标志落在脸面最底缘（实车 y~1.71–2.01，模型 y~1.19–1.34）；MR 标志压在深色玻璃上（右窗深色下部延伸进白带区）。<br><b>修法：</b>司机端全部重做批：合规不推：live 脸与 Plan A 定稿 md5 一致；脸件 vs 前立面自洽（风挡 y2.34–3.32 vs 2.22–3.27）；分带 NCC 0.94／0.77／0.85／0.93，低分带系已披露未贴底带（Plan A 已知代价）。<br><b>像素证据：</b>Plan A 定稿与图纸 NCC＝1.0；风挡回图纸高度。<br><b>提交：</b><code>82a355b</code>（car1 外包批照原样推，已推，HEAD <code>c1965f2</code>）<br><b>外包批（2026-11-30，HEAD c1965f2）：</b>兼容照原样推：全合规；高 −5.95% 与 live 相同（图纸固有）；MR 标志 y 2.27–2.53 m 更接近图纸。</div>
   <div class="warnline">⚠️ 待 MC 定：约 0.3 m 实车高度偏差（不按实车重排）；Plan A 之外三项——脸整体上移、底带补贴、end1 专用贴图、灰设备带。</div>
   
   <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/matuura-mr600_h25_1.png" alt="matuura-mr600 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
@@ -2103,7 +2104,7 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">头型く（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：其他：头型く</div>
-  <div class="cinfo"><b>根因：</b>编组不全：实车 6 辆固定编组，模型 2 辆，缺 4 辆。<br><b>修法：</b>套件建模批（2026-11-29）：脸重裁（cols 533..664）＋裙板重裁（rows 264..309、cols 533..664），去右缘胶耳灰带 13.9% 宽；只改 front 与 skirt_front 两张贴图，其余逐字节不变。<br><b>像素证据：</b>front 右 14% 列均色 (186,184,182)→(98,93,96)，灰像素占比 0.692→0.05；目检脸满幅、黑顶带／风挡／紫带／裙板均到右缘；model.check 0／0／0、水密，bbox 与基线一致。<br><b>提交：</b><code>f1fb655</code>＋<code>4ac0998</code>＋<code>da67a10</code>＋<code>e54e995</code>（car1＋car6 脸＋裙板去右缘胶耳带，套件建模批已推）</div>
+  <div class="cinfo"><b>根因：</b>编组不全：实车 6 辆固定编组，模型 2 辆，缺 4 辆。<br><b>修法：</b>套件建模批（2026-11-29）：脸重裁（cols 533..664）＋裙板重裁（rows 264..309、cols 533..664），去右缘胶耳灰带 13.9% 宽；只改 front 与 skirt_front 两张贴图，其余逐字节不变。<br><b>像素证据：</b>front 右 14% 列均色 (186,184,182)→(98,93,96)，灰像素占比 0.692→0.05；目检脸满幅、黑顶带／风挡／紫带／裙板均到右缘；model.check 0／0／0、水密，bbox 与基线一致。<br><b>提交：</b><code>d12fecb</code>＋<code>94a8d7f</code>＋<code>684442c</code>＋<code>9dfa4d3</code>＋<code>f37bbfc</code>＋<code>8b11597</code>（car1–car6 外包批照原样推，已推，HEAD <code>c1965f2</code>）<br><b>外包批（2026-11-30，HEAD c1965f2）：</b>兼容照原样推：15.58×3.44×2.546 m（0.00%）；脸图纸真裁切（NCC 0.9799）；胶耳未回归；水密 0／10／0（渲染不可见）。</div>
   <div class="warnline">⚠️ 待 MC 定：顶带布局——图纸（logo 左、灰行先框中右）vs 实车 2127（行先“金山 Kanayama”居中、logo 右、左小框编成号“13”），模型按图纸做。</div>
   
   <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/nagoyasub-2000_kits_1.png" alt="nagoyasub-2000 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
