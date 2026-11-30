@@ -21,7 +21,7 @@ header .stat b{color:#fff} .hl{color:#fbbf24}
 .chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
 .orig{font-size:12px;color:#888;white-space:nowrap}
 .badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
-.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b} .badge.fixing{background:#fef3c7;color:#92400e}
 .cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
 .cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
 .pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
@@ -59,7 +59,8 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <header>
 <h1>🎸 外包批 19 辆兼容性审核 <span class="hl">19辆</span></h1>
 <p>结论：MC 2026-11-30 01:07 发来外包批（另一 AI 做的最后一批硬骨头，19 个包）；01:10 定“不用改、直接用，只核兼容性（尺寸对规范）”。核对结果：<b>11 辆已推</b>（5 辆兼容照原样推＋6 辆修复后推），<b>5 辆带偏差 MC 已定搁置不推</b>，<b>3 辆不兼容、修复未推、等外包方重改</b>。系统性缺陷：UV v 翻转（OpenGL v=0 底行 vs glTF v=0 顶行）在 <b>5 辆车</b>上出现（05、8500、330、3000、京王1000），外包方自带渲染均用同样翻转的渲染器、掩盖了缺陷。只看新鲜渲染图，不放修前／对比图；修复后推的 6 辆放的是修复后渲染图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。</p>
-<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>18</b> · ⚠️ 带偏差搁置不推 <b>0</b> · ❌ 不兼容等外包方重改 <b>1</b> · index <b>687</b> 个模型（models-pipeline <b>f7b83f6</b>，2026-11-30）</p>
+<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>18</b> · ⚠️ 带偏差搁置不推 <b>0</b> · 🔧 自行修复中 <b>1</b> · index <b>687</b> 个模型（models-pipeline <b>f7b83f6</b>，2026-11-30）</p>
+<p>🆕 2026-11-30 nipporitoneri-330 自行修复（MC 12:18“试着修复一下”，不再等外包方重改）：站上 live 已是从零重建版（脸 1347×1206、每侧 2 扇全宽门），本页 #132 卡片三图已换成 live 重建版新鲜渲染（原外包破图文件保留未删）；外包版已拒收（脸仅约 126×128 px、车体不可见）。剩余两项改进等 MC 定：D1 风挡玻璃 0.60 vs 实车 0.83（须重画脸、红线）、D2 裙板 X 盒 0.26 m 图纸 vs 0.211 m（UV）。本页已推 18 不变、等重改 1→自行修复中 1（仅剩 330）。</p>
 <p>🆕 2026-11-30 外包批原包直推（MC 11:51“嗯推”，7 辆外包原包一个字节不改直接推，22 个 commit，models-pipeline HEAD <code>f7b83f6</code>）：251 <code>7e1f572</code>／<code>2d44712</code>／<code>9e65f83</code>／<code>acda280</code>／<code>0e22c24</code>（5 辆）、105 <code>88452de</code>／<code>076e3b3</code>（2 辆）、横浜10000 <code>b292bb5</code>／<code>98c06da</code>／<code>ed24742</code>（3 辆，3.29 m 版盖掉定稿 2.90 m 版）、京阪8000 <code>32ce210</code>／<code>73b9e37</code>／<code>f761735</code>（3 辆）、1220 <code>df323c5</code>／<code>3190b1f</code>（2 辆）、kiha71 <code>6ff999e</code>／<code>9a387c9</code>／<code>7a06617</code>／<code>0118296</code>（4 辆，矮 11% 照原样）、四国8000 <code>4012471</code>／<code>99d80ac</code>／<code>f7b83f6</code>（3 辆，错 car3 照原样）。330 未推（等外包方重改，live 不动）。本页已推 11→18、搁置 5→0、等重改 3→1（仅剩 330）。</p>
 <p>🆕 2026-11-30 外包批重改（MC 10:52 发来 6 辆修复版新包，逐辆实测、不采信对方自称）：3 辆新包优于 live、已推（9 个 commit，models-pipeline HEAD <code>4ea8849</code>）：05 <code>549a95f</code>／<code>f2b611a</code>（car1＋car3 脸贴图 1:1 复原，car2 未动）、京王1000 <code>2ede119</code>／<code>85a5637</code>／<code>c365c91</code>／<code>1838fa5</code>／<code>2ee6082</code>（地板绕向＋轮距＋纯色件 UV，consist 未动）、kiha127 <code>e359a6d</code>／<code>4ea8849</code>（“Kishin”标志去镜像，consist flip:true 未动）。3 辆未推（live 不动）：8500（远侧翻错轴、鼻纹上尾）、3000（两头司机室朝内＋car3 重得受电弓）、330（新包与修复轮 UV 修复版功能相同、脸仍偏糊）。本页已推仍为 11 辆（3 辆此前已在已推之列，只换新提交与新图）。</p>
 <p>🆕 2026-11-30 外包批修复（MC 08:06“尝试修复一下”，9 辆不兼容车）：6 辆修好已推（20 个 commit，models-pipeline HEAD <code>02b07aa</code>）：05 <code>7241759</code>／<code>b81a97e</code>／<code>ef260ee</code>（UV v 重映射）、8500 <code>6a3214d</code>／<code>9b8468a</code>（UV v 重映射＋鼻脸图纸重裁，“2016”正立、白头灯）、3000 <code>9fe1848</code>／<code>8b338bc</code>／<code>a11c0f6</code>／<code>d8eecbf</code>（UV v 重映射＋收纳 Y180，car3 受电弓条已遮盖）、京王1000 <code>8551a41</code>／<code>ff66bd9</code>／<code>eee47f3</code>／<code>3588a13</code>／<code>e85cf39</code>（绕向朝外＋UV v 重映射＋consist 站内格式）、5800 <code>d2e4f95</code>／<code>5dc7939</code>／<code>1342f1e</code>／<code>fc71b9e</code>（consist.json 重写补 model 字段）、kiha127 <code>6d5aebb</code>／<code>02b07aa</code>（consist 两车 flip:true）。3 辆修后未推：330（UV 已修好并验证，但修复版脸贴图仅约 126×128 px、比 live 的 1347×1206 明显偏糊，live 从零重建版保留，修复文件为备选）、kiha71（合规修不了：图纸脸件 1.248 vs 实车脸 0.993，正确高度下须拉伸 ≥1.26×，外包 1.055× 只因车矮 11% 才成立）、8000（car3 在 live 上本就正确、逐字节一致，推外包 car1/car2 会把鼻子退化成 32° 楔）。5 辆带偏差车 MC 10:07 定搁置不推；3 辆修后未推 MC 10:07 定等外包方重改（新包到了再核、再推，live 不动），其中 330 的重改新包 MC 10:52 已发来、正在核对，kiha71／8000 尚未返包。本页已推 5→11、不兼容 9→3。</p>
@@ -68,7 +69,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <p>本批另见：第五轮页 <a href="https://ooep.github.io/jr3d-audit/mc-review-rework5-20261127/">mc-review-rework5-20261127</a> · 汇总页 <a href="https://ooep.github.io/jr3d-audit/mc-review-rework-all-20261127/">mc-review-rework-all-20261127</a>。第三张图为侧面取证图，不是另一端端面。</p>
 </header>
 <div class="tbl"><h2>📋 逐辆总表（19 辆）</h2><div class="twrap"><table class="sum"><tr><th>#</th><th>车</th><th>结论</th><th>编组</th><th>尺寸与决定性原因</th></tr>
-<tr><td>#132</td><td>nipporitoneri-330<br><span style="color:#888">日暮里・舎人ライナー330形</span></td><td>❌ 等外包方重改</td><td>2 辆</td><td>8.55×2.49×3.325 m，尺寸 0.0%；车门每侧 2 扇全宽双开门（已核实）；朝向已纠正（司机端朝外）。UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</td></tr>
+<tr><td>#132</td><td>nipporitoneri-330<br><span style="color:#888">日暮里・舎人ライナー330形</span></td><td>🔧 自行修复中</td><td>2 辆</td><td>8.55×2.49×3.325 m，尺寸 0.0%；车门每侧 2 扇全宽双开门（已核实）；朝向已纠正（司机端朝外）。UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</td></tr>
 <tr><td>#159</td><td>sendai-sub-3000<br><span style="color:#888">仙台市地下鉄3000系</span></td><td>✅ 已推</td><td>4 辆</td><td>Tc 21.75／M 20.0×2.886×3.992 m，尺寸 0.0%；受电弓仅 M 车有（与 live 修复一致）。UV v 翻转：司机端面 UV 带全透明（alpha 0.0），内容在 v 0.004–0.120；贯通端同样；端视成“空隧道”。不能整图翻转 v（会镜像侧面）。</td></tr>
 <tr><td>#108</td><td>matuura-mr600<br><span style="color:#888">松浦鉄道 MR600形</span></td><td>✅ 已推</td><td>1 辆</td><td>全合规；高 −5.95% 与 live 相同（图纸固有）；MR 标志实测 y 2.27–2.53 m（比 live 的 3.00–3.32 m 更接近图纸）；侧面为纯图纸布局，视觉结果与 live 相同。兼容，照原样推。consist.json 与 live 内容完全一致，无需改动。</td></tr>
 <tr><td>#95</td><td>kintetsu-5800<br><span style="color:#888">近鉄5800系</span></td><td>✅ 已推</td><td>4 辆</td><td>20.72–20.75×2.80×3.77 m，高 −9.2% 与 live 相同；端面 1:1 无挤压（风挡比 1.604 vs live 1.628）。GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</td></tr>
@@ -91,17 +92,17 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card unpushed-card" id="car-132" data-num="132" data-slug="nipporitoneri-330" data-orig="第一批 #374" data-status="unpushed">
   <div class="chead"><span class="num">#132</span> <span class="orig">汇总页 #132 · 第一批 #374 · 日暮里・舎人ライナー330形</span> <span class="slug">nipporitoneri-330</span>
-  <span class="badge unpushed">❌ 等外包方重改</span></div>
-  <div class="pushline">❌ <b>不兼容、等外包方重改，未推</b>　MC 10:07 定：等外包方重改，新包到了再核、再推；live 不动</div>
+  <span class="badge fixing">🔧 自行修复中</span></div>
+  <div class="pushline">🔧 <b>自行修复中，外包版未推</b>　MC 2026-11-30 12:18 定：不再等外包方重改，这边自行修复；站上 live 已是从零重建版（未动）</div>
   <div class="cnote"><b>编组：</b>2 辆　<b>尺寸（实测 vs 规格）：</b>8.55×2.49×3.325 m，尺寸 0.0%；车门每侧 2 扇全宽双开门（已核实）；朝向已纠正（司机端朝外）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</div>
-  <div class="cnote">端面图与侧面图近乎空白——这正是缺陷本身（UV 采样带透明），不是缺图。</div>
-  <div class="warnline">⚠️ 等外包方重改：UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</div>
+  <div class="cnote"><b>自行修复（2026-11-30，MC 12:18“试着修复一下”）：</b>不再等外包方重改。站上 live 已是从零重建版：脸贴图 1347×1206、每侧 2 扇全宽双开门，车体完整可见；本页三图已换成 live 重建版新鲜渲染（原外包破图文件保留未删）。外包版已拒收：脸仅约 126×128 px、UV 翻转下车体不可见。剩余两项改进等 MC 定：D1 风挡玻璃 0.60 vs 实车 0.83（须重画脸、红线）、D2 裙板 X 盒 0.211 m vs 图纸 0.26 m（UV）。</div>
+  <div class="warnline">⚠️ 外包版缺陷（已拒收）：UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</div>
   <div class="cnote"><b>修复尝试（2026-11-30）：</b>UV 翻转已修好并验证通过，但未推：修复版外包脸贴图仅约 126×128 px，比 live 的 1347×1206 明显偏糊；live 从零重建版（9c128418）保留。修复文件已验证留存为备选；MC 10:07 定等外包方重改，重改新包 MC 10:52 已发来、已核对（结论见下）。</div>
   <div class="cnote"><b>重改核对（2026-11-30）：</b>新包已核对：与修复轮 UV 修复版功能上完全相同（JSON 逐字节一致、贴图像素一致），脸贴图仍约 126×128 px、比 live 的 1347×1206 软一个量级；未推，live 从零重建版保留。</div>
-  <div class="cimg"><img loading="lazy" src="img/nipporitoneri-330_oblique.png" alt="nipporitoneri-330 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/nipporitoneri-330_end.png" alt="nipporitoneri-330 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/nipporitoneri-330_side.png" alt="nipporitoneri-330 侧面"></div>
+  <div class="cimg"><img loading="lazy" src="img/nipporitoneri-330_live_oblique.png" alt="nipporitoneri-330 live 从零重建版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">live 从零重建版——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/nipporitoneri-330_live_end.png" alt="nipporitoneri-330 live 从零重建版特写"></div>
+  <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/nipporitoneri-330_live_side.png" alt="nipporitoneri-330 live 从零重建版侧面"></div>
   <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
