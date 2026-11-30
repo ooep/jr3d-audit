@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>330 外包 v3 截图（17 张）</title>
+<title>330 外包 v3 截图（17 张，已换上 live）</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:40px}
 header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.6;color:#d1d5db}
@@ -20,18 +20,18 @@ a{color:#93c5fd}
 </head>
 <body>
 <header>
-<h1>🎸 330 外包 v3 截图 <span class="hl">17 张（只显示 v3）</span></h1>
-<p>结论：<b>v3 不能直接换</b>。脸是重画不是原图（与图纸脸件 NCC 仅 0.31，live 是 0.88–0.91；风挡 0.898，比被否决的 D1 0.85 还宽）；侧面车号“330”下沿被切约 1/3；车底是真透视洞；D2 裙板 X 盒没解决（0.191/0.215 m，离图纸 0.26 m 仍差 0.04–0.07 m）。live 不动。</p>
+<h1>🎸 330 外包 v3 截图 <span class="hl">17 张（只显示 v3，已换上 live）</span></h1>
+<p>结论：<b>v3 已换上 live</b>。MC 2026-11-30 21:32“可以了就用这个v3吧”、21:37 二次确认“可以了就用这个v3的日暮里列车吧”——4 件事已定（见下）。两辆 GLB 已推（提交 <code>c296c550</code>／<code>99580f96</code>，models-pipeline HEAD <code>99580f96</code>），consist 未动，index 687。脸是重画不是原图（与图纸脸件 NCC 仅 0.31；风挡 0.898）；侧面车号“330”下沿被切约 1/3；车底是真透视洞；D2 裙板 X 盒 0.191/0.215 m，仍为已知局限。模型从 8 材质／11,126 面／2.35 MB 降为单材质／4,200 面／0.26 MB；回退锚点 blob <code>bbc6afc2</code>／<code>4a02fb4e</code>。</p>
 <p>本页只放 v3 的 17 张截图，不并排 live。数字结论见微信 2026-11-30 20:40 汇报；完整核对报告在工作区 <code>mc-review-330-v3-20261130/REPORT.md</code>。</p>
 <p>脸区尺寸：脸本身 512×465 px，司机端整面（脸＋裙板）512×694 px。图集 1024×1024，单材质，MASK 0.5。</p>
 </header>
 <div class="verdict">
-<h2>请 MC 定 4 件事</h2>
+<h2>4 件事已定（MC 2026-11-30 21:32／21:37）</h2>
 <ol>
-<li><b>脸的口径（最关键）：</b>①坚持方案 1（原图脸 0.60）→ v3 脸不合格，不换；②改批宽脸/重画脸 → v3 成候选，但仍须先修第 2 项的两处缺陷才能换。</li>
-<li><b>若选②，两处缺陷怎么修：</b>侧面车号“330”截断、车底透视洞——让外包返修（贴图级修复，不动几何），还是接受现状直接换？</li>
-<li><b>D2 裙板 X 盒：</b>v3 不结 D2；继续保持 live 0.211 m 作已知局限，还是另案修 D2？</li>
-<li><b>live −X 侧镜像字（新发现，与换不换无关）：</b>live 的 −X 侧“330”读作“0ƐƐ”，“NIPPORI TONERI LINER”反字。要不要单独修 live 这一处（小修）？</li>
+<li><b>脸的口径：</b>改批宽脸／重画脸（v3 风挡 0.898，与图纸脸件 NCC 0.31）——原图脸 0.60 口径让位，v3 已换上。</li>
+<li><b>两处缺陷：</b>侧面车号“330”截断、车底透视洞——接受现状直接换，不再让外包返修。</li>
+<li><b>D2 裙板 X 盒：</b>v3 不结 D2；X 盒 0.191/0.215 m 继续作已知局限，不另修。</li>
+<li><b>live −X 侧镜像字：</b>随 v3 换上已修好（v3 文字正读）。</li>
 </ol>
 <p>另：v3 的两处真改进——脸更锐、修好了 live 的 −X 侧镜像字；连接处白缝可接受、优于 v2 的深灰平板，但比 live 差一档。</p>
 </div>
