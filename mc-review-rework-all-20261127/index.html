@@ -63,6 +63,7 @@ code{font-size:12px;word-break:break-all}
 <h1>🎸 返工复核汇总 <span class="hl">205辆</span></h1>
 <p>用法：三批返工（一批 132、二批 70、二轮 3）汇总在一页，按 1–205 顺序重排，每卡同时标原批次＋原号码。每辆只看返工后图，点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可<b>跳转到号码</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。11 辆无修后图/未返工的车放的是现状图，卡片已标“未返工”。</p>
 <p class="stat">返工汇总：共 <b>205</b> 辆 · ✅ 已推 <b>195</b> · ⚠️ 未返工 <b>10</b> · index <b>687</b>（2026-11-30）</p>
+<p>🆕 2026-11-30 外包批原包直推（MC 11:51“嗯推”，7 辆外包原包一个字节不改直接推，22 个 commit，models-pipeline HEAD <code>f7b83f6</code>）：251 <code>7e1f572</code>／<code>2d44712</code>／<code>9e65f83</code>／<code>acda280</code>／<code>0e22c24</code>（5 辆）、105 <code>88452de</code>／<code>076e3b3</code>（2 辆）、横浜10000 <code>b292bb5</code>／<code>98c06da</code>／<code>ed24742</code>（3 辆，3.29 m 版盖掉定稿 2.90 m 版）、京阪8000 <code>32ce210</code>／<code>73b9e37</code>／<code>f761735</code>（3 辆）、1220 <code>df323c5</code>／<code>3190b1f</code>（2 辆）、kiha71 <code>6ff999e</code>／<code>9a387c9</code>／<code>7a06617</code>／<code>0118296</code>（4 辆，矮 11% 照原样）、四国8000 <code>4012471</code>／<code>99d80ac</code>／<code>f7b83f6</code>（3 辆，错 car3 照原样）。330 未推（等外包方重改，live 不动）。汇总页已推总数不变（195），因 7 辆此前均已计入已推（8000／1220 此前为 live 合规、已计入已推之列）；R5 页已推 21→23。</p>
 <p>🆕 2026-11-30 外包批重改（MC 10:52 发来 6 辆修复版新包，逐辆实测、不采信对方自称）：3 辆新包优于 live、已推（9 个 commit，models-pipeline HEAD <code>4ea8849</code>）：05 <code>549a95f</code>／<code>f2b611a</code>（car1＋car3 脸贴图 1:1 复原，car2 未动）、京王1000 <code>2ede119</code>／<code>85a5637</code>／<code>c365c91</code>／<code>1838fa5</code>／<code>2ee6082</code>（地板绕向＋轮距＋纯色件 UV，consist 未动）、kiha127 <code>e359a6d</code>／<code>4ea8849</code>（“Kishin”标志去镜像，consist flip:true 未动）。3 辆未推（live 不动）：8500（远侧翻错轴、鼻纹上尾）、3000（两头司机室朝内＋car3 重得受电弓）、330（新包与修复轮 UV 修复版功能相同、脸仍偏糊）。汇总页已推总数不变（195），因 3 辆此前均已在已推之列；R5 页已推仍为 21。</p>
 <p>🆕 2026-11-30 外包批修复（MC 08:06“尝试修复一下”，9 辆不兼容车）：6 辆修好已推（20 个 commit，models-pipeline HEAD <code>02b07aa</code>）：05 <code>7241759</code>／<code>b81a97e</code>／<code>ef260ee</code>（UV v 重映射）、8500 <code>6a3214d</code>／<code>9b8468a</code>（UV v 重映射＋鼻脸图纸重裁）、3000 <code>9fe1848</code>／<code>8b338bc</code>／<code>a11c0f6</code>／<code>d8eecbf</code>（UV v 重映射＋收纳 Y180）、京王1000 <code>8551a41</code>／<code>ff66bd9</code>／<code>eee47f3</code>／<code>3588a13</code>／<code>e85cf39</code>（绕向朝外＋UV v 重映射＋consist 站内格式）、5800 <code>d2e4f95</code>／<code>5dc7939</code>／<code>1342f1e</code>／<code>fc71b9e</code>（consist.json 重写补 model 字段）、kiha127 <code>6d5aebb</code>／<code>02b07aa</code>（consist 两车 flip:true）；另 3 辆修后未推（330 脸贴图太糊、kiha71 合规修不了、8000 car3 本就正确），见<a href="https://ooep.github.io/jr3d-audit/mc-review-external-20261130/">外包批专页</a>。汇总页已推总数不变（195），因 6 辆此前均已在已推之列；R5 页已推 17→21。</p>
 <p>🆕 2026-11-30 外包批（MC 01:10“不用改、直接用，只核兼容性”，19 辆）：5 辆照原样推（14 个 commit：bec819 <code>5799427</code>／<code>8858dc8</code>、keihan-700 <code>af67ac3</code>／<code>8c08352</code>、matuura-mr600 <code>82a355b</code>、nagoyasub-2000 <code>d12fecb</code>／<code>94a8d7f</code>／<code>684442c</code>／<code>9dfa4d3</code>／<code>f37bbfc</code>／<code>8b11597</code>、kintetsu-22600 <code>c95091e</code>／<code>82420c1</code>／<code>c1965f2</code>，models-pipeline HEAD <code>c1965f2</code>）；22600 编组顺序随包纠正为 Mc–T–M（live 错 Mc–M–T）；另 5 辆带偏差、9 辆不兼容留待 MC 定，见<a href="https://ooep.github.io/jr3d-audit/mc-review-external-20261130/">外包批专页</a>。汇总页已推总数不变（195），因 5 辆此前均已在已推之列。</p>
@@ -517,13 +518,13 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">其他：这个司机室贴图一看就不对（第五轮）</div>
   <div class="cquote">💬 MC 原话：编组错误</div>
-  <div class="cinfo"><b>根因：</b>R4 只翻 UV：翻转后玻璃（贴图 rows 296–429）落在 v 0.69 之外、根本不被采样——脸面实际没有玻璃，只有深色弧＋3 灯；行先框落在脸底，实车在黑带上。<br><b>修法：</b>司机端全部重做批：两端鼻锥按图纸侧立面 A1 重建：前脸→直纹网格、侧壁压轮廓、车顶截断至 d≥3.89 m、肩填充片；鼻尖 y1.75 m、顶缘后缩 3.88 m；脸贴图未动（front f02625db）。<br><b>像素证据：</b>轮廓 vs 图纸轮廓表最差 |dz| 0.0037 m（≤0.05 m）；开边 0、非流形 0；8 张贴图 md5 与 live 全同；3／4 视图车顶线连续下降、无平顶折点；两端鼻锥均下倾。<br><b>提交：</b><code>57f2ab6</code>＋<code>e42d482</code>（car4＋car5，司机端全部重做批已推）</div>
+  <div class="cinfo"><b>根因：</b>R4 只翻 UV：翻转后玻璃（贴图 rows 296–429）落在 v 0.69 之外、根本不被采样——脸面实际没有玻璃，只有深色弧＋3 灯；行先框落在脸底，实车在黑带上。<br><b>修法：</b>司机端全部重做批：两端鼻锥按图纸侧立面 A1 重建：前脸→直纹网格、侧壁压轮廓、车顶截断至 d≥3.89 m、肩填充片；鼻尖 y1.75 m、顶缘后缩 3.88 m；脸贴图未动（front f02625db）。<br><b>像素证据：</b>轮廓 vs 图纸轮廓表最差 |dz| 0.0037 m（≤0.05 m）；开边 0、非流形 0；8 张贴图 md5 与 live 全同；3／4 视图车顶线连续下降、无平顶折点；两端鼻锥均下倾。<br><b>提交：</b><code>7e1f572</code>＋<code>2d44712</code>＋<code>9e65f83</code>＋<code>acda280</code>＋<code>0e22c24</code>（car1＋car2＋car3＋car4＋car5 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：高 +2.09%、受电弓顶 +12.9%、鼻锥裙板 y<0.55 m 镂空、目的地框只出现一次在鼻下区；实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   <div class="warnline">⚠️ 2026-11-29 页图重渲：本卡三张图原由 H1 渲染器所出，查出三处 bug（背面剔除反、flipY 反、fy 公式反），端面图曾呈内部隧道假象、贴图上下颠倒、纵向压扁；本次用修正版渲染器重渲，模型未动（合规结论不变）。</div>
   <div class="warnline">⚠️ 待 MC 定：三带比例是否接受（或授权按正射照片标定后微调三带下移 0.1–0.2 m）；脸 24% 各向异性（横向 130.2 vs 纵向 105.0 px／m，图纸脸件纵横比 1.30 vs 模型脸 1.05，图纸自身纵横比）。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_kits_1.png" alt="jr-east-251 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_kits_2.png" alt="jr-east-251 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_kits_3.png" alt="jr-east-251 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_push7_1.png" alt="jr-east-251 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_push7_2.png" alt="jr-east-251 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-east-251_push7_3.png" alt="jr-east-251 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -953,12 +954,12 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">其他：司机端贴图错误（第五轮）</div>
   <div class="cquote">💬 MC 原话：编组错误</div>
-  <div class="cinfo"><b>根因：</b>司机面本身是对的（R4 rotCW 后全景风挡、金字、圆灯、金方块俱全）；错的是裙板：上面是一条脸面特征条（黑矩＋金框＋圆灯＋金矩），而不是实车下部（绿裙板＋中央黑联挂器口袋）。根因：司机室件是逆时针转 90° 画的，裙板源取成了脸的右侧条。<br><b>修法：</b>司机端全部重做批：car2／car3 贯通端裙板白胶耳逐行同行面板中位数填充（绿 67,145,113；row 28 黑线 35,31,32）；脸／头型／头标牌合规不动。<br><b>像素证据：</b>裙板白像素 rows 0–28：car2 1,673→0、car3 1,643→0；渲染裙带浅灰 1,544 px → 0（4 端）；每车仅 2 张裙板贴图变，其余逐字节相同；水密 0／0／0。<br><b>提交：</b><code>772bf96</code>（car2＋car3 裙板白胶耳清除，司机端全部重做批已推）</div>
+  <div class="cinfo"><b>根因：</b>司机面本身是对的（R4 rotCW 后全景风挡、金字、圆灯、金方块俱全）；错的是裙板：上面是一条脸面特征条（黑矩＋金框＋圆灯＋金矩），而不是实车下部（绿裙板＋中央黑联挂器口袋）。根因：司机室件是逆时针转 90° 画的，裙板源取成了脸的右侧条。<br><b>修法：</b>司机端全部重做批：car2／car3 贯通端裙板白胶耳逐行同行面板中位数填充（绿 67,145,113；row 28 黑线 35,31,32）；脸／头型／头标牌合规不动。<br><b>像素证据：</b>裙板白像素 rows 0–28：car2 1,673→0、car3 1,643→0；渲染裙带浅灰 1,544 px → 0（4 端）；每车仅 2 张裙板贴图变，其余逐字节相同；水密 0／0／0。<br><b>提交：</b><code>6ff999e</code>＋<code>9a387c9</code>＋<code>7a06617</code>＋<code>0118296</code>（car1＋car2＋car3＋car4 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：车高矮 11%（3.60 m vs 实车 4.05 m）、车头圆鼻。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   <div class="warnline">⚠️ 待 MC 定：金色方块左右：图纸脸件左侧有、右侧无（＝live），实车照片两侧皆有，补第二块属无图纸依据的发明，等 MC 定；实车风挡后倾 vs 图纸平面，以图纸为准。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_h25_1.png" alt="jr-kyusyu-kiha71 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 贯通端端面 car2（修后）</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_h25_2.png" alt="jr-kyusyu-kiha71 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 贯通端端面 car3（修后）</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_h25_3.png" alt="jr-kyusyu-kiha71 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_push7_1.png" alt="jr-kyusyu-kiha71 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 贯通端端面 car2（修后）</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_push7_2.png" alt="jr-kyusyu-kiha71 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 贯通端端面 car3（修后）</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-kyusyu-kiha71_push7_3.png" alt="jr-kyusyu-kiha71 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -1033,14 +1034,14 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-58" data-num="58" data-slug="jr-shikoku-8000" data-orig="第一批 #180" data-pushed="pushed">
   <div class="chead"><span class="num">#58</span> <span class="orig">第一批 #180</span> <span class="slug">jr-shikoku-8000</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">其他：这个司机室贴图一看就不对（第五轮）</div>
   <div class="cquote">💬 MC 原话：其他：头型和贴图都有点问题</div>
-  <div class="cinfo"><b>根因：</b>只错脸部贴图，鼻锥几何不动：风挡玻璃是灰色（~100–190 渐变），不是黑色；玻璃下有一条黑带，实车玻璃下直接是银鼻锥；裙板有圆灯＋深色竖条，实车下鼻是素银＋联挂器凹口。<br><b>修法：</b>司机端全部重做批：合规不推：鼻锥真实曲面（z 纵深 1.412 m、风挡 53.5°、弧长 2.106 m），与实车照片一致，不重建；car3 脸特征行与图纸第 3 页脸件对齐（rot180，误差 <3%）。<br><b>像素证据：</b>car3 脸 NCC 0.21–0.28 系 ~×0.5 非线性暗化（同 car1 已接受做法）＋UV 死像素行所致，非重画；布局／元素全对。<br><b>提交：</b>合规无新推（末触 <code>f190769</code>）</div>
+  <div class="cinfo"><b>根因：</b>只错脸部贴图，鼻锥几何不动：风挡玻璃是灰色（~100–190 渐变），不是黑色；玻璃下有一条黑带，实车玻璃下直接是银鼻锥；裙板有圆灯＋深色竖条，实车下鼻是素银＋联挂器凹口。<br><b>修法：</b>司机端全部重做批：合规不推：鼻锥真实曲面（z 纵深 1.412 m、风挡 53.5°、弧长 2.106 m），与实车照片一致，不重建；car3 脸特征行与图纸第 3 页脸件对齐（rot180，误差 <3%）。<br><b>像素证据：</b>car3 脸 NCC 0.21–0.28 系 ~×0.5 非线性暗化（同 car1 已接受做法）＋UV 死像素行所致，非重画；布局／元素全对。<br><b>提交：</b><code>4012471</code>＋<code>99d80ac</code>＋<code>f7b83f6</code>（car1＋car2＋car3 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：两端鼻均为 32° 楔（live 是 53.5° 曲面刃）、car3 是错车（[楔、中间、楔] 编组不存在）。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_h25_1.png" alt="jr-shikoku-8000 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_h25_2.png" alt="jr-shikoku-8000 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_h25_3.png" alt="jr-shikoku-8000 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_push7_1.png" alt="jr-shikoku-8000 外包原包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">外包原包版——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_push7_2.png" alt="jr-shikoku-8000 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-shikoku-8000_push7_3.png" alt="jr-shikoku-8000 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -1166,12 +1167,12 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">胶耳未清（第五轮）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>live 确有耳：司机面＋连挂端两侧，黄色梯形耳通高带折线；第四轮填了平色常数 (228,182,70)，把蓝腰带涂成平黄——正是 MC 点名的纯色块；前几轮只测白色，漏掉了与车身同色的耳。<br><b>修法：</b>套件建模批（2026-11-29）：car2 脸 rows 270–274 实色蓝杠（44,98,145，横贯右前灯）系 builder artifact，图纸两脸件重裁均无；从 car1 同框移植 140 px（同一图纸、同一亮度管线，无生成无填色）；car1 不动。<br><b>像素证据：</b>其余 43 个 bufferView 逐字节全同；NCC 0.6971→0.6973；GLB 1,675,324→1,684,624 B；model.check 0／0／0。<br><b>提交：</b><code>1d4d80b</code>（car2 脸去 5 行蓝杠，套件建模批已推）</div>
+  <div class="cinfo"><b>根因：</b>live 确有耳：司机面＋连挂端两侧，黄色梯形耳通高带折线；第四轮填了平色常数 (228,182,70)，把蓝腰带涂成平黄——正是 MC 点名的纯色块；前几轮只测白色，漏掉了与车身同色的耳。<br><b>修法：</b>套件建模批（2026-11-29）：car2 脸 rows 270–274 实色蓝杠（44,98,145，横贯右前灯）系 builder artifact，图纸两脸件重裁均无；从 car1 同框移植 140 px（同一图纸、同一亮度管线，无生成无填色）；car1 不动。<br><b>像素证据：</b>其余 43 个 bufferView 逐字节全同；NCC 0.6971→0.6973；GLB 1,675,324→1,684,624 B；model.check 0／0／0。<br><b>提交：</b><code>88452de</code>＋<code>076e3b3</code>（car1＋car2 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：受电弓半升起状（顶 4.485 m）、侧面内容整体低约 0.3 m、车顶拱过深 0.56 m。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   <div class="warnline">⚠️ 待 MC 定：单黄现役涂装（仍用福塩線黄涂装＋蓝带，等 MC 定）。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_kits_1.png" alt="jr-west-105 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_kits_2.png" alt="jr-west-105 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_kits_3.png" alt="jr-west-105 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_push7_1.png" alt="jr-west-105 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_push7_2.png" alt="jr-west-105 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/jr-west-105_push7_3.png" alt="jr-west-105 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -1318,12 +1319,12 @@ code{font-size:12px;word-break:break-all}
   <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">贴图颠倒（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>live 确有耳（两端司机面各一处）：第四轮修法在 live，但两端修法互换过（鸽徽渲染在脸宽 0.422，实车 8051 应为 0.57），胶耳是另一处残留。<br><b>修法：</b>司机端全部重做批：鸽徽重裁图纸（300 dpi，翻转一次）贴回图纸位置 rows 250–316、x156–264（原偏低 40 行／0.25 m、偏宽 20%）；腾空区邻接橙色填；白耳 rows 55–78 邻接黑色填；裙板斜纹 rows 528–537 邻接灰填；car1／car3 同换。<br><b>像素证据：</b>front 白耳白像素 rows 55–78：129→0；鸽徽目检已复位（居中于黑拱／橙交界、白鸽正读，与实车 8051 照片一致）；两端一致（雨刮都在观察者右侧），白耳已清，裙板无斜纹。<br><b>提交：</b><code>0ae69bc</code>（car1＋car3 鸽徽复位＋白耳清除，司机端全部重做批已推）</div>
+  <div class="cinfo"><b>根因：</b>live 确有耳（两端司机面各一处）：第四轮修法在 live，但两端修法互换过（鸽徽渲染在脸宽 0.422，实车 8051 应为 0.57），胶耳是另一处残留。<br><b>修法：</b>司机端全部重做批：鸽徽重裁图纸（300 dpi，翻转一次）贴回图纸位置 rows 250–316、x156–264（原偏低 40 行／0.25 m、偏宽 20%）；腾空区邻接橙色填；白耳 rows 55–78 邻接黑色填；裙板斜纹 rows 528–537 邻接灰填；car1／car3 同换。<br><b>像素证据：</b>front 白耳白像素 rows 55–78：129→0；鸽徽目检已复位（居中于黑拱／橙交界、白鸽正读，与实车 8051 照片一致）；两端一致（雨刮都在观察者右侧），白耳已清，裙板无斜纹。<br><b>提交：</b><code>32ce210</code>＋<code>73b9e37</code>＋<code>f761735</code>（car1＋car2＋car3 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：平顶（live 为弧顶）、车轮横向椭圆 1.5×、裙板下 40% 黑色填充、脸分辨率低 139×124。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   <div class="warnline">⚠️ 待 MC 定：头灯偏低约 20 行（0.13 m）是否移（live 约 rows 370–410，图纸应为 rows 354–382；移头灯须重贴橙带，风险大于收益，建议暂留）；脸整体约 8% 竖向拉伸是否重贴（建议接受现状，小于 485 先例 21.7%）。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_h25_1.png" alt="keihan-8000 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_h25_2.png" alt="keihan-8000 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_h25_3.png" alt="keihan-8000 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_push7_1.png" alt="keihan-8000 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_push7_2.png" alt="keihan-8000 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/keihan-8000_push7_3.png" alt="keihan-8000 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -1480,14 +1481,14 @@ code{font-size:12px;word-break:break-all}
 </section>
 <section class="card" id="car-85" data-num="85" data-slug="kintetsu-1220" data-orig="第一批 #259" data-pushed="pushed">
   <div class="chead"><span class="num">#85</span> <span class="orig">第一批 #259</span> <span class="slug">kintetsu-1220</span>
-  <span class="badge ok">✅ live 合规</span></div>
+  <span class="badge ok">✅ 已推</span></div>
   <div class="cmeta">贴图颠倒（第五轮）（原始理由，仅供参考）</div>
   <div class="cquote">💬 MC 原话：贴图颠倒</div>
-  <div class="cinfo"><b>根因：</b>live 确有耳（顶角＋底角白纸）：第四轮修法在 live；脸正确（行先绿左、1223 右上、右雨刮均与实车 1321 一致），错在司机端裙板白围裙＋纸模梯形折线。<br><b>修法：</b>司机端全部重做批：合规不推：脸 NCC 0.943（rot180，拉伸 0.979）；方向正确（1223 右上、绿框左上）；car2_end1 底部浅灰带 rows 231–296 是图纸内容（贯通端件白色下带＋车门下半），非白纸；头型平面，图纸亦平。<br><b>像素证据：</b>脸 NCC 0.943；风挡／行先／雨刮位置与实车一致。<br><b>提交：</b>合规无新推（末触 <code>1e38137</code>）</div>
+  <div class="cinfo"><b>根因：</b>live 确有耳（顶角＋底角白纸）：第四轮修法在 live；脸正确（行先绿左、1223 右上、右雨刮均与实车 1321 一致），错在司机端裙板白围裙＋纸模梯形折线。<br><b>修法：</b>司机端全部重做批：合规不推：脸 NCC 0.943（rot180，拉伸 0.979）；方向正确（1223 右上、绿框左上）；car2_end1 底部浅灰带 rows 231–296 是图纸内容（贯通端件白色下带＋车门下半），非白纸；头型平面，图纸亦平。<br><b>像素证据：</b>脸 NCC 0.943；风挡／行先／雨刮位置与实车一致。<br><b>提交：</b><code>df323c5</code>＋<code>3190b1f</code>（car1＋car2 外包原包直推，models-pipeline HEAD <code>f7b83f6</code>）<br><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：车高 3.77 m（−6.91%，与 live 逐项相同、推上站不会矮一毫米）、脸纵向拉伸 1.098。consist 未动。本卡三张图已重渲为推上后的原包版。</div>
   
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_h25_1.png" alt="kintetsu-1220 现状图（live 合规）——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">现状图（live 合规）——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_h25_2.png" alt="kintetsu-1220 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_h25_3.png" alt="kintetsu-1220 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_push7_1.png" alt="kintetsu-1220 外包原包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">外包原包版——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_push7_2.png" alt="kintetsu-1220 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/kintetsu-1220_push7_3.png" alt="kintetsu-1220 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
@@ -3452,15 +3453,16 @@ code{font-size:12px;word-break:break-all}
 <section class="card" id="car-201" data-num="201" data-slug="yokohamasub-10000" data-orig="第二批 #520" data-pushed="pushed">
   <div class="chead"><span class="num">#201</span> <span class="orig">第二批 #520</span> <span class="slug">yokohamasub-10000</span>
   <span class="badge ok">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　提交 <code>190a989</code>＋<code>5681e72</code>（car1＋car3 裙板收短＋车底白条填平，models-pipeline）<br><span style="color:#666">套件建模批 2026-11-29，models-pipeline HEAD <code>835a4cf</code></span></div><div class="cmeta">类别：贴图颠倒；另左缘胶耳无干净修法，批 2 暂缓（第五轮）（原始理由，仅供参考）</div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>b292bb5</code>＋<code>98c06da</code>＋<code>ed24742</code>（car1＋car2＋car3 原包照原样推（3.29 m 版，定稿 2.90 m 版被盖），consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：高 3.29 m，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%，定稿版被盖；端面 y<0.51 不再镂空（黑底箱前凸）。consist 未动（live name 更具体，保留）。本卡三张图已重渲为推上后的原包版。</div><div class="cmeta">类别：贴图颠倒；另左缘胶耳无干净修法，批 2 暂缓（第五轮）（原始理由，仅供参考）</div>
   <div class="cnote"><b>MC 原话：</b>贴图颠倒</div>
   <div class="cnote"><b>根因：</b>R4 只做了整图翻转＋UV vmax→1.0，几何鼻型从未动过：实测 live car1/car3 侧面轮廓顶部恒定、底部恒定、半宽恒定，前脸扁平垂直面——完美长方体盒子，屋顶线水平到端面再直角下折（不是胶耳，胶耳第四轮已修）。</div>
   <div class="cnote"><b>修法：</b>套件建模批（2026-11-29）：裙板白填充收短（底行 y 0→0.510 m、v 1.0→0.4070，内容像素无新色）；车底白竖条填平（under cols 1095–1110 × rows 110–333 不透明白条，同行邻接带色线性插值填平，alpha 未动）；其余 6 张贴图逐字节相同。</div>
   <div class="cnote"><b>像素证据：</b>under RGB diff 3,313 px（x 1095–1110、y 110–328）；model.check car1／car3 各 15,408 tris、77.62 m³、0／0／0、水密；car2 未动。</div>
   <div class="warnline">⚠️ 待 MC 定：端面正视图 y<0.51 m 处现为背景（侧面／斜视角是暗色车底；若觉得端面发空，需另派加暗色挡板）；车钩盒仍在图纸原位 y 0.52–0.83 m（实车约 0.2–0.5 m 偏低），按实车下移须另派。</div>
-  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_kits_1.png" alt="yokohamasub-10000 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
-  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_kits_2.png" alt="yokohamasub-10000 特写"></div>
-  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_kits_3.png" alt="yokohamasub-10000 特写"></div>
+  <div class="cimg"><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_push7_1.png" alt="yokohamasub-10000 修后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="ccap">修后——斜视角</div></div>
+  <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_push7_2.png" alt="yokohamasub-10000 特写"></div>
+  <div class="cev"><div class="cevlab">🔍 另一端端面</div><img loading="lazy" src="../mc-review-rework5-20261127/img/yokohamasub-10000_push7_3.png" alt="yokohamasub-10000 特写"></div>
     <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>

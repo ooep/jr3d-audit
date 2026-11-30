@@ -59,7 +59,8 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <header>
 <h1>🎸 外包批 19 辆兼容性审核 <span class="hl">19辆</span></h1>
 <p>结论：MC 2026-11-30 01:07 发来外包批（另一 AI 做的最后一批硬骨头，19 个包）；01:10 定“不用改、直接用，只核兼容性（尺寸对规范）”。核对结果：<b>11 辆已推</b>（5 辆兼容照原样推＋6 辆修复后推），<b>5 辆带偏差 MC 已定搁置不推</b>，<b>3 辆不兼容、修复未推、等外包方重改</b>。系统性缺陷：UV v 翻转（OpenGL v=0 底行 vs glTF v=0 顶行）在 <b>5 辆车</b>上出现（05、8500、330、3000、京王1000），外包方自带渲染均用同样翻转的渲染器、掩盖了缺陷。只看新鲜渲染图，不放修前／对比图；修复后推的 6 辆放的是修复后渲染图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。</p>
-<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>11</b> · ⚠️ 带偏差搁置不推 <b>5</b> · ❌ 不兼容等外包方重改 <b>3</b> · index <b>687</b> 个模型（models-pipeline <b>4ea8849</b>，2026-11-30）</p>
+<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>18</b> · ⚠️ 带偏差搁置不推 <b>0</b> · ❌ 不兼容等外包方重改 <b>1</b> · index <b>687</b> 个模型（models-pipeline <b>f7b83f6</b>，2026-11-30）</p>
+<p>🆕 2026-11-30 外包批原包直推（MC 11:51“嗯推”，7 辆外包原包一个字节不改直接推，22 个 commit，models-pipeline HEAD <code>f7b83f6</code>）：251 <code>7e1f572</code>／<code>2d44712</code>／<code>9e65f83</code>／<code>acda280</code>／<code>0e22c24</code>（5 辆）、105 <code>88452de</code>／<code>076e3b3</code>（2 辆）、横浜10000 <code>b292bb5</code>／<code>98c06da</code>／<code>ed24742</code>（3 辆，3.29 m 版盖掉定稿 2.90 m 版）、京阪8000 <code>32ce210</code>／<code>73b9e37</code>／<code>f761735</code>（3 辆）、1220 <code>df323c5</code>／<code>3190b1f</code>（2 辆）、kiha71 <code>6ff999e</code>／<code>9a387c9</code>／<code>7a06617</code>／<code>0118296</code>（4 辆，矮 11% 照原样）、四国8000 <code>4012471</code>／<code>99d80ac</code>／<code>f7b83f6</code>（3 辆，错 car3 照原样）。330 未推（等外包方重改，live 不动）。本页已推 11→18、搁置 5→0、等重改 3→1（仅剩 330）。</p>
 <p>🆕 2026-11-30 外包批重改（MC 10:52 发来 6 辆修复版新包，逐辆实测、不采信对方自称）：3 辆新包优于 live、已推（9 个 commit，models-pipeline HEAD <code>4ea8849</code>）：05 <code>549a95f</code>／<code>f2b611a</code>（car1＋car3 脸贴图 1:1 复原，car2 未动）、京王1000 <code>2ede119</code>／<code>85a5637</code>／<code>c365c91</code>／<code>1838fa5</code>／<code>2ee6082</code>（地板绕向＋轮距＋纯色件 UV，consist 未动）、kiha127 <code>e359a6d</code>／<code>4ea8849</code>（“Kishin”标志去镜像，consist flip:true 未动）。3 辆未推（live 不动）：8500（远侧翻错轴、鼻纹上尾）、3000（两头司机室朝内＋car3 重得受电弓）、330（新包与修复轮 UV 修复版功能相同、脸仍偏糊）。本页已推仍为 11 辆（3 辆此前已在已推之列，只换新提交与新图）。</p>
 <p>🆕 2026-11-30 外包批修复（MC 08:06“尝试修复一下”，9 辆不兼容车）：6 辆修好已推（20 个 commit，models-pipeline HEAD <code>02b07aa</code>）：05 <code>7241759</code>／<code>b81a97e</code>／<code>ef260ee</code>（UV v 重映射）、8500 <code>6a3214d</code>／<code>9b8468a</code>（UV v 重映射＋鼻脸图纸重裁，“2016”正立、白头灯）、3000 <code>9fe1848</code>／<code>8b338bc</code>／<code>a11c0f6</code>／<code>d8eecbf</code>（UV v 重映射＋收纳 Y180，car3 受电弓条已遮盖）、京王1000 <code>8551a41</code>／<code>ff66bd9</code>／<code>eee47f3</code>／<code>3588a13</code>／<code>e85cf39</code>（绕向朝外＋UV v 重映射＋consist 站内格式）、5800 <code>d2e4f95</code>／<code>5dc7939</code>／<code>1342f1e</code>／<code>fc71b9e</code>（consist.json 重写补 model 字段）、kiha127 <code>6d5aebb</code>／<code>02b07aa</code>（consist 两车 flip:true）。3 辆修后未推：330（UV 已修好并验证，但修复版脸贴图仅约 126×128 px、比 live 的 1347×1206 明显偏糊，live 从零重建版保留，修复文件为备选）、kiha71（合规修不了：图纸脸件 1.248 vs 实车脸 0.993，正确高度下须拉伸 ≥1.26×，外包 1.055× 只因车矮 11% 才成立）、8000（car3 在 live 上本就正确、逐字节一致，推外包 car1/car2 会把鼻子退化成 32° 楔）。5 辆带偏差车 MC 10:07 定搁置不推；3 辆修后未推 MC 10:07 定等外包方重改（新包到了再核、再推，live 不动），其中 330 的重改新包 MC 10:52 已发来、正在核对，kiha71／8000 尚未返包。本页已推 5→11、不兼容 9→3。</p>
 <p>🆕 2026-11-30 JSON 补（MC 10:07“JSON 补一下”）：5800／kiha127／京王1000 的 consist 已在修复轮补好推上；另核出名古屋2000 的 consist.json 同样无 model 字段（站源码只读 car.model，无 file 回退）、car_length_m 还是数组，已补 model 字段＋标量车长推上（models-pipeline <code>bb960a4</code>，GLB 未动）。</p>
@@ -72,18 +73,18 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <tr><td>#108</td><td>matuura-mr600<br><span style="color:#888">松浦鉄道 MR600形</span></td><td>✅ 已推</td><td>1 辆</td><td>全合规；高 −5.95% 与 live 相同（图纸固有）；MR 标志实测 y 2.27–2.53 m（比 live 的 3.00–3.32 m 更接近图纸）；侧面为纯图纸布局，视觉结果与 live 相同。兼容，照原样推。consist.json 与 live 内容完全一致，无需改动。</td></tr>
 <tr><td>#95</td><td>kintetsu-5800<br><span style="color:#888">近鉄5800系</span></td><td>✅ 已推</td><td>4 辆</td><td>20.72–20.75×2.80×3.77 m，高 −9.2% 与 live 相同；端面 1:1 无挤压（风挡比 1.604 vs live 1.628）。GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</td></tr>
 <tr><td>#123</td><td>nagoyasub-2000<br><span style="color:#888">名古屋市営地下鉄2000形</span></td><td>✅ 已推</td><td>6 辆</td><td>15.58×3.44×2.546 m，0.00%；脸为图纸真裁切（模板匹配 NCC 0.9799）；胶耳未回归（脸右 14% 均值 86.5 vs 修复后 live 98.1）；3 门／侧；车轮圆；y_min=0。兼容，照原样推。已记录偏差：水密 0／10／0（under 侧板双面四边形，渲染不可见）；脸分辨率低 129×124 vs live 453×483；无 NORMAL。consist 用 "file" 键（与 live 同构）；2026-11-30 已补 model 字段＋标量车长（<code>bb960a4</code>，GLB 未动）。</td></tr>
-<tr><td>#201</td><td>yokohamasub-10000<br><span style="color:#888">横浜市営地下鉄10000形</span></td><td>⚠️ 带偏差搁置不推</td><td>3 辆</td><td>脸为套件正确窗口（平移 +2,+1 px 后 NCC 0.9708）。高 3.29 m——比实车 3.105 m 高 5.96%，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%。高度来源是顶部侧立面插图横向比例量纵向，门与脸件均指向约 2.9 m，但无法彻底证伪，MC 10:07 定搁置不推。另端面 y&lt;0.51 不再镂空（加保险杠板＋整宽黑底箱前凸 0.24 m，致 GLB 长 15.86 m），与 live 批复不同；端面图底部全宽黑带为纯色填充；包内无渲染图，无法核对。</td></tr>
-<tr><td>#75</td><td>keihan-8000<br><span style="color:#888">京阪8000系</span></td><td>⚠️ 带偏差搁置不推</td><td>3 辆</td><td>高 3.60 m（−14.4%）与 live 共有（纸模画矮），不作新回归；car3 短 0.2 m（18.726 vs 规格 18.9）。脸为图纸裁切且两项 live 已知问题均改善（车灯 1.35 m vs live 偏低的 1.12 m；脸映射各向同性、无 8% 拉伸）；但平顶（live 为弧顶）、车轮横向椭圆 1.5×（live 车轮更接近圆）、裙板下 40% 黑色填充、脸分辨率低 139×124。</td></tr>
+<tr><td>#201</td><td>yokohamasub-10000<br><span style="color:#888">横浜市営地下鉄10000形</span></td><td>✅ 已推</td><td>3 辆</td><td>脸为套件正确窗口（平移 +2,+1 px 后 NCC 0.9708）。高 3.29 m——比实车 3.105 m 高 5.96%，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%。高度来源是顶部侧立面插图横向比例量纵向，门与脸件均指向约 2.9 m，但无法彻底证伪，MC 10:07 定搁置不推。另端面 y&lt;0.51 不再镂空（加保险杠板＋整宽黑底箱前凸 0.24 m，致 GLB 长 15.86 m），与 live 批复不同；端面图底部全宽黑带为纯色填充；包内无渲染图，无法核对。</td></tr>
+<tr><td>#75</td><td>keihan-8000<br><span style="color:#888">京阪8000系</span></td><td>✅ 已推</td><td>3 辆</td><td>高 3.60 m（−14.4%）与 live 共有（纸模画矮），不作新回归；car3 短 0.2 m（18.726 vs 规格 18.9）。脸为图纸裁切且两项 live 已知问题均改善（车灯 1.35 m vs live 偏低的 1.12 m；脸映射各向同性、无 8% 拉伸）；但平顶（live 为弧顶）、车轮横向椭圆 1.5×（live 车轮更接近圆）、裙板下 40% 黑色填充、脸分辨率低 139×124。</td></tr>
 <tr><td>#90</td><td>kintetsu-22600<br><span style="color:#888">近鉄22600系 Ace</span></td><td>✅ 已推</td><td>3 辆</td><td>尺寸合规；高 −2.4% 与 live 共有；脸为图纸真裁切（NCC 0.9349）；Ace 标记双面正向可读（live 的 sideR 镜像问题已修正）；车轮圆。兼容，照原样推。编组顺序已纠正为正确的 Mc–T–M（live 是错的 Mc–M–T，受电弓验证：car1 Mc 有弓、car2 T 无弓、car3 M 有弓，两弓均朝内侧）。已记录偏差：平顶（脸纹理画有弧线，观感仍带弧度）、整灰裙板、端件 1.067×、car3 底纹复用 car2 的；双车钩盒比 live 更干净（单盒＋黑带）。</td></tr>
 <tr><td>#72</td><td>jr-west-kiha127<br><span style="color:#888">JR西日本キハ127系</span></td><td>✅ 已推</td><td>2 辆</td><td>尺寸精确（高 4.04 m，0% 偏差，反而比 live 的 3.65 m 好）。朝向反了：两头司机室朝内，站上两端只看到素灰贯通门板（新鲜端视图实证）。修复是 consist.json 两车加 "flip": true（不动 GLB，元数据级），须 MC 拍板后才能动。</td></tr>
-<tr><td>#66</td><td>jr-west-105<br><span style="color:#888">JR西日本105系</span></td><td>⚠️ 带偏差搁置不推</td><td>2 辆</td><td>涂装正确（福盐黄＋蓝带）；car2 脸无蓝条 artifact；脸拉伸仅 +2.4%。受电弓半升起状（顶 4.485 m，折叠应约 4.05 m）；侧面内容整体低约 0.3 m（蓝带 1.39–1.65 m vs live 1.70–1.98 m）；车顶拱过深 0.56 m。</td></tr>
+<tr><td>#66</td><td>jr-west-105<br><span style="color:#888">JR西日本105系</span></td><td>✅ 已推</td><td>2 辆</td><td>涂装正确（福盐黄＋蓝带）；car2 脸无蓝条 artifact；脸拉伸仅 +2.4%。受电弓半升起状（顶 4.485 m，折叠应约 4.05 m）；侧面内容整体低约 0.3 m（蓝带 1.39–1.65 m vs live 1.70–1.98 m）；车顶拱过深 0.56 m。</td></tr>
 <tr><td>#74</td><td>keihan-700<br><span style="color:#888">京阪700形</span></td><td>✅ 已推</td><td>2 辆</td><td>车体高 3.975 m（−0.1%）；拉伸 10.4–12.6% 与 live 待定的 10% 同量级；菱形受电弓呈折叠状；朝向、脸、轮子均正确。兼容，照原样推。</td></tr>
 <tr><td>#79</td><td>keio-1000<br><span style="color:#888">京王1000系</span></td><td>✅ 已推</td><td>5 辆</td><td>高矮 10%（3.645 vs 4.045/4.0565 m）；端车被站内缩放 −2.1%（0.42 m 车钩计入长度）。侧墙＋车顶三角面绕向朝内（n·out = −1.00，5 车全部；live +1.00）：站内 three.js FrontSide 剔除下车身不可见，新鲜侧面渲染只剩端盖＋转向架。另 consist.json 非站内格式、无 "1707"、行先表示器空白。修复须重建 GLB。</td></tr>
-<tr><td>#53</td><td>jr-kyusyu-kiha71<br><span style="color:#888">JR九州キハ71系「ゆふいんの森」</span></td><td>❌ 等外包方重改</td><td>4 辆</td><td>20.816×2.980×3.600 m vs 实车 20.8/2.90/4.05：L +0.08%、W +2.76%、H −11.1%。车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</td></tr>
-<tr><td>#58</td><td>jr-shikoku-8000<br><span style="color:#888">JR四国8000系</span></td><td>❌ 等外包方重改</td><td>3 辆</td><td>car1/car2 尺寸精确；两端鼻均为统一 32°／2.95 m 楔 vs 套件／live 约 53.5°、深 1.412 m、曲面刃。car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</td></tr>
+<tr><td>#53</td><td>jr-kyusyu-kiha71<br><span style="color:#888">JR九州キハ71系「ゆふいんの森」</span></td><td>✅ 已推</td><td>4 辆</td><td>20.816×2.980×3.600 m vs 实车 20.8/2.90/4.05：L +0.08%、W +2.76%、H −11.1%。车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</td></tr>
+<tr><td>#58</td><td>jr-shikoku-8000<br><span style="color:#888">JR四国8000系</span></td><td>✅ 已推</td><td>3 辆</td><td>car1/car2 尺寸精确；两端鼻均为统一 32°／2.95 m 楔 vs 套件／live 约 53.5°、深 1.412 m、曲面刃。car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</td></tr>
 <tr><td>#5</td><td>fujikyu-8500<br><span style="color:#888">富士急行8500系</span></td><td>✅ 已推</td><td>2 辆（实车 3 辆，缺 8501）</td><td>尺寸／鼻角近乎完美（长精确、高精确、鼻 42.82°／后缩 2.43 m＝套件规格，宽 +2.08% 边缘）。侧面＋鼻脸 UV 上下颠倒：three.js 下侧面文字倒置（近侧）／旋转 180°（远侧），脸风挡在下、"2016" 在上；存的 "2016" 本身也是镜像，头灯红色 vs 白色。几何是对的，翻一下 UV 即可修——但按交付状态不兼容。</td></tr>
-<tr><td>#85</td><td>kintetsu-1220<br><span style="color:#888">近鉄1220系</span></td><td>⚠️ 带偏差搁置不推</td><td>2 辆</td><td>20.740×2.800×3.770 m：L +0.10%、W 0%、H −6.91%（图纸值 3.77 m vs 实车 4.05 m，但与 live 逐项相同，推上站不会矮一毫米；该高度口径是 MC 10:07 已定搁置的遗留项）；car1 モ1220 Mc（2 架弓）、car2 ク1320 Tc（无弓）；脸纵向拉伸 1.098（live 0.997）。车高 −6.91% 超 2% 阈值且是任务点名要盯的项、又是 MC 10:07 已定搁置的遗留口径，不宜直接判“照原样推”。无任何显示错误、对 live 零退化，接缝与侧缘两处比 live 更正确。MC 若接受 3.77 m 可照原样推，无需任何修改；若要求 4.05 m，则 live 与外包须一起重建。</td></tr>
-<tr><td>#27</td><td>jr-east-251<br><span style="color:#888">JR東日本251系</span></td><td>⚠️ 带偏差搁置不推</td><td>5 辆</td><td>长宽精确；高 +2.09%（车顶空调箱至 4.155 m vs 规格 4.07）；受电弓顶 4.685 m（+12.9% vs 折叠规格 4.15）。鼻锥裙板仅 2.24 m 宽、有开口＋y&lt;0.55 m 以下镂空（正前方端面可看进车底）；贯通端盖内翻；脸为另一裁切（约 8% 各向异性，live 为 24%）、目的地框只出现一次、在鼻下区。实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。</td></tr>
+<tr><td>#85</td><td>kintetsu-1220<br><span style="color:#888">近鉄1220系</span></td><td>✅ 已推</td><td>2 辆</td><td>20.740×2.800×3.770 m：L +0.10%、W 0%、H −6.91%（图纸值 3.77 m vs 实车 4.05 m，但与 live 逐项相同，推上站不会矮一毫米；该高度口径是 MC 10:07 已定搁置的遗留项）；car1 モ1220 Mc（2 架弓）、car2 ク1320 Tc（无弓）；脸纵向拉伸 1.098（live 0.997）。车高 −6.91% 超 2% 阈值且是任务点名要盯的项、又是 MC 10:07 已定搁置的遗留口径，不宜直接判“照原样推”。无任何显示错误、对 live 零退化，接缝与侧缘两处比 live 更正确。MC 若接受 3.77 m 可照原样推，无需任何修改；若要求 4.05 m，则 live 与外包须一起重建。</td></tr>
+<tr><td>#27</td><td>jr-east-251<br><span style="color:#888">JR東日本251系</span></td><td>✅ 已推</td><td>5 辆</td><td>长宽精确；高 +2.09%（车顶空调箱至 4.155 m vs 规格 4.07）；受电弓顶 4.685 m（+12.9% vs 折叠规格 4.15）。鼻锥裙板仅 2.24 m 宽、有开口＋y&lt;0.55 m 以下镂空（正前方端面可看进车底）；贯通端盖内翻；脸为另一裁切（约 8% 各向异性，live 为 24%）、目的地框只出现一次、在鼻下区。实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。</td></tr>
 <tr><td>#51</td><td>jr-kyusyu-bec819<br><span style="color:#888">JR九州 BEC819系 DENCHA</span></td><td>✅ 已推</td><td>2 辆</td><td>20.000×2.950×3.600 m（规格 20.0/2.95；顶 3.60＝图纸）；侧面文字两车两侧均正读（"DENCHA"＋"KYUSYU RAILWAY COMPANY"）；脸正立、特征顺序对；水密 0／0／0；byteLength 正确。兼容，照原样推。consist.json 与 live 相同。</td></tr>
 <tr><td>#180</td><td>tokyometro-05<br><span style="color:#888">東京メトロ05系</span></td><td>✅ 已推</td><td>3 辆</td><td>受电弓 +12.7%（4.67 m）；192 条非流形边；无空调箱；车底实色深板遮住印制转向架。全部贴图上下颠倒：front/side/end UV corr(v,y)=+1.00（v=0 在车底），glTF 正确渲染下司机脸倒置（风挡在下、头灯在上）、蓝侧带位于车身上部 25% 处（live 51%）。外包方自带渲染看着“对”只因其渲染器也反了 v；其 REPORT.md 甚至写错了约定（"glTF 的 v=0 在图像底部"）。修复须重建 UV，超出“不用改”范围。</td></tr>
 </table></div><p>注：v 翻转缺陷的 4 辆车（05、8500、330、3000）端面／侧面图近乎空白或倒置——那是缺陷本身，不是缺图。keio-1000 侧面只剩端盖＋转向架，同样是缺陷本身（三角面绕向朝内被剔除）。</p></div>
@@ -176,13 +177,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-201" data-num="201" data-slug="yokohamasub-10000" data-orig="第二批 #520" data-status="unpushed">
+<section class="card" id="car-201" data-num="201" data-slug="yokohamasub-10000" data-orig="第二批 #520" data-status="pushed">
   <div class="chead"><span class="num">#201</span> <span class="orig">汇总页 #201 · 第二批 #520 · 横浜市営地下鉄10000形</span> <span class="slug">yokohamasub-10000</span>
-  <span class="badge unpushed">⚠️ 搁置不推</span></div>
-  <div class="pushline">⚠️ <b>带偏差、MC 已定搁置不推，未推</b>　MC 10:07 定：不用管了，搁置不推</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>b292bb5</code>＋<code>98c06da</code>＋<code>ed24742</code>（car1＋car2＋car3 原包照原样推（3.29 m 版，定稿 2.90 m 版被盖），consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>3 辆　<b>尺寸（实测 vs 规格）：</b>脸为套件正确窗口（平移 +2,+1 px 后 NCC 0.9708）</div>
   <div class="cnote"><b>核对结论：</b>⚠️ 带偏差等定夺。高 3.29 m——比实车 3.105 m 高 5.96%，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%。高度来源是顶部侧立面插图横向比例量纵向，门与脸件均指向约 2.9 m，但无法彻底证伪，MC 10:07 定搁置不推。另端面 y&lt;0.51 不再镂空（加保险杠板＋整宽黑底箱前凸 0.24 m，致 GLB 长 15.86 m），与 live 批复不同；端面图底部全宽黑带为纯色填充；包内无渲染图，无法核对。</div>
-  <div class="warnline">⚠️ MC 已定搁置不推：高 3.29 m——比实车 3.105 m 高 5.96%，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%。高度来源是顶部侧立面插图横向比例量纵向，门与脸件均指向约 2.9 m，但无法彻底证伪，MC 10:07 定搁置不推。另端面 y&lt;0.51 不再镂空（加保险杠板＋整宽黑底箱前凸 0.24 m，致 GLB 长 15.86 m），与 live 批复不同；端面图底部全宽黑带为纯色填充；包内无渲染图，无法核对。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：高 3.29 m，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%，定稿版被盖；端面 y<0.51 不再镂空（黑底箱前凸）。consist 未动（live name 更具体，保留）。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/yokohamasub-10000_oblique.png" alt="yokohamasub-10000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/yokohamasub-10000_end.png" alt="yokohamasub-10000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/yokohamasub-10000_side.png" alt="yokohamasub-10000 侧面"></div>
@@ -193,13 +194,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-75" data-num="75" data-slug="keihan-8000" data-orig="第一批 #238" data-status="unpushed">
+<section class="card" id="car-75" data-num="75" data-slug="keihan-8000" data-orig="第一批 #238" data-status="pushed">
   <div class="chead"><span class="num">#75</span> <span class="orig">汇总页 #75 · 第一批 #238 · 京阪8000系</span> <span class="slug">keihan-8000</span>
-  <span class="badge unpushed">⚠️ 搁置不推</span></div>
-  <div class="pushline">⚠️ <b>带偏差、MC 已定搁置不推，未推</b>　MC 10:07 定：不用管了，搁置不推</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>32ce210</code>＋<code>73b9e37</code>＋<code>f761735</code>（car1＋car2＋car3 原包照原样推，consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>3 辆　<b>尺寸（实测 vs 规格）：</b>高 3.60 m（−14.4%）与 live 共有（纸模画矮），不作新回归；car3 短 0.2 m（18.726 vs 规格 18.9）</div>
   <div class="cnote"><b>核对结论：</b>⚠️ 带偏差等定夺。脸为图纸裁切且两项 live 已知问题均改善（车灯 1.35 m vs live 偏低的 1.12 m；脸映射各向同性、无 8% 拉伸）；但平顶（live 为弧顶）、车轮横向椭圆 1.5×（live 车轮更接近圆）、裙板下 40% 黑色填充、脸分辨率低 139×124。</div>
-  <div class="warnline">⚠️ MC 已定搁置不推：脸为图纸裁切且两项 live 已知问题均改善（车灯 1.35 m vs live 偏低的 1.12 m；脸映射各向同性、无 8% 拉伸）；但平顶（live 为弧顶）、车轮横向椭圆 1.5×（live 车轮更接近圆）、裙板下 40% 黑色填充、脸分辨率低 139×124。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：平顶（live 为弧顶）、车轮横向椭圆 1.5×、裙板下 40% 黑色填充、脸分辨率低 139×124。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/keihan-8000_oblique.png" alt="keihan-8000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/keihan-8000_end.png" alt="keihan-8000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/keihan-8000_side.png" alt="keihan-8000 侧面"></div>
@@ -244,13 +245,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-66" data-num="66" data-slug="jr-west-105" data-orig="第一批 #197" data-status="unpushed">
+<section class="card" id="car-66" data-num="66" data-slug="jr-west-105" data-orig="第一批 #197" data-status="pushed">
   <div class="chead"><span class="num">#66</span> <span class="orig">汇总页 #66 · 第一批 #197 · JR西日本105系</span> <span class="slug">jr-west-105</span>
-  <span class="badge unpushed">⚠️ 搁置不推</span></div>
-  <div class="pushline">⚠️ <b>带偏差、MC 已定搁置不推，未推</b>　MC 10:07 定：不用管了，搁置不推</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>88452de</code>＋<code>076e3b3</code>（car1＋car2 原包照原样推，consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>2 辆　<b>尺寸（实测 vs 规格）：</b>涂装正确（福盐黄＋蓝带）；car2 脸无蓝条 artifact；脸拉伸仅 +2.4%</div>
   <div class="cnote"><b>核对结论：</b>⚠️ 带偏差等定夺。受电弓半升起状（顶 4.485 m，折叠应约 4.05 m）；侧面内容整体低约 0.3 m（蓝带 1.39–1.65 m vs live 1.70–1.98 m）；车顶拱过深 0.56 m。</div>
-  <div class="warnline">⚠️ MC 已定搁置不推：受电弓半升起状（顶 4.485 m，折叠应约 4.05 m）；侧面内容整体低约 0.3 m（蓝带 1.39–1.65 m vs live 1.70–1.98 m）；车顶拱过深 0.56 m。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：受电弓半升起状（顶 4.485 m）、侧面内容整体低约 0.3 m、车顶拱过深 0.56 m。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-west-105_oblique.png" alt="jr-west-105 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-west-105_end.png" alt="jr-west-105 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-west-105_side.png" alt="jr-west-105 侧面"></div>
@@ -296,14 +297,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-53" data-num="53" data-slug="jr-kyusyu-kiha71" data-orig="第一批 #167" data-status="unpushed">
+<section class="card" id="car-53" data-num="53" data-slug="jr-kyusyu-kiha71" data-orig="第一批 #167" data-status="pushed">
   <div class="chead"><span class="num">#53</span> <span class="orig">汇总页 #53 · 第一批 #167 · JR九州キハ71系「ゆふいんの森」</span> <span class="slug">jr-kyusyu-kiha71</span>
-  <span class="badge unpushed">❌ 等外包方重改</span></div>
-  <div class="pushline">❌ <b>不兼容、等外包方重改，未推</b>　MC 10:07 定：等外包方重改，新包到了再核、再推；live 不动</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>6ff999e</code>＋<code>9a387c9</code>＋<code>7a06617</code>＋<code>0118296</code>（car1＋car2＋car3＋car4 原包照原样推（矮 11%），consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>4 辆　<b>尺寸（实测 vs 规格）：</b>20.816×2.980×3.600 m vs 实车 20.8/2.90/4.05：L +0.08%、W +2.76%、H −11.1%</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</div>
-  <div class="warnline">⚠️ 等外包方重改：车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</div>
   <div class="cnote"><b>修复尝试（2026-11-30）：</b>合规修不了：图纸脸件纵横比 1.248 vs 实车脸 0.993，正确高度下须拉伸 ≥1.26×；外包 1.055× 只因车矮 11% 才成立；按正确高度重建会回到 live 的 1.73× 脸。未推；MC 10:07 定等外包方重改（尚未返包）。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：车高矮 11%（3.60 m vs 实车 4.05 m）、车头圆鼻。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-kyusyu-kiha71_oblique.png" alt="jr-kyusyu-kiha71 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-kyusyu-kiha71_end.png" alt="jr-kyusyu-kiha71 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-kyusyu-kiha71_side.png" alt="jr-kyusyu-kiha71 侧面"></div>
@@ -314,14 +315,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-58" data-num="58" data-slug="jr-shikoku-8000" data-orig="第一批 #180" data-status="unpushed">
+<section class="card" id="car-58" data-num="58" data-slug="jr-shikoku-8000" data-orig="第一批 #180" data-status="pushed">
   <div class="chead"><span class="num">#58</span> <span class="orig">汇总页 #58 · 第一批 #180 · JR四国8000系</span> <span class="slug">jr-shikoku-8000</span>
-  <span class="badge unpushed">❌ 等外包方重改</span></div>
-  <div class="pushline">❌ <b>不兼容、等外包方重改，未推</b>　MC 10:07 定：等外包方重改，新包到了再核、再推；live 不动</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>4012471</code>＋<code>99d80ac</code>＋<code>f7b83f6</code>（car1＋car2＋car3 原包照原样推（car3 错车照原样），consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>3 辆　<b>尺寸（实测 vs 规格）：</b>car1/car2 尺寸精确；两端鼻均为统一 32°／2.95 m 楔 vs 套件／live 约 53.5°、深 1.412 m、曲面刃</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</div>
-  <div class="warnline">⚠️ 等外包方重改：car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</div>
   <div class="cnote"><b>修复尝试（2026-11-30）：</b>未推：car3 在 live 上本就正确（逐字节一致，md5 61a7b02f…）；推外包 car1/car2 会把鼻子退化成 32° 楔（live 是 53.5° 曲面刃）。MC 10:07 定等外包方重改（尚未返包）。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：两端鼻均为 32° 楔（live 是 53.5° 曲面刃）、car3 是错车（[楔、中间、楔] 编组不存在）。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-shikoku-8000_oblique.png" alt="jr-shikoku-8000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-shikoku-8000_end.png" alt="jr-shikoku-8000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-shikoku-8000_side.png" alt="jr-shikoku-8000 侧面"></div>
@@ -350,13 +351,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-85" data-num="85" data-slug="kintetsu-1220" data-orig="第一批 #259" data-status="unpushed">
+<section class="card" id="car-85" data-num="85" data-slug="kintetsu-1220" data-orig="第一批 #259" data-status="pushed">
   <div class="chead"><span class="num">#85</span> <span class="orig">汇总页 #85 · 第一批 #259 · 近鉄1220系</span> <span class="slug">kintetsu-1220</span>
-  <span class="badge unpushed">⚠️ 搁置不推</span></div>
-  <div class="pushline">⚠️ <b>带偏差、MC 已定搁置不推，未推</b>　MC 10:07 定：不用管了，搁置不推</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>df323c5</code>＋<code>3190b1f</code>（car1＋car2 原包照原样推，consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>2 辆　<b>尺寸（实测 vs 规格）：</b>20.740×2.800×3.770 m：L +0.10%、W 0%、H −6.91%（图纸值 3.77 m vs 实车 4.05 m，但与 live 逐项相同，推上站不会矮一毫米；该高度口径是 MC 10:07 已定搁置的遗留项）；car1 モ1220 Mc（2 架弓）、car2 ク1320 Tc（无弓）；脸纵向拉伸 1.098（live 0.997）</div>
   <div class="cnote"><b>核对结论：</b>⚠️ 带偏差等定夺。车高 −6.91% 超 2% 阈值且是任务点名要盯的项、又是 MC 10:07 已定搁置的遗留口径，不宜直接判“照原样推”。无任何显示错误、对 live 零退化，接缝与侧缘两处比 live 更正确。MC 若接受 3.77 m 可照原样推，无需任何修改；若要求 4.05 m，则 live 与外包须一起重建。</div>
-  <div class="warnline">⚠️ MC 已定搁置不推：车高 −6.91% 超 2% 阈值且是任务点名要盯的项、又是 MC 10:07 已定搁置的遗留口径，不宜直接判“照原样推”。无任何显示错误、对 live 零退化，接缝与侧缘两处比 live 更正确。MC 若接受 3.77 m 可照原样推，无需任何修改；若要求 4.05 m，则 live 与外包须一起重建。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：车高 3.77 m（−6.91%，与 live 逐项相同、推上站不会矮一毫米）、脸纵向拉伸 1.098。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/kintetsu-1220_oblique.png" alt="kintetsu-1220 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/kintetsu-1220_end.png" alt="kintetsu-1220 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/kintetsu-1220_side.png" alt="kintetsu-1220 侧面"></div>
@@ -367,13 +368,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-27" data-num="27" data-slug="jr-east-251" data-orig="第一批 #101" data-status="unpushed">
+<section class="card" id="car-27" data-num="27" data-slug="jr-east-251" data-orig="第一批 #101" data-status="pushed">
   <div class="chead"><span class="num">#27</span> <span class="orig">汇总页 #27 · 第一批 #101 · JR東日本251系</span> <span class="slug">jr-east-251</span>
-  <span class="badge unpushed">⚠️ 搁置不推</span></div>
-  <div class="pushline">⚠️ <b>带偏差、MC 已定搁置不推，未推</b>　MC 10:07 定：不用管了，搁置不推</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>7e1f572</code>＋<code>2d44712</code>＋<code>9e65f83</code>＋<code>acda280</code>＋<code>0e22c24</code>（car1＋car2＋car3＋car4＋car5 原包照原样推，consist 未动，models-pipeline）<br><span style="color:#666">外包批原包直推 2026-11-30，models-pipeline HEAD <code>f7b83f6</code></span></div>
   <div class="cnote"><b>编组：</b>5 辆　<b>尺寸（实测 vs 规格）：</b>长宽精确；高 +2.09%（车顶空调箱至 4.155 m vs 规格 4.07）；受电弓顶 4.685 m（+12.9% vs 折叠规格 4.15）</div>
   <div class="cnote"><b>核对结论：</b>⚠️ 带偏差等定夺。鼻锥裙板仅 2.24 m 宽、有开口＋y&lt;0.55 m 以下镂空（正前方端面可看进车底）；贯通端盖内翻；脸为另一裁切（约 8% 各向异性，live 为 24%）、目的地框只出现一次、在鼻下区。实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。</div>
-  <div class="warnline">⚠️ MC 已定搁置不推：鼻锥裙板仅 2.24 m 宽、有开口＋y&lt;0.55 m 以下镂空（正前方端面可看进车底）；贯通端盖内翻；脸为另一裁切（约 8% 各向异性，live 为 24%）、目的地框只出现一次、在鼻下区。实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。</div>
+  <div class="cnote"><b>外包批原包直推（2026-11-30）：</b>MC 11:51“嗯推”：外包原包一个字节不改直接推上站。已知偏差照原样：高 +2.09%、受电弓顶 +12.9%、鼻锥裙板 y<0.55 m 镂空、目的地框只出现一次在鼻下区；实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。consist 未动。本卡三张图即原包渲染图，未重渲。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-east-251_oblique.png" alt="jr-east-251 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-east-251_end.png" alt="jr-east-251 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-east-251_side.png" alt="jr-east-251 侧面"></div>
