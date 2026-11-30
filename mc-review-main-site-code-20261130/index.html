@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主站代码完整通读报告 — jr.suki.ing（2026-11-30）</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: #1a1a1a; background: #fff; line-height: 1.75; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 20px 18px 60px; }
+h1 { font-size: 26px; line-height: 1.4; margin: 8px 0 4px; }
+h2 { font-size: 21px; margin: 34px 0 10px; padding-top: 14px; border-top: 2px solid #e5e5e5; }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p { margin: 8px 0; }
+a { color: #0b5cad; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: #f2f2f2; padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+pre { background: #111; color: #e8e8e8; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; line-height: 1.55; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d8d8d8; padding: 7px 10px; vertical-align: top; }
+th { background: #f0f4f8; text-align: left; }
+ul, ol { margin: 6px 0; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 26px 0; }
+.meta { background: #f0f4f8; border-left: 4px solid #0b5cad; padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 15px; margin: 14px 0 20px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.nav a { display: inline-block; background: #eef3f8; color: #0b5cad; border: 1px solid #cfe0ef; border-radius: 999px; padding: 4px 12px; font-size: 13px; text-decoration: none; }
+.foot { margin-top: 34px; padding-top: 14px; border-top: 2px solid #e5e5e5; color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="meta">只读通读、未改任何文件、对象 main c631da0、日期 2026-11-30</div>
+<nav class="nav"><a href="#h-0-通读覆盖与差异裁决总协调员复核">§0 通读覆盖与差异裁决（总协调员复核）</a>
+<a href="#h-1-架构总图">1 架构总图</a>
+<a href="#h-2-模块逐个阅读笔记">2 模块逐个阅读笔记</a>
+<a href="#h-3-发现的问题带-fileline-证据">3 发现的问题（带 file:line 证据）</a>
+<a href="#h-4-最重要的-10-项发现Top-10">4 最重要的 10 项发现（Top 10）</a>
+<a href="#h-附录-A11-26-审计逐项复核结论G8main-c631da0-线上实测">附录 A：11-26 审计逐项复核结论（G8，main c631da0 + 线上实测）</a>
+<a href="#h-附录-B合并前检查清单由-3-导出供主会话与-MC-定夺时用">附录 B：合并前检查清单（由 §3 导出，供主会话与 MC 定夺时用）</a>
+<a href="#h-5-什么没有读诚实清单">5 什么没有读（诚实清单）</a>
+<a href="#h-组报告索引">组报告索引</a></nav>
+<h1 id="h-主站代码完整通读报告-jrsukiingooepfloral-salad-8734-main">主站代码完整通读报告 — jr.suki.ing（ooep/floral-salad-8734 main）</h1>
+<ul>
+<li><strong>任务来源</strong>：MC 2026-11-30 10:57 指令「完整阅读 jr.suki.ing 主站的代码和程序」</li>
+<li><strong>对象</strong>：<code>ooep/floral-salad-8734</code> <strong>main 分支 <code>c631da0</code></strong>（2026-11-22；与 11-26 审计同一 commit；自 11-26 审计后 origin/main 未变）</li>
+<li><strong>工作目录</strong>：<code>~/workspace/jr3d/work/main-site-code-read-20261130/</code>（<code>DISPATCH.md</code>、本报告 <code>REPORT.md</code>、<code>groups/G1–G8/REPORT.md</code>）</li>
+<li><strong>只读工作树</strong>：<code>main-worktree/</code>（detached HEAD c631da0，sparse：排除 <code>vendor/</code> 与 <code>models/</code> 二进制，保留 <code>models/*/consist.json</code>；通读结束核实 <code>git status</code> 干净，<strong>未改任何文件、未提交、未推送</strong>）</li>
+<li><strong>通读方式</strong>：8 个并行阅读组（G1–G8），组报告共 2,129 行；总协调员另对关键结论做了直接源码复核（见 §0）</li>
+<li><strong>日期</strong>：2026-11-30</li>
+</ul>
+<h2 id="h-0-通读覆盖与差异裁决总协调员复核">§0 通读覆盖与差异裁决（总协调员复核）</h2>
+<h3 id="h-01-覆盖表">0.1 覆盖表</h3>
+<table>
+<thead><tr><th style="text-align:left">组</th><th style="text-align:left">范围</th><th style="text-align:left">行数/规模</th><th style="text-align:left">状态</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">G1</td><td style="text-align:left"><code>app.js</code> L1–3500</td><td style="text-align:left">3,500 行</td><td style="text-align:left">全读</td></tr>
+<tr><td style="text-align:left">G2</td><td style="text-align:left"><code>app.js</code> L3501–7000</td><td style="text-align:left">3,500 行</td><td style="text-align:left">全读</td></tr>
+<tr><td style="text-align:left">G3</td><td style="text-align:left"><code>app.js</code> L7001–10500</td><td style="text-align:left">3,500 行</td><td style="text-align:left">全读</td></tr>
+<tr><td style="text-align:left">G4</td><td style="text-align:left"><code>app.js</code> L10501–14056（含 M3D 13122–13822）</td><td style="text-align:left">3,556 行</td><td style="text-align:left">全读至 EOF</td></tr>
+<tr><td style="text-align:left">G5</td><td style="text-align:left"><code>train3d.js</code>（1,256 行，全读）、<code>app.css</code>（1,481 行，全读）、<code>index.html</code>（1,006 行，全读）、<code>orm-demo.html</code>（343 行，全读）、<code>privacy.html</code>（284 行，全读）、<code>journey.html</code> / <code>quest-atlas.html</code> / 根目录 4 个 <code>index*.html</code>（结构+函数级清点）、<code>basis_transcoder.js</code>（wrapper+字符串计数）、<code>data/line_icons.js</code>（413 行，全读）</td><td style="text-align:left">见左</td><td style="text-align:left">全读小文件；大页内联脚本为函数级清点（见 §5）</td></tr>
+<tr><td style="text-align:left">G6</td><td style="text-align:left"><code>mini-japanrail-3d/data/</code> 全部数据文件 + 根 <code>data/</code></td><td style="text-align:left"><code>model_map.json</code> 全 294 条、<code>train_wiki_map.json</code> 全 1,017 条等</td><td style="text-align:left">映射类文件逐条全读；大时刻表文件为结构+计数+抽样（见 §5）</td></tr>
+<tr><td style="text-align:left">G7</td><td style="text-align:left"><code>scripts/*.py</code> 23 个（全读）、<code>mini-japanrail-3d/scripts/*.py</code> + <code>verify_jk_icon.js</code>（全读）、<code>seo/build_seo_static.py</code>（2,366 行，全读）、<code>.github/workflows/*.yml</code> 11 个（全读）、<code>static-worker/</code>、<code>tb/</code>、<code>svg/</code>（清单）、<code>encryption/*</code>（全读，未解密）</td><td style="text-align:left">见左</td><td style="text-align:left">全读；加密取数器未解密（见 §5）</td></tr>
+<tr><td style="text-align:left">G8</td><td style="text-align:left">11-26 审计逐项复核（main c631da0 + models-pipeline 对照 + 线上 jr-static 实测 2026-11-30 03:11 UTC）</td><td style="text-align:left">9 项主张</td><td style="text-align:left">全项复核</td></tr>
+</tbody></table>
+<p><strong><code>app.js</code> 合计 14,056 行，四组无缝覆盖，无遗漏行。</strong> 本次通读另由总协调员直接复核了以下关键行号（<code>sed</code>/<code>grep</code> 实测，非转述）：<code>pathOf</code>（13178–13199）、<code>init()</code>（13789–13799）、<code>car.model</code> 唯一加载点（13377，<code>car.file</code> 全文件 0 命中）、<code>t3dDegrade</code>（7055–7064）/<code>T3D_FAIL_MAX = 2</code>（7042）、<code>consistMeta</code> 长度公式（<code>train3d.js:425</code>）、<code>Math.cos</code>（<code>app.js:2939–2940</code>）、<code>DATA_VERSION</code>（665）。</p>
+<h3 id="h-02-三处组间差异已直接裁决以源码-blob-为准">0.2 三处组间差异，已直接裁决（以源码/ blob 为准）</h3>
+<ol>
+<li><strong>模型目录数 136 vs 137</strong>：<strong>136 正确。</strong> G7 的 137 是计数方法 artifact——<code>git ls-files mini-japanrail-3d/models | cut -d/ -f3 | sort -u</code> 把顶层文件 <code>models/index.json</code> 也算成一个 &quot;slug&quot;。排除后为 136，与 G6/G8 及磁盘 <code>ls</code> 一致。G7 的 I-6 估算（平均 37.4 文件/slug）相应修正为 37.6，~23,000 文件增量结论不变。</li>
+<li><strong><code>models/index.json</code> 的两个 &quot;131&quot; 是巧合，不是同一集合</strong>：repo blob 确为 131 条，缺的正好是 5 个 v7 slug（<code>jr-east-series-e233-3000-10</code>、<code>jr-east-series-e233-3000-15</code>、<code>keikyu-n1000-al-8c</code>、<code>shinkansen-w7-jr-12</code>、<code>tokyo-metro-16000-series-10</code>，总协调员对 blob 与目录逐项 diff 核实）；<code>model_map.json</code> 引用的不同 slug 也是 131 个，但两者<strong>互差 5 个</strong>——map 引用了 index 缺的 5 个 v7 slug，index 则列有 map 从不引用的 5 个（<code>jr-east-e259-series-n-ex</code>、<code>jr-east-series-e233-3000</code>、<code>series651-local</code>、<code>shinkansen-w7-jr</code>、<code>tokyo-metro-16000-series</code>）。结论：11-26 审计「repo index.json 是过期手工文件（131 条）」<strong>成立</strong>（G8 CONFIRMED 正确；G6 的 &quot;REFUTED&quot; 标签是错的——G6 推测审计数的是 map 引用数，但 blob diff 证明审计数的正是 index 文件本身）；同时 G6 的另一点成立：部署时 <code>build_static_assets.py:164–166</code> 按目录重写该文件，所以<strong>线上是 136 条、正确的</strong>，过期只影响本地预览与离线工具。</li>
+<li><strong>G8「线上 model_map.json 263 行」vs G6「294 条」</strong>：不同计量单位，无冲突。294 = 条目数（names 42 + lines 226 + rules 26）；263 = 线上文件的物理行数；repo 内文件为 663 行（pretty-print 格式）。三者一致。</li>
+</ol>
+<hr>
+<h2 id="h-1-架构总图">1 架构总图</h2>
+<h3 id="h-11-三个部署目标-deployyml一次-push-到-main-触发">1.1 三个部署目标（ deploy.yml，一次 push 到 main 触发）</h3>
+<table>
+<thead><tr><th style="text-align:left">目标</th><th style="text-align:left">域名</th><th style="text-align:left">内容</th><th style="text-align:left">构建</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Cloudflare Pages <code>mini-japanrail-3d</code></td><td style="text-align:left"><code>jr.suki.ing</code></td><td style="text-align:left">前端-only：<code>mini-japanrail-3d/</code> 内容（<code>index.html</code>、<code>journey.html</code>、SEO 页、<code>_headers</code> 等）</td><td style="text-align:left"><code>scripts/prepare_pages_dist.py</code> → <code>cf-mj3d/</code> → <code>wrangler pages deploy</code></td></tr>
+<tr><td style="text-align:left">Cloudflare Worker <code>jr-static</code>（Static Assets，assets-only 模式，无 Worker 脚本）</td><td style="text-align:left"><code>jr-static.suki.ing</code></td><td style="text-align:left">全部重资产：<code>data/</code>、<code>models/</code>（5,120 文件）、<code>app/</code>（app.js/app.css/train3d.js）、<code>basis/</code>、<code>vendor/</code>、<code>data/tt/</code> 分片</td><td style="text-align:left"><code>scripts/build_static_assets.py</code> → <code>static-worker/assets/</code> → <code>wrangler deploy</code></td></tr>
+<tr><td style="text-align:left">GitHub Pages</td><td style="text-align:left">镜像</td><td style="text-align:left"><code>dist/</code>（根 <code>index.html</code> + <code>index-quest.html</code> + mini 前端）</td><td style="text-align:left"><code>actions/deploy-pages</code>，三步均为 <code>continue-on-error: true</code>（镜像失败不红）</td></tr>
+</tbody></table>
+<p>另有两个纯静态 Worker（<code>eki-wiki.suki.ing</code>、<code>ressha-wiki.suki.ing</code>）由<strong>加密脚本</strong>从独立源码仓库部署，不在本仓库内。</p>
+<p><strong>一次 push 到 main 的步骤</strong>（<code>.github/workflows/deploy.yml</code>，214 行）：解密验证 → 物化 17 个加密取数器 → 拉取配线图（加密，缺失静默跳过）→ 配线图后处理（light + <code>.dk.svg</code> 深色变体）→ SEO 静态页生成（失败不阻塞）→ 数据资产存在性校验（17 个路径，<strong>无任何 <code>models/</code> 检查</strong>）→ <code>DATA_VERSION</code> 同源门禁 → <strong>jr-static 部署</strong> → 时刻表分片校验 → 首屏依赖预检 → wiki 静态部署 → 清理明文取数器 → Pages 前端部署 → 线上回读（sha256 比对 <code>/app/</code> 三文件）→ 收尾断言工作树干净。</p>
+<p><strong>每周数据管线</strong>（<code>.github/workflows/refresh.yml</code>，周日 03:00 UTC）：加密拉取全量时刻表（2.2 s/请求节流）→ <code>build_trains.py</code> → tmaps 覆盖补齐 → <code>sync_mini_3d.py</code> 合同校验（失败则中止提交）→ journey 数据构建（<strong>当前是空操作，见 §3 I-3</strong>）→ 官方几何增量刷新 → <code>build_station_map_v2.py</code> → TT 分片预检 → 提交 + <code>DATA_VERSION</code> 递增（<code>YYYY-MM-DDa</code>）→ push 触发 deploy。</p>
+<h3 id="h-12-端到端数据流仓库-浏览器-屏幕">1.2 端到端数据流（仓库 → 浏览器 → 屏幕）</h3>
+<pre><code class="language-">仓库 main (c631da0)
+  ├─ mini-japanrail-3d/app.js / app.css / train3d.js ──→ build_static_assets.py ──→ jr-static /app/*
+  ├─ mini-japanrail-3d/models/&lt;slug&gt;/{*.glb,*.ktx2,consist.json} ──→ 全树复制 + models/index.json 按目录重写 ──→ jr-static /models/*
+  ├─ mini-japanrail-3d/data/{model_map.json, train_wiki_map.json, tmaps.json, trains_*.json, station_map.json, ...}
+  │    ──→ 合并根 data/ ──→ jr-static /data/* （缓存 5 分钟）
+  └─ mini-japanrail-3d/{index.html, journey.html} ──→ prepare_pages_dist.py ──→ Pages jr.suki.ing（缓存 60s）
+        │
+        ▼ 浏览器
+index.html（jr.suki.ing）
+  ├─ 内联 :root token → app.css（jr-static，?v=20261116-sheet3）
+  ├─ importmap：three → jr-static /vendor/three/three.module.js（未加版本）
+  ├─ &lt;script type=module src=jr-static /app/app.js?v=20261116-sheet3&gt;
+  │     ├─ boot：拉 station_map.json（8s 截止）、tmaps.json、trains_{wd,sa,su}.json、
+  │     │        model_map.json?v=7（await）、models/index.json（fire-and-forget，见 §3 M-3）
+  │     ├─ 每 2s 推算列车位置（官方几何插值 / segments3d 距离网格 / 直线兜底）
+  │     ├─ M3D.pathOf(t)：names → lines → rules（v2，app.js:13178–13199）→ consist.json 路径
+  │     ├─ M3D.loadConsist：只读 car.model（app.js:13377；car.file 全文件无命中）
+  │     │        → GLB 模板 + KTX2 纹理（Basis 转码器 /basis/，app.js:13153）
+  │     │        → flip / 鼻端朝外修正（仅 ≥8% 锥形鼻端）/ 车长标定 / alphaMode 处理
+  │     └─ 动态 import train3d.js（t3dAttempt，失败 → t3dDegrade 回 2D）
+  └─ train3d.js（MapLibre custom 图层 trains-3d-exp，Z_ON=16 开启）
+        ├─ window.__T3D.push/begin/end 帧协议 ← app.js updateTrains
+        ├─ checkAxis（单车 GLB &gt;35m → bakedSet；Z 非最长轴或与车长偏差 &gt;50% → axisBadSet）
+        ├─ 失败 → placeholderTmpl 彩色盒子车（永不回 2D，见 G5-I8）
+        └─ 沿轨道弧长布车（__t3dArc 采样）、LOD（130/165px）、站台/接触阴影</code></pre>
+<p><strong>关键耦合点</strong>：<code>train3d.js</code> 依赖 <code>app.js</code> 提供的 <code>window.M3D</code>、<code>window.__t3dArc</code> 与 push 协议；<code>app.js</code> 依赖 <code>train3d.js</code> 提供的 <code>window.__T3D.modelOk/trainVis/trainVisAmt/pickAt</code>。两者通过全局变量互耦，<strong>不是 import 关系</strong>。<code>app.css</code> 定义的 token 为零，全部 ~35 个基础 token 只在 <code>index.html:229–300</code> 内联 <code>&lt;style&gt;</code> 里（<code>journey.html</code>、<code>privacy.html</code> 各有一份复制）。</p>
+<h3 id="h-13-文件程序总清单">1.3 文件/程序总清单</h3>
+<table>
+<thead><tr><th style="text-align:left">位置</th><th style="text-align:left">内容</th><th style="text-align:left">规模</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/app.js</code></td><td style="text-align:left">主站全部逻辑（地图、时刻推算、M3D 模型加载、3D 降级、站台/配线/百科、搜索、行程）</td><td style="text-align:left">14,056 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/train3d.js</code></td><td style="text-align:left">EXP 3D 列车图层 v3.6</td><td style="text-align:left">1,256 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/app.css</code></td><td style="text-align:left">全部主站样式（组件 CSS，无 token 定义）</td><td style="text-align:left">1,481 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/index.html</code></td><td style="text-align:left">主地图页（head 含同意门/性能探测/看门狗，body 全部面板）</td><td style="text-align:left">1,006 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/journey.html</code></td><td style="text-align:left">换乘检索页（内联 91 KB 主脚本，103 个函数）</td><td style="text-align:left">2,837 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/quest-atlas.html</code></td><td style="text-align:left">铁路制霸 Quest Atlas（290 KB 内嵌数据集 + 71 KB 脚本）</td><td style="text-align:left">1,388 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/orm-demo.html</code></td><td style="text-align:left">ORM 线位体验 demo</td><td style="text-align:left">343 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/privacy.html</code></td><td style="text-align:left">隐私政策（三语）</td><td style="text-align:left">284 行</td></tr>
+<tr><td style="text-align:left">根 <code>index.html</code> / <code>index-la.html</code> / <code>index-maplibre.html</code> / <code>index-quest.html</code></td><td style="text-align:left">旧版单文件线路地图应用（MapLibre 4.7.1 / Leaflet 1.9.4 / quest 变体）</td><td style="text-align:left">2,237 / 1,580 / 1,687 / 4,047 行</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/data/</code></td><td style="text-align:left">全部运行时数据（见 §2.6）</td><td style="text-align:left">591 个 tracked 文件，~188 MB</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/models/</code></td><td style="text-align:left">136 个模型目录，全部含 <code>consist.json</code></td><td style="text-align:left">5,120 个 tracked 文件</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/vendor/</code></td><td style="text-align:left">three.js + MapLibre（本次未读，见 §5）</td><td style="text-align:left">365 个 tracked 文件</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/basis/</code></td><td style="text-align:left">Basis Universal 转码器（JS 胶水 + wasm）</td><td style="text-align:left">JS 57,529 B + wasm 527,333 B</td></tr>
+<tr><td style="text-align:left"><code>scripts/*.py</code></td><td style="text-align:left">23 个构建/校验脚本</td><td style="text-align:left">75–648 行/个</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/scripts/*.py</code></td><td style="text-align:left">journey/tokkyu/wiki-map/atlas 等构建脚本 + <code>verify_jk_icon.js</code></td><td style="text-align:left">36–732 行/个</td></tr>
+<tr><td style="text-align:left"><code>mini-japanrail-3d/seo/build_seo_static.py</code></td><td style="text-align:left">SEO 静态页生成器（含 <code>path_of</code> 的 Python 复刻）</td><td style="text-align:left">2,366 行</td></tr>
+<tr><td style="text-align:left"><code>.github/workflows/*.yml</code></td><td style="text-align:left">deploy / refresh / seo-determinism / route-coupling-audit / seo-probe-* / seo-trackdiagrams v1/v2/v4/v6/v8</td><td style="text-align:left">11 个</td></tr>
+<tr><td style="text-align:left"><code>static-worker/wrangler.toml</code></td><td style="text-align:left">jr-static Worker 配置（assets-only）</td><td style="text-align:left">12 行</td></tr>
+<tr><td style="text-align:left"><code>encryption/*</code></td><td style="text-align:left">17 个加密取数器 + 加解密工具（scrypt + AES-256-GCM 手写实现）</td><td style="text-align:left">未解密</td></tr>
+<tr><td style="text-align:left"><code>svg/</code></td><td style="text-align:left">Tube Map 实验应用（部署于无处）</td><td style="text-align:left">index + topology + 8 个 JS + 2 个 py</td></tr>
+<tr><td style="text-align:left"><code>tb/</code></td><td style="text-align:left">无关 SystemVerilog 测试台</td><td style="text-align:left">1 个文件，665 行</td></tr>
+<tr><td style="text-align:left">根 <code>data/</code></td><td style="text-align:left">旧版数据（lines_index 577 条、names_en 空 stub 等）</td><td style="text-align:left">14 个文件</td></tr>
+</tbody></table>
+<hr>
+<h2 id="h-2-模块逐个阅读笔记">2 模块逐个阅读笔记</h2>
+<h3 id="h-21-mini-japanrail-3dappjs14056-行分四组全读">2.1 <code>mini-japanrail-3d/app.js</code>（14,056 行，分四组全读）</h3>
+<p><strong>G1 — L1–3500：启动、别名、匹配、站台几何。</strong></p>
+<ul>
+<li><code>overlayStationTracks</code>（<code>app.js:2939–2940</code>）：<code>Math.cos(cA ? cA[1] : …)</code>——cA 存在时把<strong>度数制纬度直接传给 <code>Math.cos</code></strong>，方位角偏差可达数十度（见 §3 G1-I1）。</li>
+<li><code>STATION_ALIAS</code>：13 个带 <code>（…）</code> 的 key 永远匹配不上（<code>normName</code> 会剥掉括号内容）。</li>
+<li><code>matchLine</code>：原始子串检查跑在规范化比较之前（规范化相等的会被降级为 2，规范化包含的会被提级）。</li>
+<li>死代码：<code>doPlay()</code>；<code>TYPE_COLOR</code> 漏了 Tsurugi。<code>trainPosition()</code> 尾部超出 3500 行的部分由 G2 覆盖。</li>
+</ul>
+<p><strong>G2 — L3501–7000：列车推算、网格路径、数据加载竞态。</strong></p>
+<ul>
+<li>网格路径分支可冲破 <code>MAXT</code> 9000 上限（<code>eligible</code> 溢出，L5142–5157；<code>cy</code> 循环无守卫）。</li>
+<li>相对中心高精度路径是死代码（L3753–3771、L5017–5021，注释与实现矛盾）。</li>
+<li><code>station_map</code> 8s 超时竞态（L5962–6010：迟到的 promise 可能把非 null 写回）。</li>
+<li><code>pickSeg</code> 兜底取 <code>arr[0]</code>（依赖插入顺序）；延误/拥挤 feed 超过 3000/8000 条时整批静默丢弃。</li>
+</ul>
+<p><strong>G3 — L7001–10500：3D 降级开关、图标键、拾取。</strong></p>
+<ul>
+<li>3D 降级触发<strong>只有 3 种</strong>，经 <code>t3dDegrade(reason)</code>（L7055–7064）：<code>&#x27;nogl&#x27;</code>（无 WebGL2 且 force/主开关开）、<code>&#x27;load&#x27;</code>（动态 import train3d.js 失败或 <code>m.init</code> 抛错）、<code>&#x27;firstframe&#x27;</code>（import 后 8s + 一次 <code>wake()</code>，<code>__t3dStats().frame</code> 仍为 0）。安全阀 <code>T3D_FAIL_MAX = 2</code>（L7042）只拦自动尝试，手动 <code>__t3dForce()</code> 可绕过。</li>
+<li>首帧看门狗可能在隐藏/节流标签页误触发（墙钟 8s）；强制重试后看门狗不再重新布防、失败计数不清零；<code>t3dDegrade</code> 从不清计时器。</li>
+<li><code>_iconKeyOf</code>（百科，L8579）与 <code>lineIconFor</code>（L8497）分歧：前者漏了山手线环、横须贺优先、总武快速、成田支线。</li>
+<li><code>dataset.tid = String(t.t) + t.w0</code> 无分隔符（可碰撞）；3D 拾取绕过了 zoom&lt;10 的抑制；<code>ibCollect</code> 按对象身份去重，在分片模式下失效。</li>
+</ul>
+<p><strong>G4 — L10501–14056：M3D 模型加载与 <code>pathOf</code>（合并的关键模块）。</strong></p>
+<ul>
+<li><strong>引擎顺序以代码为准：<code>pathOf</code>（13178–13201）是 names → lines → rules</strong>；无多数线路兜底（<code>majority</code>/<code>lastStopIn</code> 全文件 0 命中）；rules 先到先得；<code>hasStop</code>=至少一站、<code>stopsIn</code>=全部且 ≥2 站、<code>firstStopIn</code>=仅首站；未知规则字段被忽略。</li>
+<li>加载器<strong>只读 <code>car.model</code></strong>（13377）；<code>car.file</code> 全文件无出现（总协调员复核确认）。<strong>这就是 2026-11-30 名古屋 2000 consist 缺 <code>model</code> 字段导致站上读不到车的根因</strong>，同类问题已在 5800/kiha127/名古屋 2000 上出现三次。</li>
+<li><code>init()</code>（13789–13799）：<code>model_map.json?v=7</code> 被 await；<code>models/index.json</code> 是 fire-and-forget、无 cache-buster、无保存的 promise——avail 可能晚到，旧缓存 index 会把新模型持续挡在门外（M-3）。</li>
+<li><code>window.__t3dAxisReport</code> <strong>不存在</strong>（最接近的是 <code>M3D.__dbg()</code>、<code>M3D.__tmplInfo(path)</code>、<code>window.__m3dState()</code>）。</li>
+<li>M-4：<code>model_map.json</code> 一次瞬时失败会使本会话 3D 永久禁用，并污染每班次的 <code>_t3du</code> 缓存；<code>ready</code> 对 <code>{}</code> 返回 true。M-5：一辆坏车经 <code>Promise.all</code> 拖垮整列。M-6：新干线判定是硬编码 10 个 slug 列表 + 前缀，注释声称的线路名匹配代码从未做。M-7：<code>car_length_m</code> 无类型校验——数组 → NaN 缩放（5800/kiha127/名古屋 2000 已踩过）。M-8：鼻端朝外修正只对 ≥8% 锥形鼻端生效；头尾互换只是位置互换——平头车依赖未文档化的 consist 鼻端约定。M-9：LRU 淘汰会 dispose 被 viewer 克隆共享的几何/材质 + KTX2 缓存；<code>nightUniforms</code> 无界增长。M-10：<code>extMaterial</code> 把一辆车压平成单一材质。</li>
+<li>死代码：<code>renderRoute</code>、<code>covers()</code>。G4 报告 §4 有 8 项合并检查清单。</li>
+</ul>
+<h3 id="h-22-mini-japanrail-3dtrain3djs1256-行全读">2.2 <code>mini-japanrail-3d/train3d.js</code>（1,256 行，全读）</h3>
+<p>EXP 3D 列车层 v3.6（<code>exp/train3d-20261105</code>）。高缩放时以 MapLibre custom 图层（<code>trains-3d-exp</code>）把 2D 图标换成真比例 GLB 编组，与地图共享 GL 上下文。</p>
+<ul>
+<li>阈值（精确值）：<code>FADE_MS=240</code>、<code>LOD_FADE_MS=400</code>、<code>MAX_INST=30</code>、<code>LOD_PX=130</code>/<code>LOD_PX_BACK=165</code>、<code>Z_ON=16</code>、<code>Z_FULL=17.5</code>、<code>Z_MAX=18.5</code>、<code>Z_HYST=0.4</code>；创建门 <code>f ≥ 0.30</code> 开 / <code>f &lt; 0.24</code> 关。</li>
+<li><code>init()</code>（~158）：一次性把 <code>map.setMaxZoom</code> 拓宽到 <code>min(18.5, base+2.5)</code>（否则 Z_ON=16 等于基础 maxZoom，f 永远升不上去）；<code>load</code>/<code>style.load</code> 后重加图层。</li>
+<li><code>consume()</code>（336–404）：每帧取最近 30 列（<code>MAX_INST</code>），1.5s 宽限防 2Hz 推送间隔；模型获取 <code>Promise.all([M3D.ensure, consistMeta])</code> → <code>checkAxis</code> → 真模板，否则 <code>placeholderTmpl</code>；任何加载失败 → 4×20m 占位。<strong>本模块内没有回 2D 的路</strong>——占位盒子是终端兜底（G5-I8）。</li>
+<li><code>consistMeta()</code>（406–427）：<code>cars[i].d</code> 自首车中心起算；<strong>长度公式是错的</strong>（见 §3 G5-I1：多算 <code>L_first/2 + 0.05</code>）。</li>
+<li><code>checkAxis()</code>（471–493，阈值已逐字核实）：① 单车编组 + 模板总长 &gt; 35m → <code>bakedSet</code>（&#x27;单 GLB 烘整列&#x27;）；② 每车 <code>sizeOf(node)</code> 须 Z 最长（0.1% 容差）且 <code>|Z−L|/L ≤ 0.5</code>，否则 <code>axisBadSet</code>。结果本页生命周期内永久有效。<code>modelOk()</code>（128）= 不在两集合中。</li>
+<li><code>placeholderTmpl()</code>（307–334）：2.8×2.9×L 灰盒 + 线路色带 + 车窗条 + 车顶，无涂装、无转向架。<code>fixTrainMat()</code>（494–498）：仅当 <code>isMeshStandardMaterial &amp;&amp; m.map &amp;&amp; metalness &gt; 0.6 &amp;&amp; roughness &gt;= 0.35</code> 时把 metalness 压到 0.12（审计说的「只压 &gt;0.6」漏了 <code>m.map</code> 与 <code>roughness ≥ 0.35</code> 两个条件；三辆审计车的 <code>metallicFactor=0</code> 不受影响结论仍成立）。</li>
+<li><code>standTmpl()</code>（~520–600）：LOD 替身，每车 <code>&lt;model&gt;.stand-in.glb</code>，URL→Promise 去重缓存（上限 96），缺失时克隆 M3D 全模型车厢。</li>
+<li><code>placeInstances()</code>（~610–870）：弧长布车、转向架弦向航向（±(len/2−2.2)m 窗口）、头车锚点（投影误差 &lt;30m 才接受）、链/尖峰守卫、侧滚；降级路径 <code>rigid</code> / <code>chain</code> / <code>spike</code> / <code>chain-oob</code>。</li>
+<li><code>pickAt()</code>（~880–920）：用<strong>陈旧航向</strong> <code>brgSm</code> 做定向盒测试（见 §3 G5-I2）。</li>
+<li>资产基址：<code>file:</code>/<code>localhost</code> 走相对路径，其余走 <code>https://jr-static.suki.ing</code>（与 app.js M3D 同约定）。</li>
+<li>调试钩子：<code>__t3dStats</code>、<code>__t3dConsistency</code>、<code>__t3dTable</code>、<code>__t3dAxisReport</code>（1204：<code>{baked, axisBad, detail}</code>，审计 §6 描述准确）等 13 个。</li>
+</ul>
+<h3 id="h-23-mini-japanrail-3dappcss1481-行全读与-indexhtml1006-行全读">2.3 <code>mini-japanrail-3d/app.css</code>（1,481 行，全读）与 <code>index.html</code>（1,006 行，全读）</h3>
+<ul>
+<li><code>app.css</code>：液态玻璃 HUD/停靠栏/侧栏、时刻胶囊、列车详情卡（含 <code>#m3dViewer</code> 3D 查看器）、站台底部 sheet（含发车音乐 + 信息板）、线路抽屉、搜索、欢迎导览。<strong>只定义组件样式，不定义任何主题 token</strong>——全文件 ~35 个自定义属性（<code>--txt</code> ×72、<code>--dim</code> ×108、<code>--acc</code> ×77 等）只在 <code>index.html:229–300</code> 的内联 <code>:root</code> 里（G5-I4）。另有重复的裸 <code>.sec-t</code> 规则（119–120 vs 1220–1221），后者悄悄把侧栏小标题改成 13px/800 加通栏分隔线（G5-I5）。</li>
+<li><code>index.html</code>：Clarity 同意门（<code>mjr3d_consent</code>，<code>MOBILE_OK=false</code>）、性能探测（软 WebGL 渲染器 → <code>perf-low</code>）、<code>:root</code> token（深色 229–264 + 浅色 265–300）、加载动画、<code>&lt;noscript&gt;</code> SEO 兜底、全部面板 DOM、错误陷阱（<code>__errs</code> ≤300）、启动看门狗（模块重试 1s/3s/9s ×3，BOOT 22s / RUN 60s 预算，<code>__mr=</code> 缓存破坏重试）、5 个 JSON-LD 块。<strong>注意</strong>：<code>app.css</code>/<code>app.js</code> 均以 <code>?v=20261116-sheet3</code> 从 jr-static 加载；<code>train3d.js</code> 在 HTML 中<strong>无静态引用</strong>，由 app.js 动态 import；importmap 的 <code>three</code> 指向 jr-static vendor 构建且<strong>未加版本</strong>（index-quest.html 反而 pin 了 <code>three@0.166.0</code>，两个 three 来源并存）。FAQ JSON-LD 称「页面执行时无外部请求」，与事实不符（G5-I9：仅「列车位置推算不依赖实时外部 API」才成立）。</li>
+</ul>
+<h3 id="h-24-其余-HTML-页">2.4 其余 HTML 页</h3>
+<ul>
+<li><code>journey.html</code>（2,837 行）：换乘检索。MapLibre 6.12.0 CSS（jsdelivr），无 <code>&lt;script src&gt;</code>（6.x 仅 ESM，<code>initMap()</code> 动态 import；失败不影响检索）。主脚本 91,413 字符、103 个函数（<code>earliestTrip</code>、<code>buildSegIndex</code> 等）；数据走 <code>jr-static/data/journey/…</code> + <code>segments3d.geojson</code>。同意门 <code>MOBILE_OK=true</code>、<code>AUTO_IF_CONSENTED=true</code>。</li>
+<li><code>quest-atlas.html</code>（1,388 行）：铁路制霸 Quest Atlas。MapLibre 4.7.1（unpkg）；290,411 字符内嵌数据集 + 71,194 字符脚本（51 个函数）；取 <code>segments.geojson</code>、<code>stamps.json</code>、<code>tokkyu_services.json</code>。所谓 &quot;basis&quot; 命中只是 CSS <code>flex-basis</code>，<strong>不用 Basis 转码器</strong>。</li>
+<li><code>orm-demo.html</code>（343 行，全读）：ORM 线位 demo；取两个 GeoJSON 分片（~42MB，138,748 features）；点击高亮切换有条件 bug（G5-I7：若 feature 无 <code>id</code>，<code>undefined === undefined</code> 会清掉高亮，无法在两条轨道间直接切换）。</li>
+<li><code>privacy.html</code>（284 行，全读）：三语隐私页，无统计脚本；章节 id 顺序错乱（s1–s3、s6、s4、s5）；viewport 禁 pinch zoom（与主站 index.html:148 同款）。</li>
+<li>根 <code>index*.html</code>（4 个）：近重复的单文件线路地图应用（MapLibre 4.7.1 / Leaflet 1.9.4 / quest 变体），共享函数名与 UI id 但会漂移（仅 <code>index.html</code> 有实时列车；仅 <code>index-maplibre.html</code> 有 Cloudflare beacon；仅 <code>index-maplibre.html</code> 是 <strong>UTF-16LE 文件却声明 <code>charset=&quot;utf-8&quot;</code></strong>，G5-I6）。四个均不加载 app.js/app.css/train3d.js。<strong><code>index-la.html</code> 与 <code>index-maplibre.html</code> 部署于无处</strong>（见 §3 I-13）。</li>
+</ul>
+<h3 id="h-25-basis-与-dataline_iconsjs">2.5 <code>basis/</code> 与 <code>data/line_icons.js</code></h3>
+<ul>
+<li><code>basis_transcoder.js</code>（57,529 字节，20 行）：标准 Basis Universal 转码器 Emscripten 胶水（minified 核心未逐行读，见 §5）；<code>locateFile</code> ×4、<code>basis_transcoder.wasm</code> ×1。唯一使用者是 <code>app.js:13153</code> 的 KTX2Loader（<code>setTranscoderPath(u(&#x27;/basis/&#x27;))</code>）；train3d.js 与各 HTML 均不引用。wasm 必须与 JS 同路径，否则 <code>locateFile</code> 解析失败。</li>
+<li><code>data/line_icons.js</code>（413 行，全读）：<code>window.LINE_ICON</code>，<strong>403 条</strong>（头注释「403 条，2026-10-20 深度复查补漏」属实，0 重复；G5 初次 <code>grep -c</code> 得 404 是把头注释里的 URL 样例也数进去了）。值全为 <code>jr-static/data/lines_icons/*.svg</code>。仅站台抽屉时刻表行使用，缺失时消费者兜底。无生成脚本、无校验和，纯手工静态表。</li>
+</ul>
+<h3 id="h-26-数据文件G6-全读抽样见-5-细目">2.6 数据文件（G6 全读/抽样，见 §5 细目）</h3>
+<ul>
+<li><strong><code>model_map.json</code></strong>（<code>_meta.v=7</code>，<code>rules_engine: &quot;names → lines → rules(…)&quot;</code>）：names <strong>42</strong> 条、lines <strong>226</strong> 条、rules <strong>26</strong> 条，共 294 个引用，<strong>0 个指向不存在的模型目录</strong>；引用不同 slug <strong>131</strong> 个；5 个目录从未被引用（<code>jr-east-e259-series-n-ex</code>、<code>jr-east-series-e233-3000</code>、<code>series651-local</code>、<code>shinkansen-w7-jr</code>、<code>tokyo-metro-16000-series</code>）。<strong>错误数据</strong>：ゆりかもめ/東京モノレール值互换；9 个运营商 key 指向竞争对手车型（JR東日本→都电 8900、京成電鉄→京急、JR九州→JR西 227、JR四国→伊豆急 8000、近畿日本鉄道→京阪、阪神電気鉄道→南海、大阪メトロ→阪神、神戸市交通局→大阪 Metro om31000、東急電鉄→东京 Metro 7000）；约 16 个线路 key 指向从未跑该线的车（西武四线→东急 5050、北条鉄道→阪急 6300、道南いさりび鉄道→名铁 9500、大井川鐵道→大阪 Metro 80、富士急行線→E233-0、宇都宮ライトレール→京成 3055、上毛電気鉄道→KRT6000、横浜高速鉄道→东京单轨、埼玉高速鉄道→东急 5050、相鉄→东京 Metro 15000、北総鉄道→相铁 20000、首都圏新都市鉄道→京成 3700、横浜シーサイドライン→千叶单轨 Urban Flyer、多摩都市モノレール→湘南单轨、小田急箱根→江之电 305、紀州鉄道→近铁 1010）；<code>中央・総武各駅停車</code>（E231-500）与 rules[15]（E235-1000）冲突，lines 优先故 E231-500 胜出；rules[16] 的「删 hasStop 的千葉」修正<strong>未在 main 应用</strong>（仍在两处都有千葉）。</li>
+<li><strong><code>train_wiki_map.json</code></strong>（<code>{v:3, tk:140, ln:876, fb:1}</code>）：<code>ln[&#x27;ディズニーリゾートライン&#x27;] = [&quot;としまえん&quot;]</code> 确认（闭园游乐园，非列车）；另有 9 处同类错误（フラワー長井線→浜松花卉公园、一畑電車大社線→高良大社、会津鬼怒川線→鬼怒川温泉/酒店、上野→上野动物园且 key 本身是站名非线路、仙台市地下鉄南北線→営団 9000/东京 Metro、伊予鉄道城北線→东海交通事业/JR 东海 KiHa 11、井原線含石見交通巴士公司、湯の山線含温泉酒店、箕面線含温泉缆车）；<code>ln[&#x27; JR東海&#x27;]</code> 带前导空格且无不带空格的 <code>&#x27;JR東海&#x27;</code> key；<code>fb=[&quot;JR東日本E217系電車&quot;]</code>（E217 已于 2025-03 退役，兜底文章过时）。</li>
+<li><strong><code>tmaps.json</code></strong>：10,452 个 trip，3.23MB。<strong><code>trains_wd/sa/su.json</code></strong>：wd 95,030 / sa 86,622 / su 86,401 班（<code>b=&quot;2026-11-22T11:53 UTC&quot;</code>）。<code>data/live/</code> 与 mini 副本 md5 完全一致（部署镜像，非独立源）。</li>
+<li><strong><code>station_map.json</code></strong>（v2，11.18MB，2026-11-22T20:53+09:00）：8,928 站、9,459 段、10,198 个有几何的 tmap、<strong>254 个缺失 tmap（2.4%）</strong>、540 补段、266 补站；三个拆分文件内容与合并文件一致；<code>stations[&#x27;兵庫&#x27;].lines</code> 含 <code>JR東西線</code>（抽查发现，神户兵庫站不在 JR 东西线上——全量未审计）。</li>
+<li><strong><code>journey/</code></strong>（9 文件，2026-10-12 生成）：按 <code>stats.json</code> 是从 trains_wd 94,913 / sa 85,967 / su 86,091 建的，<strong>比当前时刻表落后一次刷新</strong>（现为 95,030 / 86,622 / 86,401）；<code>unmatched_sections</code>/<code>km_fallback_sections</code> 均为 37,173（直线距离兜底）。</li>
+<li><strong>其余</strong>：<code>lines_map.json</code> 25 条（有损别名，如信越本線→しなの鉄道線）；<code>names_i18n.json</code> v4（8,062 站 + 564 线）；<code>line_anchors.json</code> 仅 2 条（总武线）；<code>stop_platforms.json</code> 16 条；<code>station_key_index.json</code> 8,360 key（448 个多候选同名站）；<code>plat_track_index.json</code> 5,510 站；<code>platform_map.json</code> 8,747 个 tmap；<code>eki_floorplan.json</code> 111 站（消费者未确认）；<code>eki_wiki_index.json</code> 8,376 站；<code>eki_wiki_cache.json</code> 411 文件（17.81MB，<code>Hapi-line福井线.json</code> 导语仍是开通前措辞，线路已于 2024-03-16 开通）；<code>wiki_line_map.json</code> 8,928 条；<code>station-guide.full.json</code> 7,197 站（覆盖率 80.6%）；<code>track_diagram_index.json</code> 5,823 站；<code>tokkyu.json</code>（<code>nm</code> 748 个签名）；<code>train_icons_atlas*.json</code>（3 套图标集）；8 个 GeoJSON（<code>segments3d</code> 7,874、<code>stations3d</code> 8,584、<code>station_entrances</code> 19,390、<code>station_footprints_colored</code> 6,096、<code>station_platforms</code> 10,978、<code>station_overall_footprints</code> 6,795、<code>orm_tracks.0/.1</code> 各 69,374）；<code>badges/</code>（4,443 站编号）；<code>lines_icons/</code> 403 个 SVG。</li>
+<li><strong>根 <code>data/</code></strong>：<code>lines_index.json</code> 577 条全 <code>ok</code>；<code>names_en.json</code> 是<strong>空 stub</strong>（<code>{operators:{}, lines:{}, stations:{}, remarks:{}}</code>）；<code>service_calendar.json</code> 仅 1 条服务（サンライズ瀬戸）；<code>tokkyu_services.json</code> 143 条服务；<code>stations.geojson</code> 8,532 / <code>segments.geojson</code> 4,729（旧版/分析用数据集，与 mini 的 8,584/7,874 计数不同，未调和）；<code>linecolor.md</code> 614 行（415 个不同颜色）与 <code>线路色.md</code>（961 行）<strong>未 diff，两文件有差异</strong>，<code>postprocess_track_diagrams.py</code> 以 <code>linecolor.md</code> 为先。</li>
+</ul>
+<h3 id="h-27-构建部署脚本G7-全读">2.7 构建/部署/脚本（G7 全读）</h3>
+<ul>
+<li><strong><code>scripts/build_static_assets.py</code></strong>（286 行，部署最关键脚本）：<code>rmtree</code> 后重建 <code>static-worker/assets/</code>——合并根 <code>data/</code> + mini <code>data/</code>、logos、seo/img、segments、icons、badges、platform_map、stop_platforms、line_anchors、vendor、<strong>models/ 全树复制 + <code>models/index.json</code> 按目录重写</strong>（164–168 行）、basis、app 三文件（缺一即 <code>sys.exit(1)</code>）、TT 分片（失败只打印 <code>::error::</code> 但<strong>继续无分片发布</strong>，见 §3 I-8）、生成 <code>_headers</code>（CORS + 缓存规则）与 <code>robots.txt</code>（jr-static 全站 Disallow）。</li>
+<li><strong>缓存</strong>：Pages（jr.suki.ing）<code>max-age=60</code>；jr-static <code>/data/*</code> 与 <code>/models/*</code> 均为 <code>max-age=300</code>（5 分钟）；<code>/app/*</code> 为 <code>max-age=0, must-revalidate</code>；badge atlas 按 sha256 命名、<code>immutable</code> 1 年。<code>DATA_VERSION=&#x27;2026-11-22a&#x27;</code>（app.js:665）是 IndexedDB 缓存键；<code>model_map.json</code> 以硬编码 <code>?v=7</code> 拉取（须手工与 <code>_meta.v</code> 同步，当前一致）；<code>models/index.json</code> 拉取<strong>无任何 <code>?v=</code></strong>，只靠 5 分钟 max-age 保鲜。</li>
+<li><strong>其余 22 个 <code>scripts/*.py</code></strong>：时刻表构建（<code>build_trains.py</code>，385 行；有 bare <code>except: continue</code> 静默丢文件，<code>neg_clamped</code> 计数器永为 0）、TT 分片（<code>build_tt_shards.py</code>，48×30 分钟窗口 ×3 天）、<code>DATA_VERSION</code> 同源门禁（<code>check_data_version.py</code>，只覆盖 <code>data/live</code>，<strong>与 models/ 无关</strong>）、联挂/分离检测（<code>couplings.py</code>，648 行，17 个服务）、站台几何（<code>build_station_map_v2.py</code>，375 行）、首屏依赖预检（<code>preflight_boot_deps.py</code>，132 行；<strong>只覆盖静态可提取 URL，模型 URL 全是动态拼接，预检盲区</strong>，见 §3 I-6）、线上回读（<code>readback_online.py</code>，只覆盖 <code>/app/</code> 三文件）、Pages 组装（<code>prepare_pages_dist.py</code>）、SEO 之后处理等。<code>verify_model_refs.py</code> <strong>存在但没有任何 workflow 调用</strong>（文档称「提交前门禁，长期使用」）。</li>
+<li><strong><code>mini-japanrail-3d/scripts/</code></strong>：<code>build_journey_data.py</code>（732 行；<strong>默认 <code>--data</code> 路径双重嵌套 bug</strong>，见 §3 I-3）、<code>build_tokkyu.py</code>（515 行；<code>TOKKYU_ICONS</code> 与 couplings/app.js 三处须手工同步）、<code>build_train_wiki_map.py</code>（硬编码 <code>/root/work/ressha-wiki-main</code>，含死循环 <code>for …: pass</code>）、三个 atlas 脚本（均硬编码 <code>/home/user/Doubao/chats/…</code> 个人路径）、<code>build_3d_data.py</code>（36 行，全路径硬编码个人机器）、<code>verify_jk_icon.js</code>（223 行，复制页面图标逻辑——漂移风险：注释说复刻 <code>index.html</code>，实际逻辑在 <code>app.js</code>）。</li>
+<li><strong><code>seo/build_seo_static.py</code></strong>（2,366 行）：每线/每站生成静态页 + sitemap + robots；<code>build_records()</code> 从 <code>index.html</code>/<code>app.js</code> 用正则抽 <code>JP2CN</code>/<code>KANA2ZH</code> 表（找不到即致命）；几何归属测试（站坐标距线路 ≤0.15km）；<code>path_of()</code>（328–379 行）是 app.js <code>M3D.pathOf</code> 的 <strong>Python 复刻，用旧引擎顺序 names→lines→rules，且注释明言 &quot;SEO 不做 avail 过滤&quot;</strong>——SEO 页可链接到 index 里没有的模型。</li>
+<li><strong><code>encryption/</code></strong>：17 个加密取数器（<code>encrypted/*.enc</code>，随机 16-hex blob_id）+ <code>manifest.tsv</code>（ciphertext sha256 + 明文 HMAC + pathset 承诺）；<code>ooep_crypto.py</code>（473 行，纯标准库 scrypt + 手写 AES-256-GCM，NIST 自检向量）；<code>decrypt.py</code>（先全量校验、零写入直至全部通过；无 key exit 2，坏 key/损坏 exit 3）；<code>logrun.sh</code>/<code>shellredact.py</code>/<code>logseal.py</code>（日志密封与脱敏）。<strong>本次未解密任何内容</strong>（见 §5）。</li>
+<li><strong>其余 workflow</strong>：<code>seo-determinism.yml</code>（多 PYTHONHASHSEED 指纹比对，期望指纹钉在 2026-11-03 基线；但 <code>model_map.json</code> <strong>不在其监听路径里</strong>，见 §3 I-11）、<code>route-coupling-audit.yml</code>（手工 GLB 联挂审计，内联 Node/Python 脚本仅略读）、<code>seo-trackdiagrams*</code> v1/v2/v4/v6/v8（v3/v5/v7 缺失；v8 文件名与标题自称 V7——命名漂移；向 <code>ooep/jr-trackdiagrams</code> 强制推送是设计如此）。</li>
+<li><strong><code>COLLABORATION.md</code></strong>：2026-10-25 事故后规则——每次 push 前 fetch + rebase，禁止 force-push main，大变更分小步。624 模型合并正是该规则针对的大变更情形。</li>
+</ul>
+<hr>
+<h2 id="h-3-发现的问题带-fileline-证据">3 发现的问题（带 file:line 证据）</h2>
+<h3 id="h-31-合并阻塞级不处理就不能安全合并-624-模型-部署">3.1 合并阻塞级（不处理就不能安全合并 624 模型 / 部署）</h3>
+<p><strong>M-1 — 引擎顺序：主站是 v2，测试站是 v3；两者不可直接合并。</strong></p>
+<ul>
+<li>证据：<code>mini-japanrail-3d/app.js:13173–13199</code>（<code>pathOf</code>，总协调员逐行复核）+ <code>model_map.json:_meta.rules_engine</code> + G8 独立复核。主站：names → lines → rules，先到先得；rules 内部字段顺序 exact → all → none → hasStop → stopsIn → firstStopIn。测试站（jr3d-maptest）是 names → rules → 多数线路（v3）。</li>
+<li>影响：测试站 2026-11-28 三轮 + 确认轮 + 重核的全部结论（743 项、136 项数据修复、38 项建模、14 项改编组）都是按 v3 顺序裁决的；在主站 v2 下，<strong>同一班次可能命中不同的模型</strong>（例如 <code>中央・総武各駅停車</code> lines 条目会抢在 rules[15] 之前）。合并前必须二选一：把主站 <code>pathOf</code> 改为 v3（改 rules 循环到 lines 之前，并同步 <code>_meta.rules_engine</code> 与注释），或把测试站结论按 v2 重裁。另注意：<code>pathOf</code> 无多数线路兜底，<code>lastStopIn</code> 不存在。</li>
+</ul>
+<p><strong>M-2 — jr-static 部署失败会被 <code>| tail -12</code> 掩盖（G7 I-1，blocker）。</strong></p>
+<ul>
+<li>证据：<code>.github/workflows/deploy.yml:126</code>：<code>npx wrangler@4 deploy --config static-worker/wrangler.toml 2&gt;&amp;1 | tail -12</code>。workflow 未设 <code>defaults.run.shell</code>，GitHub Actions 默认 <code>bash -e</code> <strong>无 pipefail</strong>（G7 按官方文档核实），失败的 wrangler 经 tail 后退出码为 0，步骤保持绿色。</li>
+<li>影响：唯一发布 jr-static（含全部 <code>models/</code>）的步骤可静默失败；下游步骤对着旧资产跑，预检只查 URL 返回 200/206（旧资产也返回 200），整轮可全绿而新模型从未上线。624 模型首次部署（大上传，最易撞上限/瞬时错误）正是最高危场景。</li>
+<li>修复：workflow 加 <code>defaults: run: shell: bash</code>，或取 <code>${PIPESTATUS[0]}</code>，或去掉管道。</li>
+</ul>
+<p><strong>M-3 — Cloudflare 免费版 20,000 文件/版本上限 vs 合并后约 29,000 文件（G7 I-6，blocker）。</strong></p>
+<ul>
+<li>证据（仓库侧）：当前 jr-static 负载已含 5,120 个 <code>models/</code> tracked 文件（平均 37.6 文件/slug，最高 102），另有 591 个 mini data 文件、302 个 logos/seo/img/basis、14 个根 data、145 个 TT 分片及配线图（数量未知），合计约 6,300+ 文件。624 个新模型按当前均值 ≈ <strong>+23,000 文件 → 约 29,000 文件</strong>。</li>
+<li>证据（平台侧，G7 于 2026-11-30 网上核实 Cloudflare Workers 限制文档）：Workers Static Assets <strong>免费版 20,000 文件/版本，付费版 100,000</strong>（需 Wrangler ≥ 4.34.0；本仓库用 <code>npx wrangler@4</code>，满足）；<strong>单文件 25 MiB</strong> 上限（两档相同）。仓库内已追踪模型 blob 无一超 25 MiB（G7 实测 0 个 &gt; 26,214,400 字节）。</li>
+<li>影响：若 <code>jr-static</code> Worker/账号（<code>deploy.yml:123</code> 硬编码 <code>CLOUDFLARE_ACCOUNT_ID: c75ed9a498500d7c232d9d59a353341d</code>）在免费版，含 624 模型的首次部署会在 <code>wrangler deploy</code> 失败——且按 M-2 可能被静默掩盖。</li>
+<li>修复：合并前确认套餐/余量；若免费则升级付费或把模型资产迁出 Static Assets（如 R2）；合并前后各跑一次 <code>build_static_assets.py</code> 数 <code>static-worker/assets</code> 文件总数；每个新 GLB/KTX2 核对 25 MiB 上限。</li>
+</ul>
+<p><strong>M-4 — 没有任何部署门禁覆盖 <code>models/</code>（G7 I-4，blocker）。</strong></p>
+<ul>
+<li>证据：<code>deploy.yml</code> 的全部门禁都是时刻表中心的——&quot;Verify data assets&quot;（:91–107）列 17 个路径，<code>models/</code> 下 0 个；<code>check_data_version.py --check</code> 只 hash <code>data/live</code>；分片校验只覆盖 <code>data/tt</code>；预检只覆盖静态可提取的首屏 URL（动态拼接的 <code>/models/index.json</code>、<code>/models/&lt;slug&gt;/consist.json</code>、TT 分片 URL、<code>model_map.json?v=7</code> 均不在内，G7 I-6）；回读只覆盖 <code>/app/{app.js,app.css,train3d.js}</code>。</li>
+<li>影响：含坏 <code>consist.json</code>（缺 <code>model</code> 字段、悬空 GLB/KTX2 引用、错 slug）或指向不存在 slug 的 <code>model_map.json</code> 的合并会通过全部门禁并上线；3D 查看器只会静默降级（坏 consist 的列车无 3D，见 G4 M-5）。</li>
+<li>修复（合并前）：把 <code>scripts/verify_model_refs.py --root mini-japanrail-3d/models</code> 接入 <code>deploy.yml</code>（它已存在、文档称「提交前门禁」，但<strong>没有任何 workflow 调用</strong>）；加 <code>model_map.json</code> 目标存在性检查；把 <code>/models/index.json</code> 与抽样 <code>consist.json</code> 加进 <code>preflight_boot_deps.py</code>。注意 <code>verify_model_refs.py</code> 在 sparse worktree 下会全错（6,065/6,065 bad，G7 实测）——那是 sparse 检出 artifact，不是仓库缺陷；只应在 CI 全量检出下跑。</li>
+</ul>
+<p><strong>M-5 — <code>model_map.json</code> 的错误映射必须在合并时处理，不能原样带入（G6 §1.6/§10）。</strong></p>
+<ul>
+<li>互换的一对：<code>lines[&#x27;ゆりかもめ&#x27;] → twr-70-000-series</code> 与 <code>lines[&#x27;東京モノレール&#x27;] → yurikamome</code>（值疑似互换；正确应为 ゆりかもめ→<code>yurikamome</code>、東京モノレール→<code>tokyo-monorail-10000-series</code>，后者 <code>東京モノレール羽田空港線</code> 已正确使用）。</li>
+<li>9 个运营商 key → 竞争对手车型（见 §2.6）。</li>
+<li>约 16 个线路 key → 从未跑该线的车（见 §2.6）；另 <code>秩父鉄道 → kanto-railway-dc2200-dmu</code>（见 §3.2）。</li>
+<li>内部冲突：<code>中央・総武各駅停車</code> → E231-500（lines）vs rules[15] → E235-1000，lines 优先，同一服务两种模型。</li>
+<li>注意：pipeline 分支的 map 与 main 的 map <strong>在这些 key 上不完全相同</strong>（如 pipeline <code>西武秩父線 → seibu-001</code>、<code>竜ヶ崎線</code> 用 lines 而非 rules），合并时须逐 key 裁决，不能简单二选一。</li>
+</ul>
+<h3 id="h-32-数据错误已核实">3.2 数据错误（已核实）</h3>
+<p><strong>D-1 — <code>秩父鉄道</code> 错指（11-26 审计 §5.3，G6/G8 CONFIRMED）。</strong></p>
+<ul>
+<li><code>model_map.json: lines[&#x27;秩父鉄道&#x27;] = &quot;/models/kanto-railway-dc2200-dmu/consist.json&quot;</code>。dc2200 是关东铁道龙崎线车；秩父铁道自家 7500 形在 main 无目录。<strong>pipeline 分支同一 key 同样错</strong>，但 pipeline 同时有正确的 <code>lines[&#x27;秩父本線&#x27;] → titibu-7500</code>，错 key 与对 key 并存；班次 <code>t.lines</code> 含运营商名 <code>秩父鉄道</code> 时 lines 循环先命中错车（视 <code>t.lines</code> 顺序）。另 <code>lines[&#x27;西武秩父線&#x27;] → tokyu5050-8cars</code>（main；pipeline 已改为 <code>seibu-001</code>）。</li>
+<li>附带：<code>rules[25]</code>（<code>all: [&#x27;竜ヶ崎線&#x27;] → kanto-railway-dc2200-dmu</code>）是 main 独有，pipeline 用 <code>lines[&#x27;竜ヶ崎線&#x27;] → kanto-kiha2000</code>；合并时须定去留，且注意它与错指共用同一车型。</li>
+</ul>
+<p><strong>D-2 — <code>train_wiki_map.json</code> 错误值（G6 §2.1，11-26 审计 §5.4 CONFIRMED 且比所述更严重）。</strong></p>
+<ul>
+<li><code>ln[&#x27;ディズニーリゾートライン&#x27;] = [&quot;としまえん&quot;]</code>（已闭园游乐园）。另 9 处同类错误（见 §2.6），及 <code>ln[&#x27; JR東海&#x27;]</code> 前导空格 key（无不带空格的 <code>&#x27;JR東海&#x27;</code>，精确查找必 miss）。影响面：错误的首元素会让班次抽屉显示错误列车的百科文章（消费者 <code>app.js ~8557–8620</code> 取 <code>list[0]</code> 为主文章）。不影响模型解析（<code>pathOf</code> 不读此文件）。</li>
+<li><code>fb = [&quot;JR東日本E217系電車&quot;]</code>：E217 已于 2025-03 退役，全局兜底文章/图标过时。</li>
+</ul>
+<p><strong>D-3 — <code>models/index.json</code> 跟踪副本过期（11-26 审计 §5.1，G8 CONFIRMED；总协调员 blob diff 裁决，见 §0.2）。</strong></p>
+<ul>
+<li>跟踪文件 131 条，缺 5 个 v7 slug；最后一次改动仅为 commit <code>93bc7ae</code> &quot;clean rebuild from encrypted HEAD (rekeyed)&quot;，加模型时从未更新。线上副本 136 条正确（部署时重写）。影响有限但真实：本地预览（<code>app.js</code> LOCAL 模式读仓库相对路径）与离线工具会用过期清单过滤掉 5 个模型——<code>avail</code> 只在 fetch <strong>失败</strong>时才不过滤，fetch 成功但内容过期时照常过滤（<code>app.js:13795–13798</code>）。</li>
+<li>修复：删除跟踪文件（纯部署时生成物，<code>build_static_assets.py</code> 已重写），或每次加模型时重生成。</li>
+</ul>
+<p><strong>D-4 — <code>avail</code> 竞态（11-26 审计 §5.2，G8 CONFIRMED；G4 M-3）。</strong></p>
+<ul>
+<li><code>app.js:13789–13799</code>：<code>init()</code> 只 await <code>model_map.json?v=7</code>，<code>models/index.json</code> 的 fetch 独立触发、无人 await；<code>pathOf</code> 门禁 <code>app.js:13198</code> 有 <code>avail &amp;&amp;</code> 守卫，avail 为 null 时不过滤。最终一致、无长期影响的判断合理；但瞬时失败会使本会话 3D 永久禁用并污染每班次 <code>_t3du</code> 缓存（G4 M-4），且 <code>ready</code> 对 <code>{}</code> 返回 true。</li>
+</ul>
+<p><strong>D-5 — journey 数据落后一次时刻表刷新（G6 §3；G7 I-3）。</strong></p>
+<ul>
+<li><code>mini-japanrail-3d/data/journey/</code> 建于 2026-10-12（输入 trains_wd 94,913），当前时刻表为 95,030 班（2026-11-22）。另 <code>stats.json</code> 自报 37,173 个 <code>km_fallback_sections</code>（直线距离兜底）与 402 个 <code>untrusted_segments</code>。</li>
+</ul>
+<p><strong>D-6 — 站数在各数据集间漂移（G6 §10.15，未断言为错，但无一处一致）。</strong></p>
+<ul>
+<li><code>station_map.json</code> 8,928（canonical）vs <code>stations3d.geojson</code> 8,584 vs 根 <code>data/stations.geojson</code> 8,532 vs <code>eki_wiki_index.json</code> 8,376 vs <code>station-guide.full.json</code> 7,197 vs <code>track_diagram_index.json</code> 5,823 vs <code>plat_track_index.json</code> 5,510。不同 vintage/用途，未调和。</li>
+<li>另 <code>station_map.json</code> 有 254 个缺失 tmap（2.4%，G6 §5）；<code>stations[&#x27;兵庫&#x27;].lines</code> 含 <code>JR東西線</code>（抽查发现，全量未审计）。</li>
+</ul>
+<h3 id="h-33-代码-bug按严重度">3.3 代码 bug（按严重度）</h3>
+<p><strong>C-1 — <code>overlayStationTracks</code> 把度数纬度传给 <code>Math.cos</code>（G1，HIGH）。</strong></p>
+<ul>
+<li><code>app.js:2939–2940</code>：<code>Math.cos(cA ? cA[1] : e.coords[0][1] * Math.PI / 180)</code>——cA 存在时取 <code>cA[1]</code>（度数）直接进 <code>Math.cos</code>，方位角偏差可达数十度（总协调员复核代码形态确认）。</li>
+</ul>
+<p><strong>C-2 — <code>consistMeta()</code> 多算半辆首车 + 0.05m（G5-I1，medium；仅影响占位车）。</strong></p>
+<ul>
+<li><code>train3d.js:425</code>：<code>const total = z + prevR + (cars[0] ? cars[0].len : 0);</code>——<code>d</code> 自首车中心起算，真总长应为 <code>z + prevR − 0.05 + L_first/2</code>；代码加了整辆首车，多算 <code>L_first/2 + 0.05</code>。数值复现（20m 车）：1 辆 30.05 vs 真 20.00（+50%）；2 辆 50.18 vs 40.13；4 辆 90.44 vs 80.39；10 辆 211.22 vs 201.17。<code>synthMeta()</code>（302–306）是正确的。影响：占位实例的 <code>lenM</code> 膨胀 → LOD 像素长度偏长（替身介入过晚）、<code>pickAt</code> 盒子伸出车尾可达 ~10m、<code>__t3dProbe</code>/<code>__t3dConsistency</code> 的占位长度失真。真模板不受影响（<code>lenM</code> 取自 M3D 模板）。修复：<code>z + prevR - 0.05 + cars[0].len/2</code>。</li>
+</ul>
+<p><strong>C-3 — 网格路径可冲破 <code>MAXT</code> 9000 上限（G2，HIGH）。</strong></p>
+<ul>
+<li><code>app.js:5142–5157</code>：<code>updateTrains</code> 阶段 1 网格分支 <code>eligible</code> 溢出，<code>cy</code> 循环无守卫。</li>
+</ul>
+<p><strong>C-4 — <code>pickAt</code> 用陈旧航向（G5-I2，medium-low）。</strong></p>
+<ul>
+<li><code>train3d.js:357</code>（创建时 <code>brgSm: cd.brg</code> 写一次）vs <code>:888–889</code>（拾取时用 <code>it.brgSm</code>）。<code>consume()</code> 每推都更新 <code>it.brg</code> 但从不更新 <code>brgSm</code>；列车转弯后定向盒测试仍用首帧航向，头尾附近点击可 miss/误命中。<code>__t3dProbe</code> 用的是当前 <code>it.brg</code>，两处不一致。</li>
+</ul>
+<p><strong>C-5 — <code>car_length_m</code> 无类型校验，数组 → NaN 缩放（G4 M-7）。</strong></p>
+<ul>
+<li>已三次命中：5800、kiha127、名古屋 2000（2026-11-30 名古屋 2000 的 <code>car_length_m</code> 是数组 <code>[15.58×6]</code>，已由主会话修掉，commit bb960a4）。加载器应拒绝非标量。</li>
+</ul>
+<p><strong>C-6 — 一辆坏车拖垮整列（G4 M-5）/ 瞬时 map 失败永久禁用 3D（G4 M-4）。</strong></p>
+<ul>
+<li><code>Promise.all</code> 无单车隔离；<code>model_map.json</code> 一次失败 → <code>modelMap = {}</code> 且 <code>_t3du</code> 缓存被污染，<code>ready</code> 对 <code>{}</code> 返回 true。</li>
+</ul>
+<p><strong>C-7 — 3D 降级首帧看门狗可误触发且不重布防（G3）。</strong></p>
+<ul>
+<li><code>app.js:7088–7100</code>：8s 墙钟看门狗在隐藏/节流标签页可误触发；强制重试后看门狗不再重布防、失败计数不清零；<code>t3dDegrade</code>（7055–7064）从不清计时器。</li>
+</ul>
+<p><strong>C-8 — <code>onRemove</code> 漏 dispose 克隆材质（G5-I3，low）。</strong></p>
+<ul>
+<li><code>train3d.js:225–229</code>：只 <code>insts.clear()</code>，不走 <code>removeInst()</code> 的 dispose 路径；每次 <code>style.load</code> 重加图层都会漏一套克隆材质（几何与 M3D 模板共享，不漏）。</li>
+</ul>
+<p><strong>C-9 — <code>app.css</code> 与 token 的脆弱耦合 + 重复 <code>.sec-t</code>（G5-I4/I-5，medium/low）。</strong></p>
+<ul>
+<li>全部基础 token 只在 <code>index.html:229–300</code> 内联定义；<code>app.css</code> 在无该内联块的页面上加载会大面积失效。<code>.sec-t</code> 在 119–120（侧栏意）与 1220–1221（信息板意）重复定义，后者胜出，侧栏标题实际按 13px/800 + 通栏分隔线渲染，119 行的设计是死代码。</li>
+</ul>
+<p><strong>C-10 — <code>index-maplibre.html</code> 是 UTF-16LE 却声明 utf-8（G5-I6，medium-low）。</strong></p>
+<ul>
+<li>首字节 <code>FF FE</code>，<code>file</code> 报 UTF-16LE；<code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> 自相矛盾。浏览器一般凭 BOM 仍能渲染，但任何以 <code>charset=utf-8</code> HTTP 头服务、去 BOM 或按 UTF-8 处理的管线都会全页乱码（G5 自己的首次读取即因此失败）。其余三页均为 UTF-8。</li>
+</ul>
+<p><strong>C-11 — 新干线判定硬编码 10 slug + 前缀（G4 M-6）。</strong></p>
+<ul>
+<li>注释声称的线路名匹配代码从未做；新增新干线 slug 须改代码。</li>
+</ul>
+<p><strong>C-12 — 鼻端朝外修正只对 ≥8% 锥形鼻端生效；头尾互换只是位置互换（G4 M-8）。</strong></p>
+<ul>
+<li>平头车依赖未文档化的 consist 鼻端约定——这正是 2026-11-24 以来多辆车「两头司机端对接」类问题的代码侧根源。</li>
+</ul>
+<p><strong>C-13 — 其余 G1–G3 低/中问题（证据见各组报告）：</strong></p>
+<ul>
+<li><code>STATION_ALIAS</code> 13 个带 <code>（…）</code> 的 key 永不匹配；<code>matchLine</code> 原始子串检查先于规范化比较；<code>station_map</code> 8s 超时竞态（L5962–6010）；<code>pickSeg</code> 兜底 <code>arr[0]</code> 依赖插入顺序；延误/拥挤 feed 超 3000/8000 条整批静默丢弃；<code>_iconKeyOf</code> 与 <code>lineIconFor</code> 分歧（漏山手线环等）；<code>dataset.tid</code> 无分隔符可碰撞；3D 拾取绕过 zoom&lt;10 抑制；<code>ibCollect</code> 按对象身份去重在分片模式失效；相对中心高精度路径是死代码；<code>renderRoute</code>/<code>covers()</code> 死代码；LRU 淘汰 dispose 共享几何/材质 + <code>nightUniforms</code> 无界（G4 M-9）；<code>extMaterial</code> 单材质压平（G4 M-10）；ORM demo 高亮切换条件 bug（G5-I7，须确认 GeoJSON 是否含 <code>id</code>）；<code>train3d.js:12</code> 头注释称 checkAxis 失败「回退 2D」，实际是占位盒子（G5-I8，注释过期）。</li>
+</ul>
+<h3 id="h-34-部署流程问题G7">3.4 部署/流程问题（G7）</h3>
+<ul>
+<li><strong>I-2（major）</strong>：<code>deploy.yml:150</code> wiki 静态部署步骤的 <code>if:</code> 只有 <code>CF_API_TOKEN != &#x27;&#x27;</code>，<strong>未加 <code>!inputs.dry_run</code></strong>——dry-run 仍会真实部署 eki-wiki + ressha-wiki，破坏 dry-run 安全承诺（其余部署步骤均有该门禁）。</li>
+<li><strong>I-3（major）</strong>：每周 journey 构建是空操作——<code>refresh.yml:87</code> 无参调用 <code>build_journey_data.py</code>，其默认 <code>--data</code> 路径是双重嵌套 <code>mini-japanrail-3d/mini-japanrail-3d/data</code>（不存在）；失败被 <code>|| echo</code> 吞掉；<code>.gitignore</code> 甚至把该空产物目录列为忽略项。提交的 <code>data/journey/</code>（7.2MB）从未被周管线刷新（见 D-5）。</li>
+<li><strong>I-8（major）</strong>：分片失败时序——<code>build_static_assets.py:213–222</code> 分片校验失败只打印 <code>::error::</code> 但继续发布无分片的 <code>assets/</code>，<code>deploy.yml:126</code> 随即部署；<code>--verify-only</code> 步骤（:130–135）事后才变红。因 <code>assets/</code> 开头已被 <code>rmtree</code>，一次分片失败意味着部署出的 Worker <strong>完全没有 <code>data/tt/</code></strong>，直至下次成功部署（客户端可回退到单体 <code>trains_*.json</code>，故有缓解）。</li>
+<li><strong>I-9（minor）</strong>：<code>DATA_VERSION</code> 后缀恒为 <code>a</code>（<code>refresh.yml:122</code>：<code>V=&quot;$(date -u +%Y-%m-%d)a&quot;</code>）——同 UTC 日两次刷新会产生相同版本号配不同数据；客户端 IndexedDB 索引以版本号为键，会拿旧索引配新时刻表（正是 2026-10-25「乱飞」事故模式）。</li>
+<li><strong>I-11（minor）</strong>：SEO 确定性守卫不监听 <code>model_map.json</code>（<code>seo-determinism.yml:53–70</code> 路径表无此文件），而 <code>build_seo_static.py</code> 读它生成 3D 模型链接——恰好是模型合并会改的文件；另 <code>path_of()</code> 的 Python 复刻用旧引擎顺序，与实时代码可漂移（与 <code>verify_jk_icon.js</code> 同类漂移）。</li>
+<li><strong>I-12（minor）</strong>：<code>build_trains.py:283–284</code> bare <code>except: continue</code> 静默丢不可读源文件；<code>neg_clamped</code> 计数器初始化后从未递增，每次构建日志的「负区间钳制: 0」恒为 0。</li>
+<li><strong>I-13（minor）</strong>：<code>index-la.html</code>、<code>index-maplibre.html</code> 部署于无处；<code>svg/</code>（Tube Map）与 <code>tb/</code>（SystemVerilog 测试台）是死重。</li>
+<li><strong>I-14（minor）</strong>：多个本地脚本硬编码个人路径（<code>/home/user/Doubao/chats/…</code>、<code>WIKI = &#x27;/root/work/ressha-wiki-main&#x27;</code>）；<code>final_verify.py:13</code> 读已不存在的 <code>data/live/latest.json</code>，一跑就崩；<code>build_train_wiki_map.py:110–113</code> 死循环 <code>for …: pass</code>。</li>
+<li><strong>I-15（观察）</strong>：<code>CLOUDFLARE_ACCOUNT_ID</code> 在 YAML 明文出现两次（非密钥，但应进变量）。</li>
+<li><strong>I-16（观察，非 bug）</strong>：17 个加密取数器的内容无法从本仓库审计（取数、tmaps 构建、几何拉取、wiki 部署、配线图拉取的逻辑均在密文内）；本次只核实了接线与失败语义。</li>
+</ul>
+<hr>
+<h2 id="h-4-最重要的-10-项发现Top-10">4 最重要的 10 项发现（Top 10）</h2>
+<table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">发现</th><th style="text-align:left">位置</th><th style="text-align:left">性质</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">1</td><td style="text-align:left"><strong>主站引擎是 v2（names → lines → rules），测试站是 v3——合并前必须先统一顺序</strong>，否则测试站的全部裁决在主站下会命中不同模型</td><td style="text-align:left"><code>mini-japanrail-3d/app.js:13178–13199</code>（<code>pathOf</code>）；<code>model_map.json:_meta.rules_engine</code></td><td style="text-align:left">合并阻塞</td></tr>
+<tr><td style="text-align:left">2</td><td style="text-align:left"><strong>jr-static 部署失败会被 <code>\| tail -12</code> 掩盖</strong>：无 pipefail 的 <code>bash -e</code> 下失败的 wrangler 仍返回 0，全程可全绿而新模型从未上线</td><td style="text-align:left"><code>.github/workflows/deploy.yml:126</code></td><td style="text-align:left">部署 blocker</td></tr>
+<tr><td style="text-align:left">3</td><td style="text-align:left"><strong>Cloudflare 免费版 20,000 文件/版本上限 vs 合并后约 29,000 文件</strong>：624 模型 ≈ +23,000 文件；须先确认 <code>jr-static</code> 套餐/余量，否则首次部署必败（且可能被 #2 掩盖）</td><td style="text-align:left"><code>scripts/build_static_assets.py</code>（负载统计）；Cloudflare Workers 限制文档（G7 2026-11-30 核实）</td><td style="text-align:left">合并 blocker</td></tr>
+<tr><td style="text-align:left">4</td><td style="text-align:left"><strong>没有任何部署门禁覆盖 <code>models/</code></strong>：<code>verify_model_refs.py</code> 已存在但无 workflow 调用；预检/回读均看不到动态拼接的模型 URL</td><td style="text-align:left"><code>.github/workflows/deploy.yml:91–107,120–135,195</code>；<code>scripts/verify_model_refs.py</code>；<code>scripts/preflight_boot_deps.py</code></td><td style="text-align:left">合并 blocker</td></tr>
+<tr><td style="text-align:left">5</td><td style="text-align:left"><strong><code>model_map.json</code> 错误映射规模大</strong>：ゆりかもめ/東京モノレール互换、9 个运营商 key 指竞争对手车型、约 16 个线路 key 指错车、秩父鉄道错指、中央・総武各駅停車双模型冲突</td><td style="text-align:left"><code>mini-japanrail-3d/data/model_map.json</code>（G6 §1.5–1.6 全文）</td><td style="text-align:left">数据错误</td></tr>
+<tr><td style="text-align:left">6</td><td style="text-align:left"><strong>今日缺口是 551 辆模型（不是审计时的 488）</strong>：pipeline 已长到 687 个目录；405 条 pipeline-only 映射、404 条映射指向主站没有的车型今日仍精确；main-only 是 <strong>8 条</strong>（7 线 + rules[25] 竜ヶ崎線，审计漏数 1 条）</td><td style="text-align:left">G8 §2（pipeline HEAD 835a4cf，2026-11-28）</td><td style="text-align:left">合并范围</td></tr>
+<tr><td style="text-align:left">7</td><td style="text-align:left"><strong><code>models/index.json</code> 跟踪副本过期（131 vs 136）</strong>：缺 5 个 v7 slug；部署时重写故线上正确，但本地预览用过期清单过滤；两个 &quot;131&quot; 是巧合（map 引用的 131 与 index 的 131 互差 5 个，见 §0.2）</td><td style="text-align:left"><code>mini-japanrail-3d/models/index.json</code>（git blob）；<code>scripts/build_static_assets.py:164–166</code></td><td style="text-align:left">数据过期</td></tr>
+<tr><td style="text-align:left">8</td><td style="text-align:left"><strong><code>avail</code> 竞态 + 瞬时失败永久禁用 3D</strong>：<code>init()</code> 只 await map，index 是 fire-and-forget；map 一次失败 → 本会话 3D 永久禁用并污染 <code>_t3du</code> 缓存</td><td style="text-align:left"><code>mini-japanrail-3d/app.js:13789–13799</code>；门禁 <code>:13198</code></td><td style="text-align:left">可靠性</td></tr>
+<tr><td style="text-align:left">9</td><td style="text-align:left"><strong>加载器只读 <code>car.model</code>，<code>car.file</code> 全文件无命中</strong>：consist 缺 <code>model</code> 字段的车在站上直接不可见；<code>car_length_m</code> 数组 → NaN 缩放已三次命中（5800/kiha127/名古屋 2000）</td><td style="text-align:left"><code>mini-japanrail-3d/app.js:13377</code></td><td style="text-align:left">已验证的故障模式</td></tr>
+<tr><td style="text-align:left">10</td><td style="text-align:left"><strong>两个已复现的数值 bug</strong>：<code>overlayStationTracks</code> 度数纬度进 <code>Math.cos</code>（方位角偏差数十度）；<code>consistMeta</code> 长度多算半辆首车 +0.05m（占位车 LOD/拾取失真，1 辆车 +50%）</td><td style="text-align:left"><code>mini-japanrail-3d/app.js:2939–2940</code>；<code>mini-japanrail-3d/train3d.js:425</code></td><td style="text-align:left">代码 bug</td></tr>
+</tbody></table>
+<hr>
+<h2 id="h-附录-A11-26-审计逐项复核结论G8main-c631da0-线上实测">附录 A：11-26 审计逐项复核结论（G8，main c631da0 + 线上实测）</h2>
+<table>
+<thead><tr><th style="text-align:left">审计主张</th><th style="text-align:left">结论</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">§0/§1：desneyrline-100、titibu-7500、hakodatesiden-9600 不在 main</td><td style="text-align:left"><strong>CONFIRMED</strong>（main 136 目录中无三车；map 无三线 key；index 无三车；三目录在 main 0 commit；pipeline 建车 commit 6d04b21 / 2a9e78c / 5d28716 存在）</td></tr>
+<tr><td style="text-align:left">§4：main 136 车/226 线；pipeline 624 车/624 线；488 车、405 线不在主站；404 条映射指向缺失车型；main 仅 7 条线</td><td style="text-align:left"><strong>审计时点 CONFIRMED，今日 CORRECTED</strong>：pipeline 687 目录 → 缺口 <strong>551</strong>；405/404 今日仍精确；main-only <strong>8 条</strong>（漏数 rules[25]）</td></tr>
+<tr><td style="text-align:left">§5.1：repo <code>models/index.json</code> 是过期手工文件（131 条），部署时按目录重写为 136</td><td style="text-align:left"><strong>CONFIRMED</strong>（blob 131 条，缺 5 个 v7 slug；<code>build_static_assets.py:164–166</code> 重写；线上实测 136 条）</td></tr>
+<tr><td style="text-align:left">§5.2：<code>init()</code> 并行拉 map + index，<code>avail</code> 为 null 时 <code>pathOf</code> 不过滤（竞态）</td><td style="text-align:left"><strong>CONFIRMED</strong>（<code>app.js:13789–13799</code>；<code>avail</code> 默认 null=不过滤 <code>:13137</code>；门禁 <code>:13198</code> 有 <code>avail &amp;&amp;</code> 守卫）</td></tr>
+<tr><td style="text-align:left">§5.3：<code>秩父鉄道</code> key → <code>kanto-railway-dc2200-dmu</code>（错指）</td><td style="text-align:left"><strong>CONFIRMED</strong>（main 与 pipeline 皆然；pipeline 另有正确 <code>秩父本線 → titibu-7500</code> 并存）</td></tr>
+<tr><td style="text-align:left">§5.4：<code>train_wiki_map.json</code> 的 <code>ln[&#x27;ディズニーリゾートライン&#x27;] = [&#x27;としまえん&#x27;]</code></td><td style="text-align:left"><strong>CONFIRMED</strong>（且 G6 发现同类错误共 10 处）</td></tr>
+<tr><td style="text-align:left">§5.5：全域 3D 降级开关 <code>app.js 7038–7059</code></td><td style="text-align:left"><strong>实质 CONFIRMED，行号 CORRECTED</strong>：<code>t3dDegrade()</code> 在 <strong>7055–7064</strong>，<code>t3dAttempt()</code> 7065–7110，<code>T3D_FAIL_MAX = 2</code> 在 7042；触发 nogl/load/firstframe 三种</td></tr>
+<tr><td style="text-align:left">线上 jr-static 与 main 完全一致（136 车/226 线，三车不在其中）</td><td style="text-align:left"><strong>CONFIRMED</strong>（2026-11-30 03:11 UTC 实测：线上 index 136 条；线上 model_map 全文 263 行读完，无三线 key，含 7 条短 key 与秩父錯指，与 main 一致）</td></tr>
+<tr><td style="text-align:left">引擎顺序</td><td style="text-align:left"><strong>CONFIRMED：names → lines → rules（v2）</strong>（代码 <code>:13180–13182</code>、文件头注释 <code>:13173–13177</code>、<code>_meta.rules_engine</code> 三重一致）</td></tr>
+</tbody></table>
+<p>审计行号微差另有两处（不影响结论）：<code>pathOf</code> 自 <strong>13178</strong> 行起（审计写 13179）；<code>init()</code> 自 <strong>13789</strong> 行起（审计写 13794–13798，实为函数体 13789–13799）。审计 §2 症状 B（train3d.js）与 §3（10 辆 GLB 逐辆验证）由 G5 覆盖：<code>checkAxis</code>/<code>placeholderTmpl</code>/<code>fixTrainMat</code> 阈值与审计一致，仅 <code>fixTrainMat</code> 行号应为 <strong>494–498</strong>（审计写 500–504，那几行是 <code>applyNight</code>），且条件比审计所述多 <code>m.map</code> 与 <code>roughness &gt;= 0.35</code> 两项。</p>
+<hr>
+<h2 id="h-附录-B合并前检查清单由-3-导出供主会话与-MC-定夺时用">附录 B：合并前检查清单（由 §3 导出，供主会话与 MC 定夺时用）</h2>
+<ol>
+<li><strong>确认 Cloudflare 套餐/文件数余量</strong>（Top 10 #3）：合并前后各数一次 <code>static-worker/assets</code> 文件总数；确认无单文件 &gt; 25 MiB。</li>
+<li><strong>修 M-2</strong>（<code>shell: bash</code> 或等效）再做第一次大部署，否则失败可能静默。</li>
+<li><strong>把 <code>verify_model_refs.py</code> 接入 <code>deploy.yml</code></strong>（Top 10 #4），加 <code>model_map.json</code> 目标存在性检查与 <code>/models/index.json</code> 预检。</li>
+<li><strong>统一引擎顺序</strong>（Top 10 #1）：主站 <code>pathOf</code> 改 v3，或测试站结论按 v2 重裁；同步 <code>_meta.rules_engine</code>、注释与 SEO 的 <code>path_of()</code> 复刻。</li>
+<li><strong>更新 <code>model_map.json</code></strong>（names/lines/rules、<code>_meta.v</code>、app.js 的 <code>?v=7</code> 字面量）：新 slug 否则部署了也触达不到；逐 key 裁决 §3.1 M-5 的错误映射与 main-only 8 条（含 rules[25]）；删除或重生成过期跟踪 <code>models/index.json</code>。</li>
+<li><strong>预期 SEO 输出大 churn</strong>：每次 push 都重生成全部线/站页；<code>model_map.json</code> 变动会改 3D 模型链接；确定性守卫不会因子 <code>model_map.json</code> 变动触发（I-11），如需可手工跑 <code>seo-determinism.yml</code>。</li>
+<li><strong>遵守 <code>COLLABORATION.md</code></strong>：rebase 到最新 main 再推，禁 force-push；624 模型大变更建议分批推。</li>
+<li><strong>不要指望 journey/SEO/时刻表门禁验证模型</strong>——它们不验证（M-4）；唯一现成的模型检查是未接线的 <code>verify_model_refs.py</code>。</li>
+<li><strong>修 D-5/I-3</strong>（journey 构建空操作）与 <strong>I-2</strong>（dry-run 仍部署 wiki 静态），否则合并验证用的 dry-run 与 journey 数据都不可信。</li>
+<li><strong>I-9</strong>（<code>DATA_VERSION</code> 后缀恒 <code>a</code>）与 <strong>I-8</strong>（分片失败仍先部署）在合并窗口前修掉，避免一次失败部署把无分片状态推上线。</li>
+</ol>
+<hr>
+<h2 id="h-5-什么没有读诚实清单">5 什么没有读（诚实清单）</h2>
+<ol>
+<li><strong><code>mini-japanrail-3d/vendor/</code></strong>（three.js + MapLibre，365 个 tracked 文件）：sparse worktree 主动排除；本次未读。importmap 指向的 three 构建版本未核实。</li>
+<li><strong>加密取数器</strong>（<code>encrypted/*.enc</code>，17 个 blob）：<strong>刻意未解密</strong>（需 CODE_KEY；任务指令与仓库规则均要求不解密）。只核实了接线（哪个 workflow 调哪个步骤）、失败语义与加解密工具代码；取数/构建逻辑本身未审计（G7 I-16）。</li>
+<li><strong><code>basis_transcoder.js</code> 的 minified 核心</strong>：文件 57,529 字节共 20 行，除 UMD wrapper 外是一行 minified Emscripten 输出。读了 wrapper、数了 API 面字符串（<code>locateFile</code> ×4、<code>basis_transcoder.wasm</code> ×1、<code>onRuntimeInitialized</code> ×1、<code>transcode</code> ×1），并以定向 grep 核实唯一使用点 <code>app.js:13153</code>。未逐行读 minified 核心——它是机器生成的标准 Basis Universal 胶水，行为由标准构建 + <code>setTranscoderPath</code> 调用点决定；wasm/JS 对的冒烟测试须浏览器运行，非阅读。</li>
+<li><strong>大页内联脚本未逐行读</strong>：<code>journey.html</code> 91 KB 主脚本、<code>quest-atlas.html</code> 290 KB 内嵌数据集 + 71 KB 脚本、根 <code>index.html</code> 82 KB、<code>index-la.html</code> 52 KB、<code>index-maplibre.html</code> 62 KB（从 UTF-16 解码后清点）、<code>index-quest.html</code> 96 KB 脚本 + 15 KB 3D 奖牌查看器模块。读了 head、body 结构、每次 fetch/import 的 URL 与具名函数清单，但未逐行读这些脚本——其中任何行级 bug 不在本报告覆盖内。</li>
+<li><strong>模型二进制</strong>（1,843 GLB + 2,788 KTX2 + 218 webp + 20 bin）：sparse worktree 内无此内容（仅 <code>*/consist.json</code>）；只核实了计数、过期 index（经 git blob）与无 blob 超 25 MiB。GLB 字节未重解析（G5 的 §3 三车复核亦因此未做）。</li>
+<li><strong>数据文件抽样部分</strong>（G6 §11）：<code>tmaps.json</code>（10,452 条，3 个样本 + 值类型普查）、<code>trains_*.json</code>（计数 + 各首条）、<code>station_map.json</code> 及其拆分（计数/统计/样本；拆分与合并内容相等已验证）、<code>plat_track_index</code>/<code>platform_map</code>/<code>eki_wiki_cache</code>（各 1–2 个样本）、8 个 GeoJSON（全量 feature 计数与几何类型普查，前 200 个的属性键并集，各 1 个样本）、<code>线路色.md</code>（仅存在 + 行数，<strong>未与 <code>linecolor.md</code> diff</strong>）。未做：错误 operator key 在班次中的实际命中频率；<code>station_map.json</code> 的 <code>stations[].lines</code> 全量审计（仅兵庫样本）；411 个 eki wiki 缓存导语的全量过期审计；<code>eki_floorplan.json</code> 是否有 live 消费者；空 <code>data/names_en.json</code> 的消费者影响。</li>
+<li><strong>参考型地理数据全量</strong>：<code>scripts/geo/japan_pref.geojson</code>（13MB，47 个都道府县）、<code>manual_extras.json</code>（175KB，525 补段/257 补站）、<code>ra_official/</code>（630 文件，41MB）仅做了清单/计数/消费者代码阅读，未逐行读内容。</li>
+<li><strong><code>svg/js/*.js</code> 与 <code>svg/tools/*.js</code></strong>：仅 README + 目录清单（<code>svg/</code> 部署于无处）；<code>tb/</code> 测试台仅读 head + 前 ~30 行；<code>route-coupling-audit.yml</code> 的内联 Node/Python 脚本仅略读（不部署）。</li>
+<li><strong>线上行为</strong>：无浏览器运行、无网络抓包、无渲染检查。全部结论均为静态；缓存头、部署行为、Cloudflare 上限来自代码 + 文档检索（G7 于 2026-11-30 网上核实 GitHub Actions 默认 shell 与 Cloudflare 限制文档），非线上实测。唯一线上实测是 G8 对 jr-static 两个文件的抓取（2026-11-30 03:11 UTC）。</li>
+<li><strong><code>app.js</code> 的 M3D 模块作为 train3d.js 的依赖</strong>：G5 未读 app.js，仅以定向 grep 核实 Basis/KTX2 调用点；<code>checkAxis</code> 所见的夜用网格可见性、<code>tmpl.length</code> 的确切来源等未验证（G4 已覆盖 M3D 本体）。</li>
+</ol>
+<hr>
+<h2 id="h-组报告索引">组报告索引</h2>
+<ul>
+<li>G1 <code>app.js</code> L1–3500 — <code>groups/G1/REPORT.md</code></li>
+<li>G2 <code>app.js</code> L3501–7000 — <code>groups/G2/REPORT.md</code></li>
+<li>G3 <code>app.js</code> L7001–10500 — <code>groups/G3/REPORT.md</code></li>
+<li>G4 <code>app.js</code> L10501–14056（M3D） — <code>groups/G4/REPORT.md</code></li>
+<li>G5 train3d.js / app.css / HTML / basis / line_icons.js — <code>groups/G5/REPORT.md</code></li>
+<li>G6 数据文件 — <code>groups/G6/REPORT.md</code></li>
+<li>G7 构建/部署/脚本 — <code>groups/G7/REPORT.md</code></li>
+<li>G8 11-26 审计复核 — <code>groups/G8/REPORT.md</code></li>
+</ul>
+<div class="foot">分工报告：8 个阅读组共 2,129 行，见工作目录 ~/workspace/jr3d/work/main-site-code-read-20261130/groups/G1–G8/REPORT.md（G1–G4：app.js 1–14056 行；G5：train3d.js / app.css / HTML / basis；G6：数据文件；G7：构建/部署/脚本；G8：11-26 审计逐项复核）。</div>
+</div>
+</body>
+</html>
