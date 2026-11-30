@@ -58,31 +58,32 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <body>
 <header>
 <h1>🎸 外包批 19 辆兼容性审核 <span class="hl">19辆</span></h1>
-<p>结论：MC 2026-11-30 01:07 发来外包批（另一 AI 做的最后一批硬骨头，19 个包）；01:10 定“不用改、直接用，只核兼容性（尺寸对规范）”。核对结果：<b>5 辆兼容照原样推（已推）</b>，<b>5 辆带偏差等 MC 定</b>，<b>9 辆不兼容等 MC 定</b>。系统性缺陷：UV v 翻转（OpenGL v=0 底行 vs glTF v=0 顶行）在 <b>4 辆车</b>上出现（05、8500、330、3000），外包方自带渲染均用同样翻转的渲染器、掩盖了缺陷。只看外包版新鲜渲染图，不放修前／对比图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。</p>
-<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>5</b> · ⚠️ 带偏差等定夺 <b>5</b> · ❌ 不兼容等定夺 <b>9</b> · index <b>687</b> 个模型（models-pipeline <b>c1965f2</b>，2026-11-30）</p>
+<p>结论：MC 2026-11-30 01:07 发来外包批（另一 AI 做的最后一批硬骨头，19 个包）；01:10 定“不用改、直接用，只核兼容性（尺寸对规范）”。核对结果：<b>11 辆已推</b>（5 辆兼容照原样推＋6 辆修复后推），<b>5 辆带偏差等 MC 定</b>，<b>3 辆不兼容、修复未推、等 MC 定</b>。系统性缺陷：UV v 翻转（OpenGL v=0 底行 vs glTF v=0 顶行）在 <b>5 辆车</b>上出现（05、8500、330、3000、京王1000），外包方自带渲染均用同样翻转的渲染器、掩盖了缺陷。只看新鲜渲染图，不放修前／对比图；修复后推的 6 辆放的是修复后渲染图；点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注。底部栏可看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。</p>
+<p class="stat">共 <b>19</b> 辆 · ✅ 已推 <b>11</b> · ⚠️ 带偏差等定夺 <b>5</b> · ❌ 不兼容等定夺 <b>3</b> · index <b>687</b> 个模型（models-pipeline <b>02b07aa</b>，2026-11-30）</p>
+<p>🆕 2026-11-30 外包批修复（MC 08:06“尝试修复一下”，9 辆不兼容车）：6 辆修好已推（20 个 commit，models-pipeline HEAD <code>02b07aa</code>）：05 <code>7241759</code>／<code>b81a97e</code>／<code>ef260ee</code>（UV v 重映射）、8500 <code>6a3214d</code>／<code>9b8468a</code>（UV v 重映射＋鼻脸图纸重裁，“2016”正立、白头灯）、3000 <code>9fe1848</code>／<code>8b338bc</code>／<code>a11c0f6</code>／<code>d8eecbf</code>（UV v 重映射＋收纳 Y180，car3 受电弓条已遮盖）、京王1000 <code>8551a41</code>／<code>ff66bd9</code>／<code>eee47f3</code>／<code>3588a13</code>／<code>e85cf39</code>（绕向朝外＋UV v 重映射＋consist 站内格式）、5800 <code>d2e4f95</code>／<code>5dc7939</code>／<code>1342f1e</code>／<code>fc71b9e</code>（consist.json 重写补 model 字段）、kiha127 <code>6d5aebb</code>／<code>02b07aa</code>（consist 两车 flip:true）。3 辆修后未推：330（UV 已修好并验证，但修复版脸贴图仅约 126×128 px、比 live 的 1347×1206 明显偏糊，live 从零重建版保留，修复文件为备选）、kiha71（合规修不了：图纸脸件 1.248 vs 实车脸 0.993，正确高度下须拉伸 ≥1.26×，外包 1.055× 只因车矮 11% 才成立）、8000（car3 在 live 上本就正确、逐字节一致，推外包 car1/car2 会把鼻子退化成 32° 楔）。5 辆带偏差车不动，仍等 MC 定。本页已推 5→11、不兼容 9→3。</p>
 <p>🆕 2026-11-30 外包批已推 5 辆（14 个 commit：bec819 <code>5799427</code>／<code>8858dc8</code>、keihan-700 <code>af67ac3</code>／<code>8c08352</code>、matuura-mr600 <code>82a355b</code>、nagoyasub-2000 <code>d12fecb</code>／<code>94a8d7f</code>／<code>684442c</code>／<code>9dfa4d3</code>／<code>f37bbfc</code>／<code>8b11597</code>、kintetsu-22600 <code>c95091e</code>／<code>82420c1</code>／<code>c1965f2</code>，models-pipeline HEAD <code>c1965f2</code>）；22600 编组顺序随包纠正为 Mc–T–M（live 错 Mc–M–T）；5 辆已推车的卡片已同步刷新到第五轮页与汇总页。另 14 辆未推，等 MC 定夺。</p>
 <p>本批另见：第五轮页 <a href="https://ooep.github.io/jr3d-audit/mc-review-rework5-20261127/">mc-review-rework5-20261127</a> · 汇总页 <a href="https://ooep.github.io/jr3d-audit/mc-review-rework-all-20261127/">mc-review-rework-all-20261127</a>。第三张图为侧面取证图，不是另一端端面。</p>
 </header>
 <div class="tbl"><h2>📋 逐辆总表（19 辆）</h2><div class="twrap"><table class="sum"><tr><th>#</th><th>车</th><th>结论</th><th>编组</th><th>尺寸与决定性原因</th></tr>
 <tr><td>#132</td><td>nipporitoneri-330<br><span style="color:#888">日暮里・舎人ライナー330形</span></td><td>❌ 不兼容等定夺</td><td>2 辆</td><td>8.55×2.49×3.325 m，尺寸 0.0%；车门每侧 2 扇全宽双开门（已核实）；朝向已纠正（司机端朝外）。UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</td></tr>
-<tr><td>#159</td><td>sendai-sub-3000<br><span style="color:#888">仙台市地下鉄3000系</span></td><td>❌ 不兼容等定夺</td><td>4 辆</td><td>Tc 21.75／M 20.0×2.886×3.992 m，尺寸 0.0%；受电弓仅 M 车有（与 live 修复一致）。UV v 翻转：司机端面 UV 带全透明（alpha 0.0），内容在 v 0.004–0.120；贯通端同样；端视成“空隧道”。不能整图翻转 v（会镜像侧面）。</td></tr>
+<tr><td>#159</td><td>sendai-sub-3000<br><span style="color:#888">仙台市地下鉄3000系</span></td><td>✅ 已推</td><td>4 辆</td><td>Tc 21.75／M 20.0×2.886×3.992 m，尺寸 0.0%；受电弓仅 M 车有（与 live 修复一致）。UV v 翻转：司机端面 UV 带全透明（alpha 0.0），内容在 v 0.004–0.120；贯通端同样；端视成“空隧道”。不能整图翻转 v（会镜像侧面）。</td></tr>
 <tr><td>#108</td><td>matuura-mr600<br><span style="color:#888">松浦鉄道 MR600形</span></td><td>✅ 已推</td><td>1 辆</td><td>全合规；高 −5.95% 与 live 相同（图纸固有）；MR 标志实测 y 2.27–2.53 m（比 live 的 3.00–3.32 m 更接近图纸）；侧面为纯图纸布局，视觉结果与 live 相同。兼容，照原样推。consist.json 与 live 内容完全一致，无需改动。</td></tr>
-<tr><td>#95</td><td>kintetsu-5800<br><span style="color:#888">近鉄5800系</span></td><td>❌ 不兼容等定夺</td><td>4 辆</td><td>20.72–20.75×2.80×3.77 m，高 −9.2% 与 live 相同；端面 1:1 无挤压（风挡比 1.604 vs live 1.628）。GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</td></tr>
+<tr><td>#95</td><td>kintetsu-5800<br><span style="color:#888">近鉄5800系</span></td><td>✅ 已推</td><td>4 辆</td><td>20.72–20.75×2.80×3.77 m，高 −9.2% 与 live 相同；端面 1:1 无挤压（风挡比 1.604 vs live 1.628）。GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</td></tr>
 <tr><td>#123</td><td>nagoyasub-2000<br><span style="color:#888">名古屋市営地下鉄2000形</span></td><td>✅ 已推</td><td>6 辆</td><td>15.58×3.44×2.546 m，0.00%；脸为图纸真裁切（模板匹配 NCC 0.9799）；胶耳未回归（脸右 14% 均值 86.5 vs 修复后 live 98.1）；3 门／侧；车轮圆；y_min=0。兼容，照原样推。已记录偏差：水密 0／10／0（under 侧板双面四边形，渲染不可见）；脸分辨率低 129×124 vs live 453×483；无 NORMAL。consist 用 "file" 键（与 live 同构）。</td></tr>
 <tr><td>#201</td><td>yokohamasub-10000<br><span style="color:#888">横浜市営地下鉄10000形</span></td><td>⚠️ 带偏差等定夺</td><td>3 辆</td><td>脸为套件正确窗口（平移 +2,+1 px 后 NCC 0.9708）。高 3.29 m——比实车 3.105 m 高 5.96%，比 MC 已批 FINAL 的 live（2.90 m）高 13.4%。高度来源是顶部侧立面插图横向比例量纵向，门与脸件均指向约 2.9 m，但无法彻底证伪，需 MC 定。另端面 y&lt;0.51 不再镂空（加保险杠板＋整宽黑底箱前凸 0.24 m，致 GLB 长 15.86 m），与 live 批复不同；端面图底部全宽黑带为纯色填充；包内无渲染图，无法核对。</td></tr>
 <tr><td>#75</td><td>keihan-8000<br><span style="color:#888">京阪8000系</span></td><td>⚠️ 带偏差等定夺</td><td>3 辆</td><td>高 3.60 m（−14.4%）与 live 共有（纸模画矮），不作新回归；car3 短 0.2 m（18.726 vs 规格 18.9）。脸为图纸裁切且两项 live 已知问题均改善（车灯 1.35 m vs live 偏低的 1.12 m；脸映射各向同性、无 8% 拉伸）；但平顶（live 为弧顶）、车轮横向椭圆 1.5×（live 车轮更接近圆）、裙板下 40% 黑色填充、脸分辨率低 139×124。</td></tr>
 <tr><td>#90</td><td>kintetsu-22600<br><span style="color:#888">近鉄22600系 Ace</span></td><td>✅ 已推</td><td>3 辆</td><td>尺寸合规；高 −2.4% 与 live 共有；脸为图纸真裁切（NCC 0.9349）；Ace 标记双面正向可读（live 的 sideR 镜像问题已修正）；车轮圆。兼容，照原样推。编组顺序已纠正为正确的 Mc–T–M（live 是错的 Mc–M–T，受电弓验证：car1 Mc 有弓、car2 T 无弓、car3 M 有弓，两弓均朝内侧）。已记录偏差：平顶（脸纹理画有弧线，观感仍带弧度）、整灰裙板、端件 1.067×、car3 底纹复用 car2 的；双车钩盒比 live 更干净（单盒＋黑带）。</td></tr>
-<tr><td>#72</td><td>jr-west-kiha127<br><span style="color:#888">JR西日本キハ127系</span></td><td>❌ 不兼容等定夺</td><td>2 辆</td><td>尺寸精确（高 4.04 m，0% 偏差，反而比 live 的 3.65 m 好）。朝向反了：两头司机室朝内，站上两端只看到素灰贯通门板（新鲜端视图实证）。修复是 consist.json 两车加 "flip": true（不动 GLB，元数据级），须 MC 拍板后才能动。</td></tr>
+<tr><td>#72</td><td>jr-west-kiha127<br><span style="color:#888">JR西日本キハ127系</span></td><td>✅ 已推</td><td>2 辆</td><td>尺寸精确（高 4.04 m，0% 偏差，反而比 live 的 3.65 m 好）。朝向反了：两头司机室朝内，站上两端只看到素灰贯通门板（新鲜端视图实证）。修复是 consist.json 两车加 "flip": true（不动 GLB，元数据级），须 MC 拍板后才能动。</td></tr>
 <tr><td>#66</td><td>jr-west-105<br><span style="color:#888">JR西日本105系</span></td><td>⚠️ 带偏差等定夺</td><td>2 辆</td><td>涂装正确（福盐黄＋蓝带）；car2 脸无蓝条 artifact；脸拉伸仅 +2.4%。受电弓半升起状（顶 4.485 m，折叠应约 4.05 m）；侧面内容整体低约 0.3 m（蓝带 1.39–1.65 m vs live 1.70–1.98 m）；车顶拱过深 0.56 m。</td></tr>
 <tr><td>#74</td><td>keihan-700<br><span style="color:#888">京阪700形</span></td><td>✅ 已推</td><td>2 辆</td><td>车体高 3.975 m（−0.1%）；拉伸 10.4–12.6% 与 live 待定的 10% 同量级；菱形受电弓呈折叠状；朝向、脸、轮子均正确。兼容，照原样推。</td></tr>
-<tr><td>#79</td><td>keio-1000<br><span style="color:#888">京王1000系</span></td><td>❌ 不兼容等定夺</td><td>5 辆</td><td>高矮 10%（3.645 vs 4.045/4.0565 m）；端车被站内缩放 −2.1%（0.42 m 车钩计入长度）。侧墙＋车顶三角面绕向朝内（n·out = −1.00，5 车全部；live +1.00）：站内 three.js FrontSide 剔除下车身不可见，新鲜侧面渲染只剩端盖＋转向架。另 consist.json 非站内格式、无 "1707"、行先表示器空白。修复须重建 GLB。</td></tr>
+<tr><td>#79</td><td>keio-1000<br><span style="color:#888">京王1000系</span></td><td>✅ 已推</td><td>5 辆</td><td>高矮 10%（3.645 vs 4.045/4.0565 m）；端车被站内缩放 −2.1%（0.42 m 车钩计入长度）。侧墙＋车顶三角面绕向朝内（n·out = −1.00，5 车全部；live +1.00）：站内 three.js FrontSide 剔除下车身不可见，新鲜侧面渲染只剩端盖＋转向架。另 consist.json 非站内格式、无 "1707"、行先表示器空白。修复须重建 GLB。</td></tr>
 <tr><td>#53</td><td>jr-kyusyu-kiha71<br><span style="color:#888">JR九州キハ71系「ゆふいんの森」</span></td><td>❌ 不兼容等定夺</td><td>4 辆</td><td>20.816×2.980×3.600 m vs 实车 20.8/2.90/4.05：L +0.08%、W +2.76%、H −11.1%。车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</td></tr>
 <tr><td>#58</td><td>jr-shikoku-8000<br><span style="color:#888">JR四国8000系</span></td><td>❌ 不兼容等定夺</td><td>3 辆</td><td>car1/car2 尺寸精确；两端鼻均为统一 32°／2.95 m 楔 vs 套件／live 约 53.5°、深 1.412 m、曲面刃。car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</td></tr>
-<tr><td>#5</td><td>fujikyu-8500<br><span style="color:#888">富士急行8500系</span></td><td>❌ 不兼容等定夺</td><td>2 辆（实车 3 辆，缺 8501）</td><td>尺寸／鼻角近乎完美（长精确、高精确、鼻 42.82°／后缩 2.43 m＝套件规格，宽 +2.08% 边缘）。侧面＋鼻脸 UV 上下颠倒：three.js 下侧面文字倒置（近侧）／旋转 180°（远侧），脸风挡在下、"2016" 在上；存的 "2016" 本身也是镜像，头灯红色 vs 白色。几何是对的，翻一下 UV 即可修——但按交付状态不兼容。</td></tr>
+<tr><td>#5</td><td>fujikyu-8500<br><span style="color:#888">富士急行8500系</span></td><td>✅ 已推</td><td>2 辆（实车 3 辆，缺 8501）</td><td>尺寸／鼻角近乎完美（长精确、高精确、鼻 42.82°／后缩 2.43 m＝套件规格，宽 +2.08% 边缘）。侧面＋鼻脸 UV 上下颠倒：three.js 下侧面文字倒置（近侧）／旋转 180°（远侧），脸风挡在下、"2016" 在上；存的 "2016" 本身也是镜像，头灯红色 vs 白色。几何是对的，翻一下 UV 即可修——但按交付状态不兼容。</td></tr>
 <tr><td>#85</td><td>kintetsu-1220<br><span style="color:#888">近鉄1220系</span></td><td>⚠️ 带偏差等定夺</td><td>2 辆</td><td>20.740×2.800×3.770 m：L +0.10%、W 0%、H −6.91%（图纸值 3.77 m vs 实车 4.05 m，但与 live 逐项相同，推上站不会矮一毫米；该高度口径已是等 MC 定的遗留项）；car1 モ1220 Mc（2 架弓）、car2 ク1320 Tc（无弓）；脸纵向拉伸 1.098（live 0.997）。车高 −6.91% 超 2% 阈值且是任务点名要盯的项、又是 MC 未决的遗留口径，不宜直接判“照原样推”。无任何显示错误、对 live 零退化，接缝与侧缘两处比 live 更正确。MC 若接受 3.77 m 可照原样推，无需任何修改；若要求 4.05 m，则 live 与外包须一起重建。</td></tr>
 <tr><td>#27</td><td>jr-east-251<br><span style="color:#888">JR東日本251系</span></td><td>⚠️ 带偏差等定夺</td><td>5 辆</td><td>长宽精确；高 +2.09%（车顶空调箱至 4.155 m vs 规格 4.07）；受电弓顶 4.685 m（+12.9% vs 折叠规格 4.15）。鼻锥裙板仅 2.24 m 宽、有开口＋y&lt;0.55 m 以下镂空（正前方端面可看进车底）；贯通端盖内翻；脸为另一裁切（约 8% 各向异性，live 为 24%）、目的地框只出现一次、在鼻下区。实利：car4/car5 byteLength 正确，修掉 live 的 −29,428 B bug。</td></tr>
 <tr><td>#51</td><td>jr-kyusyu-bec819<br><span style="color:#888">JR九州 BEC819系 DENCHA</span></td><td>✅ 已推</td><td>2 辆</td><td>20.000×2.950×3.600 m（规格 20.0/2.95；顶 3.60＝图纸）；侧面文字两车两侧均正读（"DENCHA"＋"KYUSYU RAILWAY COMPANY"）；脸正立、特征顺序对；水密 0／0／0；byteLength 正确。兼容，照原样推。consist.json 与 live 相同。</td></tr>
-<tr><td>#180</td><td>tokyometro-05<br><span style="color:#888">東京メトロ05系</span></td><td>❌ 不兼容等定夺</td><td>3 辆</td><td>受电弓 +12.7%（4.67 m）；192 条非流形边；无空调箱；车底实色深板遮住印制转向架。全部贴图上下颠倒：front/side/end UV corr(v,y)=+1.00（v=0 在车底），glTF 正确渲染下司机脸倒置（风挡在下、头灯在上）、蓝侧带位于车身上部 25% 处（live 51%）。外包方自带渲染看着“对”只因其渲染器也反了 v；其 REPORT.md 甚至写错了约定（"glTF 的 v=0 在图像底部"）。修复须重建 UV，超出“不用改”范围。</td></tr>
+<tr><td>#180</td><td>tokyometro-05<br><span style="color:#888">東京メトロ05系</span></td><td>✅ 已推</td><td>3 辆</td><td>受电弓 +12.7%（4.67 m）；192 条非流形边；无空调箱；车底实色深板遮住印制转向架。全部贴图上下颠倒：front/side/end UV corr(v,y)=+1.00（v=0 在车底），glTF 正确渲染下司机脸倒置（风挡在下、头灯在上）、蓝侧带位于车身上部 25% 处（live 51%）。外包方自带渲染看着“对”只因其渲染器也反了 v；其 REPORT.md 甚至写错了约定（"glTF 的 v=0 在图像底部"）。修复须重建 UV，超出“不用改”范围。</td></tr>
 </table></div><p>注：v 翻转缺陷的 4 辆车（05、8500、330、3000）端面／侧面图近乎空白或倒置——那是缺陷本身，不是缺图。keio-1000 侧面只剩端盖＋转向架，同样是缺陷本身（三角面绕向朝内被剔除）。</p></div>
 <main id="list">
 <section class="card unpushed-card" id="car-132" data-num="132" data-slug="nipporitoneri-330" data-orig="第一批 #374" data-status="unpushed">
@@ -93,6 +94,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</div>
   <div class="cnote">端面图与侧面图近乎空白——这正是缺陷本身（UV 采样带透明），不是缺图。</div>
   <div class="warnline">⚠️ 等 MC 定：UV v 翻转：侧墙采样带（v 0.79–0.93）基本透明（不透明率 7.8%/0%），glTF 正确渲染下车体整体不可见，只剩裙板带＋轮子。RGB 内容本身完整，修复是机械性 UV 重映射（须制作方或建模组执行）。玻璃 57%／裙板 X 盒为已知待定，未新报。</div>
+  <div class="cnote"><b>修复尝试（2026-11-30）：</b>UV 翻转已修好并验证通过，但未推：修复版外包脸贴图仅约 126×128 px，比 live 的 1347×1206 明显偏糊；live 从零重建版（9c128418）保留。修复文件已验证，可供 MC 二选一。</div>
   <div class="cimg"><img loading="lazy" src="img/nipporitoneri-330_oblique.png" alt="nipporitoneri-330 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/nipporitoneri-330_end.png" alt="nipporitoneri-330 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/nipporitoneri-330_side.png" alt="nipporitoneri-330 侧面"></div>
@@ -103,15 +105,15 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-159" data-num="159" data-slug="sendai-sub-3000" data-orig="第二批 #435" data-status="unpushed">
+<section class="card" id="car-159" data-num="159" data-slug="sendai-sub-3000" data-orig="第二批 #435" data-status="pushed">
   <div class="chead"><span class="num">#159</span> <span class="orig">汇总页 #159 · 第二批 #435 · 仙台市地下鉄3000系</span> <span class="slug">sendai-sub-3000</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>9fe1848</code>＋<code>8b338bc</code>＋<code>a11c0f6</code>＋<code>d8eecbf</code>（car1＋car2＋car3＋car4 UV v 重映射＋收纳 Y180，models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>4 辆　<b>尺寸（实测 vs 规格）：</b>Tc 21.75／M 20.0×2.886×3.992 m，尺寸 0.0%；受电弓仅 M 车有（与 live 修复一致）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。UV v 翻转：司机端面 UV 带全透明（alpha 0.0），内容在 v 0.004–0.120；贯通端同样；端视成“空隧道”。不能整图翻转 v（会镜像侧面）。</div>
   <div class="cnote">端面图近乎空白——这正是缺陷本身（UV 带透明），不是缺图。</div>
-  <div class="warnline">⚠️ 等 MC 定：UV v 翻转：司机端面 UV 带全透明（alpha 0.0），内容在 v 0.004–0.120；贯通端同样；端视成“空隧道”。不能整图翻转 v（会镜像侧面）。</div>
-  <div class="cimg"><img loading="lazy" src="img/sendai-sub-3000_oblique.png" alt="sendai-sub-3000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>UV v 重映射＋收纳 Y180；car3 受电弓条已遮盖；编组未动。本页三图为 G2b 全编组重渲（含 car3 受电弓修复）。</div>
+  <div class="cimg"><img loading="lazy" src="img/sendai-sub-3000_oblique.png" alt="sendai-sub-3000 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/sendai-sub-3000_end.png" alt="sendai-sub-3000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/sendai-sub-3000_side.png" alt="sendai-sub-3000 侧面"></div>
   <div class="cbtns">
@@ -137,14 +139,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-95" data-num="95" data-slug="kintetsu-5800" data-orig="第一批 #280" data-status="unpushed">
+<section class="card" id="car-95" data-num="95" data-slug="kintetsu-5800" data-orig="第一批 #280" data-status="pushed">
   <div class="chead"><span class="num">#95</span> <span class="orig">汇总页 #95 · 第一批 #280 · 近鉄5800系</span> <span class="slug">kintetsu-5800</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>d2e4f95</code>＋<code>5dc7939</code>＋<code>1342f1e</code>＋<code>fc71b9e</code>（car1＋car2＋car3＋car4 consist.json 重写（补 model 字段），models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>4 辆　<b>尺寸（实测 vs 规格）：</b>20.72–20.75×2.80×3.77 m，高 −9.2% 与 live 相同；端面 1:1 无挤压（风挡比 1.604 vs live 1.628）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</div>
-  <div class="warnline">⚠️ 等 MC 定：GLB 合规，但 consist.json 站上无法加载：用 file: "cars/car1.glb" 且无 model 字段（站源码 loader.loadAsync(base + car.model)，无回退），编组根本无法加载；须重写 consist.json（改文件，本次范围外）。另 car4 端面继承 "5800" 号（实车ク5300 应为 "5300"）、4 条地板缝为已披露／视觉不可见偏差。</div>
-  <div class="cimg"><img loading="lazy" src="img/kintetsu-5800_oblique.png" alt="kintetsu-5800 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>consist.json 重写：补 model 字段，站上可加载；GLB 未动。</div>
+  <div class="cimg"><img loading="lazy" src="img/kintetsu-5800_oblique.png" alt="kintetsu-5800 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/kintetsu-5800_end.png" alt="kintetsu-5800 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/kintetsu-5800_side.png" alt="kintetsu-5800 侧面"></div>
   <div class="cbtns">
@@ -220,14 +222,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-72" data-num="72" data-slug="jr-west-kiha127" data-orig="第一批 #223" data-status="unpushed">
+<section class="card" id="car-72" data-num="72" data-slug="jr-west-kiha127" data-orig="第一批 #223" data-status="pushed">
   <div class="chead"><span class="num">#72</span> <span class="orig">汇总页 #72 · 第一批 #223 · JR西日本キハ127系</span> <span class="slug">jr-west-kiha127</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>6d5aebb</code>＋<code>02b07aa</code>（car1＋car2 consist flip:true，models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>2 辆　<b>尺寸（实测 vs 规格）：</b>尺寸精确（高 4.04 m，0% 偏差，反而比 live 的 3.65 m 好）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。朝向反了：两头司机室朝内，站上两端只看到素灰贯通门板（新鲜端视图实证）。修复是 consist.json 两车加 "flip": true（不动 GLB，元数据级），须 MC 拍板后才能动。</div>
-  <div class="warnline">⚠️ 等 MC 定：朝向反了：两头司机室朝内，站上两端只看到素灰贯通门板（新鲜端视图实证）。修复是 consist.json 两车加 "flip": true（不动 GLB，元数据级），须 MC 拍板后才能动。</div>
-  <div class="cimg"><img loading="lazy" src="img/jr-west-kiha127_oblique.png" alt="jr-west-kiha127 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>consist.json 两车加 flip:true（不动 GLB），两头司机室朝外。</div>
+  <div class="cimg"><img loading="lazy" src="img/jr-west-kiha127_oblique.png" alt="jr-west-kiha127 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-west-kiha127_end.png" alt="jr-west-kiha127 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-west-kiha127_side.png" alt="jr-west-kiha127 侧面"></div>
   <div class="cbtns">
@@ -270,15 +272,15 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-79" data-num="79" data-slug="keio-1000" data-orig="第一批 #246" data-status="unpushed">
+<section class="card" id="car-79" data-num="79" data-slug="keio-1000" data-orig="第一批 #246" data-status="pushed">
   <div class="chead"><span class="num">#79</span> <span class="orig">汇总页 #79 · 第一批 #246 · 京王1000系</span> <span class="slug">keio-1000</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>8551a41</code>＋<code>ff66bd9</code>＋<code>eee47f3</code>＋<code>3588a13</code>＋<code>e85cf39</code>（car1＋car2＋car3＋car4＋car5 绕向朝外＋UV v 重映射＋consist 站内格式，models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>5 辆　<b>尺寸（实测 vs 规格）：</b>高矮 10%（3.645 vs 4.045/4.0565 m）；端车被站内缩放 −2.1%（0.42 m 车钩计入长度）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。侧墙＋车顶三角面绕向朝内（n·out = −1.00，5 车全部；live +1.00）：站内 three.js FrontSide 剔除下车身不可见，新鲜侧面渲染只剩端盖＋转向架。另 consist.json 非站内格式、无 "1707"、行先表示器空白。修复须重建 GLB。</div>
   <div class="cnote">侧面图只剩端盖＋转向架——这正是缺陷本身（三角面绕向朝内被剔除），不是缺图。</div>
-  <div class="warnline">⚠️ 等 MC 定：侧墙＋车顶三角面绕向朝内（n·out = −1.00，5 车全部；live +1.00）：站内 three.js FrontSide 剔除下车身不可见，新鲜侧面渲染只剩端盖＋转向架。另 consist.json 非站内格式、无 "1707"、行先表示器空白。修复须重建 GLB。</div>
-  <div class="cimg"><img loading="lazy" src="img/keio-1000_oblique.png" alt="keio-1000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>侧墙＋车顶三角面绕向改朝外＋UV v 重映射＋consist 改站内格式（含 1707、行先表示器）；GLB 其余未动。car1“1707”重绘字仍等 MC 定（接受现状／留空二选一）。</div>
+  <div class="cimg"><img loading="lazy" src="img/keio-1000_oblique.png" alt="keio-1000 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/keio-1000_end.png" alt="keio-1000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/keio-1000_side.png" alt="keio-1000 侧面"></div>
   <div class="cbtns">
@@ -295,6 +297,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cnote"><b>编组：</b>4 辆　<b>尺寸（实测 vs 规格）：</b>20.816×2.980×3.600 m vs 实车 20.8/2.90/4.05：L +0.08%、W +2.76%、H −11.1%</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</div>
   <div class="warnline">⚠️ 等 MC 定：车高矮 0.45 m（−11.1%），且车头为圆鼻、违反套件平脸要求。脸拉伸已修好（1.055× vs live 的 1.73×），抵不过高与头型两项硬伤。</div>
+  <div class="cnote"><b>修复尝试（2026-11-30）：</b>合规修不了：图纸脸件纵横比 1.248 vs 实车脸 0.993，正确高度下须拉伸 ≥1.26×；外包 1.055× 只因车矮 11% 才成立；按正确高度重建会回到 live 的 1.73× 脸（已等 MC 定）。未推。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-kyusyu-kiha71_oblique.png" alt="jr-kyusyu-kiha71 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-kyusyu-kiha71_end.png" alt="jr-kyusyu-kiha71 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-kyusyu-kiha71_side.png" alt="jr-kyusyu-kiha71 侧面"></div>
@@ -312,6 +315,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cnote"><b>编组：</b>3 辆　<b>尺寸（实测 vs 规格）：</b>car1/car2 尺寸精确；两端鼻均为统一 32°／2.95 m 楔 vs 套件／live 约 53.5°、深 1.412 m、曲面刃</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</div>
   <div class="warnline">⚠️ 等 MC 定：car3 是错车：按 22.35 m 流线鼻车建，实车 8200形尾端是 20.8 m 平贯通司机室（+7.45%），[楔、中间、楔] 编组不存在。</div>
+  <div class="cnote"><b>修复尝试（2026-11-30）：</b>未推：car3 在 live 上本就正确（逐字节一致，md5 61a7b02f…）；推外包 car1/car2 会把鼻子退化成 32° 楔（live 是 53.5° 曲面刃）。</div>
   <div class="cimg"><img loading="lazy" src="img/jr-shikoku-8000_oblique.png" alt="jr-shikoku-8000 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/jr-shikoku-8000_end.png" alt="jr-shikoku-8000 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/jr-shikoku-8000_side.png" alt="jr-shikoku-8000 侧面"></div>
@@ -322,14 +326,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-5" data-num="5" data-slug="fujikyu-8500" data-orig="第一批 #26" data-status="unpushed">
+<section class="card" id="car-5" data-num="5" data-slug="fujikyu-8500" data-orig="第一批 #26" data-status="pushed">
   <div class="chead"><span class="num">#5</span> <span class="orig">汇总页 #5 · 第一批 #26 · 富士急行8500系</span> <span class="slug">fujikyu-8500</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>6a3214d</code>＋<code>9b8468a</code>（car1＋car2 UV v 重映射＋鼻脸图纸重裁，models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>2 辆（实车 3 辆，缺 8501）　<b>尺寸（实测 vs 规格）：</b>尺寸／鼻角近乎完美（长精确、高精确、鼻 42.82°／后缩 2.43 m＝套件规格，宽 +2.08% 边缘）</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。侧面＋鼻脸 UV 上下颠倒：three.js 下侧面文字倒置（近侧）／旋转 180°（远侧），脸风挡在下、"2016" 在上；存的 "2016" 本身也是镜像，头灯红色 vs 白色。几何是对的，翻一下 UV 即可修——但按交付状态不兼容。</div>
-  <div class="warnline">⚠️ 等 MC 定：侧面＋鼻脸 UV 上下颠倒：three.js 下侧面文字倒置（近侧）／旋转 180°（远侧），脸风挡在下、"2016" 在上；存的 "2016" 本身也是镜像，头灯红色 vs 白色。几何是对的，翻一下 UV 即可修——但按交付状态不兼容。</div>
-  <div class="cimg"><img loading="lazy" src="img/fujikyu-8500_oblique.png" alt="fujikyu-8500 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>UV v 重映射＋鼻脸按图纸重裁：“2016”正立、白头灯；编组未动（consist 仅空白字符差异，未推）。2 辆 vs 实车 3 辆（缺 KuMoHa 8501）仍等 MC 定。</div>
+  <div class="cimg"><img loading="lazy" src="img/fujikyu-8500_oblique.png" alt="fujikyu-8500 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/fujikyu-8500_end.png" alt="fujikyu-8500 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/fujikyu-8500_side.png" alt="fujikyu-8500 侧面"></div>
   <div class="cbtns">
@@ -389,14 +393,14 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section>
-<section class="card unpushed-card" id="car-180" data-num="180" data-slug="tokyometro-05" data-orig="第二批 #473" data-status="unpushed">
+<section class="card" id="car-180" data-num="180" data-slug="tokyometro-05" data-orig="第二批 #473" data-status="pushed">
   <div class="chead"><span class="num">#180</span> <span class="orig">汇总页 #180 · 第二批 #473 · 東京メトロ05系</span> <span class="slug">tokyometro-05</span>
-  <span class="badge unpushed">❌ 等定夺</span></div>
-  <div class="pushline">❌ <b>不兼容、等 MC 定夺，未推</b>　外包版只核兼容性、不返工；修复超出“不用改”范围或须 MC 拍板</div>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>7241759</code>＋<code>b81a97e</code>＋<code>ef260ee</code>（car1＋car2＋car3 UV v 重映射，models-pipeline）<br><span style="color:#666">外包批修复 2026-11-30，models-pipeline HEAD <code>02b07aa</code></span></div>
   <div class="cnote"><b>编组：</b>3 辆　<b>尺寸（实测 vs 规格）：</b>受电弓 +12.7%（4.67 m）；192 条非流形边；无空调箱；车底实色深板遮住印制转向架</div>
   <div class="cnote"><b>核对结论：</b>❌ 不兼容等定夺。全部贴图上下颠倒：front/side/end UV corr(v,y)=+1.00（v=0 在车底），glTF 正确渲染下司机脸倒置（风挡在下、头灯在上）、蓝侧带位于车身上部 25% 处（live 51%）。外包方自带渲染看着“对”只因其渲染器也反了 v；其 REPORT.md 甚至写错了约定（"glTF 的 v=0 在图像底部"）。修复须重建 UV，超出“不用改”范围。</div>
-  <div class="warnline">⚠️ 等 MC 定：全部贴图上下颠倒：front/side/end UV corr(v,y)=+1.00（v=0 在车底），glTF 正确渲染下司机脸倒置（风挡在下、头灯在上）、蓝侧带位于车身上部 25% 处（live 51%）。外包方自带渲染看着“对”只因其渲染器也反了 v；其 REPORT.md 甚至写错了约定（"glTF 的 v=0 在图像底部"）。修复须重建 UV，超出“不用改”范围。</div>
-  <div class="cimg"><img loading="lazy" src="img/tokyometro-05_oblique.png" alt="tokyometro-05 外包版——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">外包版——斜视角</div></div>
+  <div class="cnote"><b>修复后推（2026-11-30）：</b>UV v 重映射：front/side/end 贴图 v 翻回，司机脸正立（风挡在上、头灯在下），蓝侧带回到车身 51% 处；编组未动。受电弓 +12.7%、192 条非流形边等其余外包偏差未动。</div>
+  <div class="cimg"><img loading="lazy" src="img/tokyometro-05_oblique.png" alt="tokyometro-05 修复后——斜视角" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后——斜视角</div></div>
   <div class="cev"><div class="cevlab">🔍 司机端端面</div><img loading="lazy" src="img/tokyometro-05_end.png" alt="tokyometro-05 特写"></div>
   <div class="cev"><div class="cevlab">🔍 侧面</div><img loading="lazy" src="img/tokyometro-05_side.png" alt="tokyometro-05 侧面"></div>
   <div class="cbtns">
