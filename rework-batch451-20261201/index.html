@@ -52,10 +52,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </head>
 <body>
 <header>
-<h1>🎸 abukuma-8100 胶耳返工复核 <span class="hl">451批 · 2辆</span></h1>
-<p>用法：MC 2026-12-01 新车总审核 verdict #5（abukuma-8100，胶耳未清）的返工复核页，做题快审格式。每卡一辆车：三张整列图＋一张司机面特写（均为返工后图），点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一辆未审的车。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。只放返工后图片，不放修前／对比图。</p>
-<p class="stat">共 <b>2</b> 辆 · ✅ 已推 <b>2</b> · 返工提交 <b>33ebdced</b>（car1 AM8117）＋<b>4bfdef7e</b>（car2 AT8118），models-pipeline HEAD <b>4bfdef7e</b>（2026-12-01），index <b>715</b> 不变</p>
-<p>返工范围：只清司机端裙板两侧的白胶耳竖条（另同步清贯通端裙板顶部白边）。未动：受电弓未补（AM8117 缺 PS16 菱形弓，待 MC 另定）；引退未动（2027-03-06 引退已公告，现仅团体／代走）；涂装／编组未动；consist.json 与 index.json 未动。原版：<a href="https://ooep.github.io/jr3d-audit/batch451-20261201/">451批审核页</a> · 新车总审核页：<a href="https://ooep.github.io/jr3d-audit/mc-review-new-20261201/">mc-review-new-20261201</a>（#5 卡）。</p>
+<h1>🎸 abukuma-8100 胶耳返工复核 <span class="hl">451批 · 2辆 · 第二轮</span></h1>
+<p>用法：MC 2026-12-01 13:07 复核 verdict（第一轮返工仍未通过，胶耳未清）的<b>第二轮</b>返工复核页，做题快审格式。每卡一辆车：三张整列图＋一张司机面特写（均为返工后图），点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一辆未审的车。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。只放返工后图片，不放修前／对比图。</p>
+<p class="stat">共 <b>2</b> 辆 · ✅ 已推 <b>2</b> · 第二轮返工提交 <b>dfe3a4a4</b>（car1 AM8117）＋<b>3487da71</b>（car2 AT8118），models-pipeline HEAD <b>3487da71</b>（2026-12-01），index <b>715</b> 不变</p>
+<p>返工范围（第二轮）：堵司机端裙板角的透视白缝——裙板薄板非正面＋车底盒端面改给实色 UV，under 贴图透明列按行填补。第一轮已清的裙板贴图胶耳未动（仍干净）。未动：受电弓未补（AM8117 缺 PS16 菱形弓，待 MC 另定）；引退未动（2027-03-06 引退已公告，现仅团体／代走）；涂装／编组未动；consist.json 与 index.json 未动。原版：<a href="https://ooep.github.io/jr3d-audit/batch451-20261201/">451批审核页</a> · 新车总审核页：<a href="https://ooep.github.io/jr3d-audit/mc-review-new-20261201/">mc-review-new-20261201</a>（#5 卡）。</p>
 </header>
 <div class="filters" id="filters">
 <button data-f="all" class="on">全部 2</button>
@@ -67,12 +67,12 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-1" data-num="1" data-slug="abukuma-8100" data-orig="451批" data-batch="451" data-status="pushed">
   <div class="chead"><span class="num">#1</span> <span class="orig">451批·返工</span> <span class="slug">abukuma-8100</span>
   <span class="badge pushed">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　返工提交 <code>33ebdced</code>（models-pipeline，只换 GLB，consist／index 不变）</div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>dfe3a4a4</code>（models-pipeline，只换 GLB，consist／index 不变）</div>
   <div class="cnote"><b>阿武隈急行 8100形 A-17 · 1号车 AM8117（Mc，福島側）</b></div>
   <div class="cmeta">编组：2 辆 · [AM8117][AT8118]，各 20.0 m<br>运行线：阿武隈急行線 · 未映射</div>
-  <div class="cnote"><b>返工原因（MC 2026-12-01 新车总审核 #5）：胶耳未清。</b>根因：端件胶耳清理只处理了盖区行，裙板源行（片底 35 行）原样进了裙板贴图——白胶耳梯形在裙板处最宽（约 15% 宽），渲染成司机端裙板两侧通高白竖条（live GLB 取证：skirt_drvT 两侧白 77–92 px @3x，全高；司机面盖区行本来就是干净的，侧面／车底也无白边）。</div>
-  <div class="cnote">修法：裙板贴图逐行清两侧白耳（吃掉白色＋≤4 px 短游程，填本行裙板内容色，逐行取色、不用单色平填；司机端裙板填 2,225 px／辆，贯通端裙板填 182 px／辆）。只动两张裙板贴图：front／end1／roof／sideL／sideR／under 六张贴图逐字节不变，几何不变（11,126 面，volume 157.86 m³）。</div>
-  <div class="cnote">未动：受电弓未补（AM8117 缺 PS16 菱形弓是另一個待 MC 定的事项，不在本次返工里）；引退问题未动；涂装／编组未动。</div>
+  <div class="cnote"><b>返工原因（MC 2026-12-01 13:07 复核：第一轮返工仍未通过，胶耳未清）。</b>第一轮只清了裙板贴图，但裙板贴图本来就是干净的（两侧白游程 0 px）——残留白条不在贴图里，而是一条<b>透视白缝</b>：司机端裙板薄板（前出车底前端面 12 mm）五个非正面的 UV 全钉在透明点上、渲染器不画，车底带侧面前缘 42 mm 又恰好采到 under 贴图 x=0..3 的透明列；斜视角／低角度视线穿过透明边＋空心车底直达背景，在司机端裙板角形成通高白竖线（低视角 x743–746，174 行；斜视角 42–52 行），正视图看不到——所以第一轮和核验都没发现。</div>
+  <div class="cnote">修法（第二轮）：①裙板薄板五个非正面＋车底盒前后／上下端面改给实色 UV，采样裙板／车底贴图边缘灰（36 个面／辆，图纸原图像素，不生成）；②under 贴图 x=0..3 透明列按行取 x=4 列原图色填补（288 px／辆）。只动 UV 与这一处贴图：其余 7 张贴图逐字节不变，几何／法线／索引不变；正视图渲染与第一轮逐字节相同。</div>
+  <div class="cnote">证据：低视角白缝列现由车底带盖住（696 px，余 1 px 抗锯齿边）；斜视角 x590 白缝 42 行→0；司机端角放大目检已无白线。未动：受电弓未补（AM8117 缺 PS16 菱形弓是另一個待 MC 定的事项，不在本次返工里）；引退问题未动；涂装／编组未动。</div>
   <div class="cimg"><img loading="lazy" src="abukuma-8100/user_consist_side.png" alt="整列（返工后）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列（返工后）</div></div>
   <div class="cev"><div class="cevlab">斜视角（返工后）</div><img loading="lazy" src="abukuma-8100/user_oblique.png" alt="斜视角（返工后）"></div>
   <div class="cev"><div class="cevlab">三维形态图（返工后）</div><img loading="lazy" src="abukuma-8100/user_3dform.png" alt="三维形态图（返工后）"></div>
@@ -87,12 +87,12 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-2" data-num="2" data-slug="abukuma-8100" data-orig="451批" data-batch="451" data-status="pushed">
   <div class="chead"><span class="num">#2</span> <span class="orig">451批·返工</span> <span class="slug">abukuma-8100</span>
   <span class="badge pushed">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　返工提交 <code>4bfdef7e</code>（models-pipeline，只换 GLB，consist／index 不变）</div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>3487da71</code>（models-pipeline，只换 GLB，consist／index 不变）</div>
   <div class="cnote"><b>阿武隈急行 8100形 A-17 · 2号车 AT8118（Tc，槻木側）</b></div>
   <div class="cmeta">编组：2 辆 · [AM8117][AT8118]，各 20.0 m<br>运行线：阿武隈急行線 · 未映射</div>
-  <div class="cnote"><b>返工原因（MC 2026-12-01 新车总审核 #5）：胶耳未清。</b>与 1 号车同根因、同修法：司机端裙板两侧白竖条已清（skirt_drvT2 两侧白 77–92 px @3x → 0），贯通端裙板顶部白边同步清。</div>
-  <div class="cnote">修法：裙板贴图逐行清两侧白耳（吃掉白色＋≤4 px 短游程，填本行裙板内容色；司机端裙板填 2,225 px，贯通端裙板填 182 px）。只动两张裙板贴图，其余六张贴图逐字节不变，几何不变。</div>
-  <div class="cnote">未动：受电弓未补（待 MC 另定）；引退问题未动；涂装／编组未动。</div>
+  <div class="cnote"><b>返工原因（MC 2026-12-01 13:07 复核：第一轮返工仍未通过，胶耳未清）。</b>与 1 号车同根因：残留白条是司机端裙板角的透视白缝（裙板薄板非正面 UV 钉透明点＋车底带侧面前缘采到 under 贴图透明列），不是贴图里的胶耳；正视图看不到，斜视角／低角度才显形。</div>
+  <div class="cnote">修法（第二轮）：同 1 号车——裙板薄板＋车底盒端面改给实色 UV（36 个面／辆），under 贴图 x=0..3 透明列按行取 x=4 列原图色填补（288 px）。只动 UV 与这一处贴图，其余 7 张贴图逐字节不变，几何不变。</div>
+  <div class="cnote">证据：司机端（本车在编组尾端）低视角白缝列现由车底带盖住（696 px，余 1 px）；斜视角白缝已清。未动：受电弓未补（待 MC 另定）；引退问题未动；涂装／编组未动。</div>
   <div class="cimg"><img loading="lazy" src="abukuma-8100/user_consist_side.png" alt="整列（返工后）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列（返工后）</div></div>
   <div class="cev"><div class="cevlab">斜视角（返工后）</div><img loading="lazy" src="abukuma-8100/user_oblique.png" alt="斜视角（返工后）"></div>
   <div class="cev"><div class="cevlab">三维形态图（返工后）</div><img loading="lazy" src="abukuma-8100/user_3dform.png" alt="三维形态图（返工后）"></div>
