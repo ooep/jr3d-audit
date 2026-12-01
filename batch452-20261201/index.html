@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 452 批审核（5 辆）</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+  header { background: #1a3a5c; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  header p.fixnote { margin-top: 8px; opacity: .95; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 24px; position: sticky; top: 0; }
+  nav a { margin-right: 12px; font-size: 13px; color: #1a3a5c; text-decoration: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }
+  section { background: #fff; margin: 16px 0; padding: 16px 20px 20px; border-radius: 8px; }
+  section h2 { margin: 0 0 4px; font-size: 18px; }
+  section h2 .mid { font-size: 13px; color: #666; font-weight: normal; }
+  section p.lines { margin: 0 0 12px; font-size: 13px; color: #555; }
+  .imgs { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border: 1px solid #ddd; border-radius: 4px; }
+  figcaption { font-size: 13px; color: #555; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>第 452 批审核（5 辆）</h1>
+  <p>每辆三张图：整列、斜视角、三维形态图。点击上方编号跳转。分支 models-pipeline，index 702→707 个模型（远端头 d9324b2，九州新幹線 800系 U001編成）。图纸库基线 8122228b／2de06ef2（本批按新基线重核：12系 yama_r 仍不建、京福 21形 27号待命未建、NTT 广告 wrap 不建，0 项追加）。</p>
+  <p class="fixnote">本批 5 辆、10 个新 GLB 全部已推，无停工：京福 21形 26号、京福 2001形新標準色（紫）、熊本市電 1090形、熊本市電 1200形、九州新幹線 800系。全部 unmapped 推，无新 map key；运行线见各车条目。顺序为推送顺序（最老在前，以远端 Add-commit 链为准）。</p>
+  <p class="fixnote">📌附带核查：live hiroden-800 就是広島電鉄 800形 2代目 804号（端面车号 804＋车长 13.68 m），800形 2代缺口闭合，无需建模。京福 21形 27号图纸有效、现役、同涂装仅车号不同，本批未建（拟 keihuku-21-27 待命；要补齐 2 辆全车队一句话即可）。800系原指定图只有 1 辆网＋旧涂装，已改用 6 页套图，见第 5 卡。</p>
+</header>
+<nav><a href="#keihuku-21">1</a> <a href="#keihuku-2001-murasaki">2</a> <a href="#kumamotosi-1090">3</a> <a href="#kumamotosi-1200">4</a> <a href="#jr-kyusyu-800">5</a></nav>
+<main>
+    <section id="keihuku-21">
+      <h2>1. 京福電鉄 モボ21形 26号 <span class="mid">keihuku-21</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [モボ21形 26号]，单辆，15.026 m</p>
+      <p class="lines">运行线：嵐電（嵐山本線／北野線） &nbsp;·&nbsp; 未映射（本批 5 辆全部 unmapped 推）</p>
+      <p class="lines">提交：ba2d0654（models-pipeline 分支）</p>
+      <p class="lines">1994 年平安遷都 1200 年导入，茶色＋金边复古涂装，3 枚窗前脸、双层车顶；26／27 号 2 辆现役，本批只建 26号。27号图纸有效、现役、同涂装仅车号不同（V2 补充核查），本批未建——拟 slug keihuku-21-27 待命，要补齐 2 辆全车队一句话即可。</p>
+      <div class="imgs">
+      <figure><img src="keihuku-21/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="keihuku-21/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="keihuku-21/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="keihuku-2001-murasaki">
+      <h2>2. 京福電鉄 モボ2001形 2001号 新標準色（紫） <span class="mid">keihuku-2001-murasaki</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [モボ2001形 2001号]，单辆，15.026 m</p>
+      <p class="lines">运行线：嵐電（嵐山本線／北野線） &nbsp;·&nbsp; 未映射（本批 5 辆全部 unmapped 推）</p>
+      <p class="lines">提交：66dcc48a（models-pipeline 分支）</p>
+      <p class="lines">涂装变体第二模型：现行标准色（紫）；现存 keihuku-2001（旧绿＋米黄）保留不动，另立 slug、不覆盖。返工 1 项已修：初版 DOME=0.60 时圆弧顶把 RANDEN 截成「RA」，改 DOME 0.60→0.80 后 RANDEN 六字母、白卵圆、双圆前灯全部全显。</p>
+      <div class="imgs">
+      <figure><img src="keihuku-2001-murasaki/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="keihuku-2001-murasaki/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="keihuku-2001-murasaki/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="kumamotosi-1090">
+      <h2>3. 熊本市交通局 1090形 1091号 <span class="mid">kumamotosi-1090</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [1090形 1091号]，单辆，12.0 m</p>
+      <p class="lines">运行线：熊本市電（上熊本—健軍） &nbsp;·&nbsp; 未映射（本批 5 辆全部 unmapped 推）</p>
+      <p class="lines">提交：5fa5ff87（models-pipeline 分支）</p>
+      <p class="lines">白底绿带标准涂装＝现行涂装（1091 号 2026-11-10 仍在跑）。披露：①WHEEL_D 0.66 m 为假设（图纸轮盘 0.64 m，未查到 FS-74 系轮径诸元；轮底贴轨不受影响）；②受电弓仅车顶平绘、不建几何（与 live kumamotosi-9700 同口径）；③侧面贴图底边转向架处有约 5–7 px 暗色凸入（图纸画法，与深色车底带连成一体，可接受）。</p>
+      <div class="imgs">
+      <figure><img src="kumamotosi-1090/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="kumamotosi-1090/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="kumamotosi-1090/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="kumamotosi-1200">
+      <h2>4. 熊本市交通局 1200形 1201号 <span class="mid">kumamotosi-1200</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [1200形 1201号]，单辆，12.0 m</p>
+      <p class="lines">运行线：熊本市電（上熊本—健軍） &nbsp;·&nbsp; 未映射（本批 5 辆全部 unmapped 推）</p>
+      <p class="lines">提交：8d763c6b（models-pipeline 分支）</p>
+      <p class="lines">白底绿带标准涂装＝现行涂装（1200形 2018 年在籍 6 辆）。披露：①WHEEL_D 0.66 m 为假设（同 1090）；②受电弓仅车顶平绘（同 9700 口径）；③1201 曾穿 anabuki 广告 wrap（2026-10-27 照），本次建标准涂装。</p>
+      <div class="imgs">
+      <figure><img src="kumamotosi-1200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="kumamotosi-1200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="kumamotosi-1200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="jr-kyusyu-800">
+      <h2>5. 九州新幹線 800系 U001編成 <span class="mid">jr-kyusyu-800</span></h2>
+      <p class="lines">编组：6 辆 &nbsp;·&nbsp; [821-1][826-1][827-1][827-101][826-101][822-101]，全长 154.7 m（27.35×2＋25.0×4）</p>
+      <p class="lines">运行线：九州新幹線（博多—鹿児島中央） &nbsp;·&nbsp; 未映射（本批 5 辆全部 unmapped 推）</p>
+      <p class="lines">提交：d9324b2（models-pipeline 分支）</p>
+      <p class="lines">改用同一作者 Vayashi 的「新ロゴ」版套图 tsubame_new.pdf（6 页＝6 个车网，号车 1–6，受电弓只在 p2／p5）：原指定图 shinkansen.pdf 只有 1 个车网（821形 1号車）＋2011 年已撤销的旧「つばめ」书法涂装，无法拼 6 辆，C 组已正确停工、总协调批复改图。2、5号車 PS207K 单臂受电弓；现行新 logo 涂装；U005 已于 2018-03-16 废车，其余 8 编成现役。</p>
+      <div class="imgs">
+      <figure><img src="jr-kyusyu-800/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="jr-kyusyu-800/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="jr-kyusyu-800/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+</main>
+</body>
+</html>
