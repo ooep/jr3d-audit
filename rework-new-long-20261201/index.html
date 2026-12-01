@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>长编组返工复核（5辆）</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.lessons{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 16px 0}
+.lessons h2{margin:0 0 4px;font-size:16px} .lessons p{margin:4px 0 6px;font-size:13px;color:#666}
+.lessons ol{margin:0;padding-left:20px} .lessons li{font-size:14px;line-height:1.7;margin:2px 0}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+</style>
+</head>
+<body>
+<header>
+<h1>🎸 长编组返工复核 <span class="hl">5辆 · 返工后图</span></h1>
+<p>MC 2026-12-01 13:07 在长编组特写页上的 verdict：#11 800系通过，剩下 5 辆返工——#14／#15 om21000／om22000 头型，#16／#17／#18 千葉 9100／9200／9800 转向架。本页只放<b>返工后的图</b>（无修前／对比图）：om 两辆主图为先头车脸部特写，千葉三辆主图为转向架特写，下方三张小图是返工后重渲的整列／斜视角／三维形态图。做题快审格式：点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一辆未审的车。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。</p>
+<p class="stat">共 <b>5</b> 辆 · ✅ 已推 <b>5</b> · 返工提交 28 个（om 司机车 4 辆＋千葉 24 辆）· 总审核页编号 <b>#14–#18</b>（号码与总审核页一致）</p>
+<p>长编组特写页：<a href="https://ooep.github.io/jr3d-audit/mc-review-new-long-20261201/">mc-review-new-long-20261201</a>（#11 800系已通过）· 总审核页：<a href="https://ooep.github.io/jr3d-audit/mc-review-new-20261201/">新车总审核（451–453批，19辆）</a> · 453批：<a href="https://ooep.github.io/jr3d-audit/batch453-20261201/">batch453-20261201</a>。</p>
+<p>⚠️ 重点看：#14／#15 脸顶是否平、く字折面是否可见；#16／#17／#18 转向架是否还有黑板／重影轮，轮是否贴轨。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 5</button>
+<button data-f="om">头型 2</button>
+<button data-f="chiba">转向架 3</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 om21000">
+</div>
+<main id="list">
+<section class="card" id="car-14" data-num="14" data-slug="om21000" data-orig="453批" data-batch="om" data-status="pushed">
+  <div class="chead"><span class="num">#14</span> <span class="orig">453批</span> <span class="slug">om21000</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>6f248271＋036d6496（car1／car10）</code>（models-pipeline）</div>
+  <div class="cnote"><b>大阪メトロ21系 21601F</b></div>
+  <div class="cmeta">编组：10 辆 · [21601][21001][21101][21701][21401][21801][21501][21301][21201][21901]，全长 187.4 m<br>运行线：大阪メトロ御堂筋線 · 未映射</div>
+  <div class="cnote">🔍 <b>本卡主图：先头车脸部特写（返工后新截）。</b>下方三张整列图均为返工后重渲。</div>
+  <div class="cnote"><b>返工（头型）：</b>①司机面顶墓碑形大拱→平顶（端盖顶 3.745→3.68 m，行先带／风挡顶边横平）；②补“く”字折面（中心最前 0.10 m，实车两片平面在中柱相交）；③面件纵向拉伸约 19% 附带消除。只动司机端几何，贴图与原批逐字节一致；只换司机车 car1／car10。</div>
+  <div class="cnote">已知局限：角柱红带约 0.2 m 台阶（图纸未画下折段）、面件纵向残差约 0.1 m、く折呈帐篷形（顶部满折、向下渐弱）。</div>
+  <div class="cimg"><img loading="lazy" src="img/om21000_face_closeup.png" alt="🔍 返工后特写（新截）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">🔍 返工后特写（新截）</div></div>
+  <div class="cev"><div class="cevlab">整列（返工后重渲）</div><img loading="lazy" src="img/om21000_side.png" alt="整列（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">斜视角（返工后重渲）</div><img loading="lazy" src="img/om21000_oblique.png" alt="斜视角（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">三维形态图（返工后重渲）</div><img loading="lazy" src="img/om21000_3dform.png" alt="三维形态图（返工后重渲）"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-15" data-num="15" data-slug="om22000" data-orig="453批" data-batch="om" data-status="pushed">
+  <div class="chead"><span class="num">#15</span> <span class="orig">453批</span> <span class="slug">om22000</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>5365e6fb＋d621ea34（car1／car6）</code>（models-pipeline）</div>
+  <div class="cnote"><b>大阪メトロ22系 22601F</b></div>
+  <div class="cmeta">编组：6 辆 · [22601][22101][22801][22301][22201][22901]，全长 112.6 m<br>运行线：大阪メトロ谷町線 · 未映射</div>
+  <div class="cnote">🔍 <b>本卡主图：先头车脸部特写（返工后新截）。</b>下方三张整列图均为返工后重渲。</div>
+  <div class="cnote"><b>返工（头型）：</b>①司机面顶墓碑形大拱→平顶（端盖顶 3.745→3.68 m）；②补“く”字折面（中心最前 0.10 m）；③面件纵向拉伸约 19% 附带消除。只动司机端几何，贴图与原批逐字节一致；只换司机车 car1／car6。</div>
+  <div class="cnote">已知局限：角柱红带约 0.2 m 台阶、面件纵向残差约 0.1 m、く折呈帐篷形（顶部满折、向下渐弱）。</div>
+  <div class="cimg"><img loading="lazy" src="img/om22000_face_closeup.png" alt="🔍 返工后特写（新截）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">🔍 返工后特写（新截）</div></div>
+  <div class="cev"><div class="cevlab">整列（返工后重渲）</div><img loading="lazy" src="img/om22000_side.png" alt="整列（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">斜视角（返工后重渲）</div><img loading="lazy" src="img/om22000_oblique.png" alt="斜视角（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">三维形态图（返工后重渲）</div><img loading="lazy" src="img/om22000_3dform.png" alt="三维形态图（返工后重渲）"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-16" data-num="16" data-slug="tibanewtown-9100" data-orig="453批" data-batch="chiba" data-status="pushed">
+  <div class="chead"><span class="num">#16</span> <span class="orig">453批</span> <span class="slug">tibanewtown-9100</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>f37c33a3→ce85251b（8 辆全换）</code>（models-pipeline）</div>
+  <div class="cnote"><b>千葉ニュータウン鉄道 9100系 1次車「C-Flyer」9108F</b></div>
+  <div class="cmeta">编组：8 辆 · [9108][9107][9106][9105][9104][9103][9102][9101]，全长 144.7 m<br>运行线：北総線（千葉ニュータウン鉄道） · 未映射</div>
+  <div class="cnote">🔍 <b>本卡主图：转向架特写（返工后新截，单台车）。</b>下方三张整列图均为返工后重渲。</div>
+  <div class="cnote"><b>返工（转向架）：</b>车底带由合成暗板＋4 个素色圆盘轮，改用图纸台车条带原像素（FS-547／FS-047 构架＋弹簧＋轴箱＋设备箱俱全，轮重圆 0.86 m、轮底 y=0，轮位按图纸实测）；侧墙底带画轮清掉、改填条带暗影色（蓝线不动），转向架只在车底出现一次。</div>
+  <div class="cnote">已知局限：图纸轮位各 net 漂移 0.14–0.5 m（已按各 net 实测逐 net 建）；先头端鼻楔在车底带左端仍留淡淡灰色斜影（图纸原色残留）。原建披露（菱形弓 1994 状态／司机面纵向约 18% 压缩）本次未动。</div>
+  <div class="cimg"><img loading="lazy" src="img/tibanewtown-9100_bogie_closeup.png" alt="🔍 返工后特写（新截）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">🔍 返工后特写（新截）</div></div>
+  <div class="cev"><div class="cevlab">整列（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9100_side.png" alt="整列（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">斜视角（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9100_oblique.png" alt="斜视角（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">三维形态图（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9100_3dform.png" alt="三维形态图（返工后重渲）"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-17" data-num="17" data-slug="tibanewtown-9200" data-orig="453批" data-batch="chiba" data-status="pushed">
+  <div class="chead"><span class="num">#17</span> <span class="orig">453批</span> <span class="slug">tibanewtown-9200</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>bfcfeefb→4de987de（8 辆全换）</code>（models-pipeline）</div>
+  <div class="cnote"><b>千葉ニュータウン鉄道 9200形 9201F</b></div>
+  <div class="cmeta">编组：8 辆 · [9201-1 M2c][9201-2 M1][9201-3 T][9201-4 M2][9201-5 M1′][9201-6 T][9201-7 M1][9201-8 M2c]，全长 144.0 m<br>运行线：北総線（千葉ニュータウン鉄道） · 未映射</div>
+  <div class="cnote">🔍 <b>本卡主图：转向架特写（返工后新截，单台车）。</b>下方三张整列图均为返工后重渲。</div>
+  <div class="cnote"><b>返工（转向架）：</b>车底带由合成暗板＋4 个素色圆盘轮，改用图纸台车条带原像素（FS-564／FS-064 构架＋弹簧＋轴箱＋设备箱俱全，轮重圆 0.86 m、轮底 y=0，轮位按图纸实测）；侧墙不动（底行已是裙板灰）。</div>
+  <div class="cnote">已知局限：轮位不对称属图纸原样（未套标准对称值）；原建披露（脸“9”剪贴／端件横向拉伸约 20%／单臂弓简化）本次未动。</div>
+  <div class="cimg"><img loading="lazy" src="img/tibanewtown-9200_bogie_closeup.png" alt="🔍 返工后特写（新截）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">🔍 返工后特写（新截）</div></div>
+  <div class="cev"><div class="cevlab">整列（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9200_side.png" alt="整列（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">斜视角（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9200_oblique.png" alt="斜视角（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">三维形态图（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9200_3dform.png" alt="三维形态图（返工后重渲）"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-18" data-num="18" data-slug="tibanewtown-9800" data-orig="453批" data-batch="chiba" data-status="pushed">
+  <div class="chead"><span class="num">#18</span> <span class="orig">453批</span> <span class="slug">tibanewtown-9800</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　返工提交 <code>7ccde546→0f85d3b2（8 辆全换）</code>（models-pipeline）</div>
+  <div class="cnote"><b>千葉ニュータウン鉄道 9800形 9808F</b></div>
+  <div class="cmeta">编组：8 辆 · [9808][9807][9806][9805][9804][9803][9802][9801]，全长 144.0 m<br>运行线：北総線（千葉ニュータウン鉄道） · 未映射</div>
+  <div class="cnote">🔍 <b>本卡主图：转向架特写（返工后新截，单台车）。</b>下方三张整列图均为返工后重渲。</div>
+  <div class="cnote"><b>返工（转向架）：</b>车底带由合成暗板＋4 个素色圆盘轮，改用图纸台车条带原像素（FS-547／FS-047 构架＋弹簧＋轴箱＋设备箱俱全，轮重圆 0.86 m、轮底 y=0，轮位按图纸实测）；侧墙不动。9800 此前返工已修内容（面号 9808／9801、号牌逐车、中间车去乘务员门）未动。</div>
+  <div class="cnote">已知局限：轮位不对称属图纸原样；图纸轮径手绘约 1.02–1.05 m 已缩到 0.86 m。</div>
+  <div class="cimg"><img loading="lazy" src="img/tibanewtown-9800_bogie_closeup.png" alt="🔍 返工后特写（新截）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">🔍 返工后特写（新截）</div></div>
+  <div class="cev"><div class="cevlab">整列（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9800_side.png" alt="整列（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">斜视角（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9800_oblique.png" alt="斜视角（返工后重渲）"></div>
+  <div class="cev"><div class="cevlab">三维形态图（返工后重渲）</div><img loading="lazy" src="img/tibanewtown-9800_3dform.png" alt="三维形态图（返工后重渲）"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="14" max="18" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/5 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+const KEY='rw-rework-new-long-20261201';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reason,note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&st.reason==='其他');
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason===st.reason) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+st.reason+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&st.reason==='其他') inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/5 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-rework-new-long-20261201_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+  }else if(b.dataset.reason){
+    const r=b.dataset.reason;
+    if(cur&&cur.t==='rework'&&cur.reason===r) mark(card,null);
+    else mark(card,{t:'rework',reason:r,note:''});
+  } else return;
+  maybeAutoJump(card);
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&st.reason==='其他'){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+st.reason+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['长编组返工复核（2026-12-01，共5辆；号码为总审核页号）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<14||n>18){toast('请输入号码 #14–#18');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（5 辆，#14–#18）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='om'||curF==='chiba') ok=c.dataset.batch===curF;
+    else if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
