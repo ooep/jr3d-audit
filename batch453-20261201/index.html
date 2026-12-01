@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 453 批审核（8 辆）</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+  header { background: #1a3a5c; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  header p.fixnote { margin-top: 8px; opacity: .95; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 24px; position: sticky; top: 0; }
+  nav a { margin-right: 12px; font-size: 13px; color: #1a3a5c; text-decoration: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }
+  section { background: #fff; margin: 16px 0; padding: 16px 20px 20px; border-radius: 8px; }
+  section h2 { margin: 0 0 4px; font-size: 18px; }
+  section h2 .mid { font-size: 13px; color: #666; font-weight: normal; }
+  section p.lines { margin: 0 0 12px; font-size: 13px; color: #555; }
+  .imgs { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border: 1px solid #ddd; border-radius: 4px; }
+  figcaption { font-size: 13px; color: #555; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>第 453 批审核（8 辆）</h1>
+  <p>每辆三张图：整列、斜视角、三维形态图。点击上方编号跳转。分支 models-pipeline，index 707→715（8 个新 slug、48 个新 GLB，远端头 383c509d）。图纸库基线 8122228b／2de06ef2（8,451 条目）。</p>
+  <p class="fixnote">本批 8 辆全部已推，无停工：京福 21形 27号、東海交通事業 キハ11形300番台、 大阪メトロ21系、大阪メトロ22系、千葉ニュータウン鉄道 9100系／9200形／9800形、東京モノレール2000形。全部 unmapped 推，无新 map key；运行线见各车条目。顺序为推送顺序（最老在前，以远端 Add-commit 链为准）。</p>
+  <p class="fixnote">⚠️ 9800形返工：原推 dfc4b35f 后发现面号裁切、号牌全车 9808、中间车误带乘务员门 3 处缺陷，已修好重推 b0c31399（只换 8 个 GLB）；第 7 卡图片为返工后版本，返工详情见该卡。另：图纸库 12:10 又推进到 98ca303f（+167 张），本批按 8122228b 建完，新增图纸留待 454 批核查。</p>
+  <p class="fixnote">待定（非本批派工项）：①城北線（TKJ）key 口径：裸名「城北線」key 现指 iyotetu-5000（错车），tokaikotu-kiha11-300 建成后改指新模型或另立专属 key——数据组定夺；②KR201 身份附注：kisyu-kr201 与 kisyu-kr301 均已在 index，kr201 图白底绿带与 KR205 实车奶油＋红不符，“KR201形”是否独立车型未定论——建议方便时核对既有 kisyu-kr201 GLB 车号／涂装与实车照片，不阻塞本批。</p>
+</header>
+<nav><a href="#keihuku-21-27">1</a> <a href="#tokaikotu-kiha11-300">2</a> <a href="#om21000">3</a> <a href="#om22000">4</a> <a href="#tibanewtown-9100">5</a> <a href="#tibanewtown-9200">6</a> <a href="#tibanewtown-9800">7</a> <a href="#tokyo-monorail-2000-series">8</a></nav>
+<main>
+    <section id="keihuku-21-27">
+      <h2>1. 京福電鉄 モボ21形 27号 <span class="mid">keihuku-21-27</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [モボ21形 27号]，单辆，两端司机室，15.00 m</p>
+      <p class="lines">运行线：嵐電（嵐山本線／北野線） &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：6802f18（models-pipeline 分支）</p>
+      <p class="lines">1994 年平安遷都 1200 年复古车，茶色＋銀縁。饰带色以 PDF 原图像素核对：27 号银灰 (171,173,176)，26 号金 (183,170,140)，与 ja.wikipedia“26 金縁／27 銀縁”一致，本车确为銀縁。2021 年 LED／单臂弓改造图纸未画，本模不体现。胶耳填车身茶色。</p>
+      <div class="imgs">
+      <figure><img src="keihuku-21-27/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="keihuku-21-27/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="keihuku-21-27/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="tokaikotu-kiha11-300">
+      <h2>2. 東海交通事業 キハ11形300番台 キハ11-301 <span class="mid">tokaikotu-kiha11-300</span></h2>
+      <p class="lines">编组：1 辆 &nbsp;·&nbsp; [キハ11-301]，单辆，两端司机室，18.00 m</p>
+      <p class="lines">运行线：城北線（東海交通事業） &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：705fa55（models-pipeline 分支）</p>
+      <p class="lines">2015 年 JR東海购入，300番台 301–306，城北線现役。本图为 301 形态：保留 JR東海腰带橙带＋城北線 headmark（302 号 2016-06 改橙色窗带）。城北線 key 口径属数据工作，本批只建模、不改 map。</p>
+      <div class="imgs">
+      <figure><img src="tokaikotu-kiha11-300/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="tokaikotu-kiha11-300/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="tokaikotu-kiha11-300/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="om21000">
+      <h2>3. 大阪メトロ21系 21601F <span class="mid">om21000</span></h2>
+      <p class="lines">编组：10 辆 &nbsp;·&nbsp; [21601][21001][21101][21701][21401][21801][21501][21301][21201][21901]，全长 187.4 m（先头 18.9 m、中间 18.7 m）</p>
+      <p class="lines">运行线：大阪メトロ御堂筋線 &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：4016d29（models-pipeline 分支）</p>
+      <p class="lines">不锈钢车体＋红线；第三軌条车，无受电弓（本无，不缺省）。车号以编成表＋形式码映射复核——图纸为纯位图、无车号可读，未虚构图纸车号。胶耳验收通过；前盖／侧墙接缝处仅 1–2 px 白细线。</p>
+      <div class="imgs">
+      <figure><img src="om21000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="om21000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="om21000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="om22000">
+      <h2>4. 大阪メトロ22系 22601F <span class="mid">om22000</span></h2>
+      <p class="lines">编组：6 辆 &nbsp;·&nbsp; [22601][22101][22801][22301][22201][22901]，全长 112.6 m（先头 18.9 m、中间 18.7 m）</p>
+      <p class="lines">运行线：大阪メトロ谷町線 &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：e7118e3（models-pipeline 分支）</p>
+      <p class="lines">不锈钢车体＋紫线；第三軌条车，无受电弓。车号复核用三重证据（编成表形式码映射＋两条 Instagram 实拍＋行先显示）——两张 PDF 均为纯位图、无文字层，“图纸矢量车号”不存在，已如实披露，未虚构图纸车号。</p>
+      <div class="imgs">
+      <figure><img src="om22000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="om22000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="om22000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="tibanewtown-9100">
+      <h2>5. 千葉ニュータウン鉄道 9100系 1次車「C-Flyer」9108F <span class="mid">tibanewtown-9100</span></h2>
+      <p class="lines">编组：8 辆 &nbsp;·&nbsp; [9108][9107][9106][9105][9104][9103][9102][9101]，全长 144.7 m（含车隙）</p>
+      <p class="lines">运行线：北総線（千葉ニュータウン鉄道） &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：cab28d6（models-pipeline 分支）</p>
+      <p class="lines">C-Flyer 镜像已修（两侧 logo 均读正）。披露：①平端盖、无 3D 鼻锥曲率；②菱形弓为 1994 年图纸状态，现行实车已换单臂弓；③司机面贴图纵向约 18% 压缩；④轮径 0.86 m 为假设值。只建 1次車 9108F，2次車不可用此图代，未建。</p>
+      <div class="imgs">
+      <figure><img src="tibanewtown-9100/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="tibanewtown-9100/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="tibanewtown-9100/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="tibanewtown-9200">
+      <h2>6. 千葉ニュータウン鉄道 9200形 9201F <span class="mid">tibanewtown-9200</span></h2>
+      <p class="lines">编组：8 辆 &nbsp;·&nbsp; [9201-1 M2c][9201-2 M1][9201-3 T][9201-4 M2][9201-5 M1'][9201-6 T][9201-7 M1][9201-8 M2c]，全长 144.0 m</p>
+      <p class="lines">运行线：北総線（千葉ニュータウン鉄道） &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：a633a5a（models-pipeline 分支）</p>
+      <p class="lines">披露：①先头脸车号由图纸的 7201 改为实车 9201——“9”取自图纸自身“9000形”文字像素剪贴（略粗于“201”）；②端件脸片横向拉伸约 20%（脸画得比 2.768 m 车体窄）；③受电弓为简化单臂几何；④轴位用标准对称值（图纸实测约 ±0.4 m 不对称）。图纸顶部立面为借用的 7200形图（车号 7201），属装饰共用图。</p>
+      <div class="imgs">
+      <figure><img src="tibanewtown-9200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="tibanewtown-9200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="tibanewtown-9200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="tibanewtown-9800">
+      <h2>7. 千葉ニュータウン鉄道 9800形 9808F <span class="mid">tibanewtown-9800</span></h2>
+      <p class="lines">编组：8 辆 &nbsp;·&nbsp; [9808][9807][9806][9805][9804][9803][9802][9801]，全长 144.0 m</p>
+      <p class="lines">运行线：北総線（千葉ニュータウン鉄道） &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：dfc4b35（models-pipeline 分支）</p>
+      <p class="lines">⚠️ 本批返工：原推 dfc4b35f 后发现 3 处缺陷已修、重推 b0c31399（只换 8 个 GLB，consist／index 不变）：①先头面车号“9808”末位被 cap 右缘裁掉→数字块左移 16px，已完整（9801 同法重做）；②侧墙号牌全车 9808→逐车 9808…9801；③中间车误带乘务员门→已去掉（先头车门保留）。另：曾指控“8 号车前脸仍是 9808”经总协调员核实不实——已推 car8 脸确为 9801。字形全部取自图纸原像素。本页图片为返工后版本。</p>
+      <div class="imgs">
+      <figure><img src="tibanewtown-9800/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="tibanewtown-9800/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="tibanewtown-9800/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+    <section id="tokyo-monorail-2000-series">
+      <h2>8. 東京モノレール2000形 2011F <span class="mid">tokyo-monorail-2000-series</span></h2>
+      <p class="lines">编组：6 辆 &nbsp;·&nbsp; [2011][2012][2013][2014][2015][2016]，Tc1 M1 M2 M3 M4 Tc2，端车 16.4 m、中间车 15.2 m</p>
+      <p class="lines">运行线：東京モノレール羽田空港線 &nbsp;·&nbsp; 未映射（本批 8 辆全部 unmapped 推）</p>
+      <p class="lines">提交：383c509（models-pipeline 分支）</p>
+      <p class="lines">门色逐车对照实车照片：绿／天蓝／深蓝／天蓝／深蓝／绿。两处反字已修：6 号车小字框、 全车 −X 侧反字（两侧「TOKYO MONORAIL」均读正）。图纸正文照抄 10000形说明（2014 年登场／车幅灯）一律作废——前脸无车幅灯，只有左右红白标志灯各一对。披露：①中间车高 4.339 m 矮 2.3 cm（图纸两页 1 px 偏差忠实还原）；②贯通端为合成件；③中间车顶白色按图纸；④平脸无鼻锥；⑤梁板开口漆黑收窄；⑥侧面／车底淡淡虚线缝；⑦司机面裙板梁口按原图比例。</p>
+      <div class="imgs">
+      <figure><img src="tokyo-monorail-2000-series/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
+      <figure><img src="tokyo-monorail-2000-series/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
+      <figure><img src="tokyo-monorail-2000-series/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
+      </div>
+    </section>
+</main>
+</body>
+</html>
