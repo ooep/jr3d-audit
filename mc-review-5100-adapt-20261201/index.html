@@ -120,7 +120,7 @@ pre{background:#111827;color:#e5e7eb;border-radius:8px;padding:10px 12px;font-si
 </section>
 <section class="card"><div class="chead"><span class="num">正脸（+Z 端 car1 司机端）</span>
 <span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
-<p class="cnote">端车本身修前修后一致。修前剪影高 517 px——多出的约 105 px 是巨车 car3 在端车后方探出的车顶；修后 412 px，仅端车本身。</p>
+<p class="cnote">端车本身修前修后一致，正脸除外（已按 22:12 反馈重贴，见下）。修前剪影高 517 px——多出的约 105 px 是巨车 car3 在端车后方探出的车顶；修后 412 px，仅端车本身。</p>
 <div class="cmp"><figure><div class="tag before">修前</div>
 <img loading="lazy" src="img/before-hiroden-5100_prefixed_front.png" alt="正脸（+Z 端 car1 司机端） 修前"></figure>
 <figure><div class="tag after">修后</div>
@@ -128,11 +128,16 @@ pre{background:#111827;color:#e5e7eb;border-radius:8px;padding:10px 12px;font-si
 </section>
 <section class="card"><div class="chead"><span class="num">正脸（−Z 端 car5 司机端）</span>
 <span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
-<p class="cnote">另一端司机端同样正常。修前剪影高 505 px，修后 412 px，后方再无巨车探顶。</p>
+<p class="cnote">另一端司机端同样正常，正脸除外（已按 22:12 反馈重贴，见下）。修前剪影高 505 px，修后 412 px，后方再无巨车探顶。</p>
 <div class="cmp"><figure><div class="tag before">修前</div>
 <img loading="lazy" src="img/before-hiroden-5100_prefixed_front_end.png" alt="正脸（−Z 端 car5 司机端） 修前"></figure>
 <figure><div class="tag after">修后</div>
 <img loading="lazy" src="img/after-hiroden-5100_postfixed_front_end.png" alt="正脸（−Z 端 car5 司机端） 修后"></figure></div>
+</section>
+<section class="card"><div class="chead"><span class="num">正脸重贴（MC 2026-12-01 22:12 指令）</span>
+<span class="badge pushed">已推 · 两端司机脸</span></div>
+<p class="cmeta"><b>正脸重贴（MC 2026-12-01 22:12：“司机室左右两侧的空白有点大，重新截图贴图”）</b>：两端司机脸已按图纸原图重截重贴。黑脸 <b>1.55 m → 2.45 m 满幅</b>（渲染约 180 px → 约 280 px，车宽 290 px），两侧白带 <b>0.44–0.46 m → 0</b>。只换贴图像素，几何／UV／其余贴图逐字节未动。提交：car1 <code>d75fdfe72d1c299384444232e52ab680bbeb2a2b</code>、car5 <code>bf18fa731fcec4255fe3107f176f678d542de27e</code>（models-pipeline）。</p>
+<p class="cmeta">披露：① <b>纸模黑脸满幅 vs 实车白脸</b>——修好后前脸是整面黑板，实车前脸以白为主；若 MC 要实车效果需另立方案（图纸里没有白脸原图）。② <b>灯位横向拉伸 1.58×</b>，4 灯约 ±1.1 m（实车约 ±0.9 m），未局部挪元素。③ <b>顶角小白三角</b>是车顶弧线所致，未填充。</p>
 </section>
 </main>
 
