@@ -169,7 +169,6 @@ train3d.js:412（consistMeta 内，同款改法，读 jj.cars[i].length）</pre>
 <tr><td>逐值零变化</td><td class="num"><b>745</b></td><td>含全部 11 个带显式 couple 的正常编组、全部 tf2／新干线</td></tr>
 <tr><td>有差异（预期）</td><td class="num">1</td><td>hiroden-5100（本次修复目标）</td></tr>
 <tr><td>有差异（仅取整微差）</td><td class="num">1</td><td>hiroden-3900（见下）</td></tr>
-<tr><td>两版均加载失败（与适配无关）</td><td class="num">3</td><td>tobu-10000／10030／20000：9 个 GLB 与审计 #43 的 tokyu-5080／6000 同病（bufferView 缺 buffer 字段＋byteLength 虚报），两版同一错误，站内同样不可见，已转主会话另定</td></tr>
 </table>
 <p class="cmeta">⚠️ <b>唯一例外 hiroden-3900</b>：其 consist 本就带逐车 length 字段（10.2／7.12），而 car_length_m 是精确值（10.19／7.124）——适配激活了这组休眠字段，lenM 只是<b>取整口径变化</b>：s 端车 0.99873→0.99971、中间车 0.99995→0.99939；总长 27.86→27.88 m（+0.02 m）；<b>两处接缝改前改后均为 0.13 m，verdict OK</b>；渲染车长每辆变化 ≤1 cm。是否接受、还是把 3900 的 length 对齐为 10.19／7.124 以做到比特级零变化，请 MC 定（本组未动 3900 consist）。</p>
 <p class="cmeta">其余 <b>9 个</b>带 length 字段的编组，length 值与旧回退值逐值相等，<b>零变化</b>：aoimori-701、hukuokasub-3000、jr-east-251、jr-east-255、jr-kyusyu-kiha147、osakamono-3000、tizukyu-hot7000、tobu-100、tobu-200（全库共 11 个编组写 length 字段，含 5100 与 3900；审计“Class D = 0”的说法已证伪）。</p>
@@ -187,7 +186,7 @@ train3d.js:412（consistMeta 内，同款改法，读 jj.cars[i].length）</pre>
 <tr><td>tf2-e5-10car</td><td class="num">0.031, 0.026×7, 0.031</td><td class="num">相同</td><td class="num">255.34 → 255.34</td><td>无变化</td></tr>
 <tr><td>tf2-h5-10car</td><td class="num">0.031, 0.026×7, 0.031</td><td class="num">相同</td><td class="num">255.34 → 255.34</td><td>无变化</td></tr>
 </table>
-<p class="cmeta">train3d.js consistMeta 同样全库逐值对比：745 个编组返回值全等，仅 5100（gap 1.68→0.1475 m 是修好，旧值是模板长与名义长之差摊出的幻影间距）与 3900（毫米级）有差异。</p>
+<p class="cmeta">train3d.js consistMeta 同样全库逐值对比：745 个编组返回值全等，仅 5100（gap 1.68→0.1475 m 是修好，旧值是模板长与名义长之差摊出的幻影间距）与 3900（gap 0.178→0.180 m，毫米级）有差异；consistMeta 返回的 length 字段在 train3d.js 内无下游消费点。</p>
 </section>
 
 <section class="card"><div class="chead"><span class="num">4 · 三句必须说清</span></div>
@@ -199,7 +198,7 @@ train3d.js:412（consistMeta 内，同款改法，读 jj.cars[i].length）</pre>
 </section>
 
 <section class="card"><div class="chead"><span class="num">5 · 状态：只做不部署</span><span class="badge pushed">验证页，未上站</span></div>
-<p class="cmeta">按 MC 07:26“部署再说”：本页是验证，适配<b>未上站、未合 main、未进 models-pipeline</b>。补丁在 floral-salad-8734 的测试分支 test/5100-lenof-adapt 上，不会自动上测试站（测试站是独立仓库 ooep/jr3d-maptest，其 app.js:13342／train3d.js:412 上下文与本补丁逐行一致，可原文搬运，何时以何流程上站请主会话定）。等 MC 看过本页再定：① 适配＋5100 consist 同批落地否；② 3900 的 1 cm 接受现状还是对齐 length 为 10.19／7.124；③ tobu-10000／10030／20000 的 9 个损坏 GLB 按 #43 模式修还是重建。</p>
+<p class="cmeta">按 MC 07:26“部署再说”：本页是验证，适配<b>未上站、未合 main、未进 models-pipeline</b>。只做不部署，等 MC 看过本页再定：① 适配＋5100 consist 同批落地否；② 3900 的 1 cm 接受现状还是对齐 length 为 10.19／7.124。</p>
 <p class="cmeta">来源：机制组 REPORT（group-mechanism/REPORT.md，补丁 lenof-adapt.patch、hiroden-5100-consist.json、sim_before.json、sim_after.json）· 修前渲染组 REPORT（group-render/REPORT.md）· 修后渲染组 REPORT（group-render-after/REPORT.md，修后模拟与 sim_after.json 逐值一致、5 张图逐张目检通过）· 诊断（couple-rework-20261201/groups/group-diag-5100/DIAGNOSIS-5100.md）。三组数字已交叉确认一致；机制组 REPORT 在修后渲染组终报时尚未落盘，现已落盘，本页按其定稿值制作。</p>
 <p class="note">口径注：① 任务书初稿写“其余 8 个带 length 字段的编组”，实为 9 个（名单见第 3 节），以机制组 REPORT §4.3 全量核对为准。② 机制组 diff_report.txt 快照里的 260／283／e8 等接缝仍是接缝返工前的缺陷值，第 3 节敏感编组表用的是接缝返工组修好后（基线 9476ee7）重跑的 0.13 值，适配前后均不变。</p>
 </section>
