@@ -26,7 +26,7 @@
 <body>
 <header>
   <h1>第 454 批审核（32 辆）</h1>
-  <p>每辆三张图：整列、斜视角、三维形态图。点击上方编号跳转。分支 models-pipeline，index 715→747（32 个新 slug、63 个新 GLB，远端头 c753063c）。图纸库基线 67991b73／fd36670b（8,850 条目）；完工后图纸库又推进到 f7a57830（仅＋1 张函馆市电 800 形札幌啤酒 1977 广告涂装，现役范围不建，不影响本批选型）。</p>
+  <p>每辆四张图：正脸、整列、斜视角、三维形态图（两端司机端则两张正脸；正脸 2026-12-01 新截，审胶耳用）。点击上方编号跳转。分支 models-pipeline，index 715→747（32 个新 slug、63 个新 GLB，远端头 c753063c）。图纸库基线 67991b73／fd36670b（8,850 条目）；完工后图纸库又推进到 f7a57830（仅＋1 张函馆市电 800 形札幌啤酒 1977 广告涂装，现役范围不建，不影响本批选型）。</p>
   <p class="fixnote">本批 32 辆全部已推，无停工（伊予灘ものがたり除外，见下）。全部 unmapped 推，无新 map key；运行线见各车条目。顺序为推送顺序（最老在前，以远端 Add-commit 链为准，链中 abukuma／长编组返工提交已跳过）。</p>
   <p class="fixnote">总协调决定（4 项）：①伊予灘ものがたり STOP 未建——初代キハ47 2 辆已于 2021-12-27 终运、2022-06-30 废车解体，且图纸右 net 标题与车身自相矛盾（错标）；现行 2 代目キハ185系 3 辆另有图纸，留下一批核查。②西鉄 6050 建 3 辆子集 [Tc1][M1][M2]——任务书 2 辆编组 [Mc 6050][Tc 6550] 与图纸／实车编组表双重不符（实车无 2 両编成，6050 是 Tc1 不是 Mc），缺 Tc2 6550 不虚构。③近鉄 15200 建 2 辆子集 [Mc][Tc]——任务书 4 辆编组三重错＋4 辆编成已退役，现役仅剩 2 辆编成 [Mc][Tc] ×4 本（PN07–PN10）。④近鉄 6200 子集实为 [Tc][M]——任务书 [Tc][Mc] 错，p2 车两端均为貫通端不可能是 Mc，Mc 无图不建。</p>
   <p class="fixnote">返工／修正说明：熊本電鉄 6000形三辆端件翻转轴错已 ROTATE_180 重建（本批唯一返工，见第 7 卡）；福岡地下鉄 4000系水印修正后重推 ef210f7d（只换 6 个 GLB，见第 12 卡）；海幸山幸 car1 已换端重建（见第 27 卡）；15200 侧带 v2 重建（见第 29 卡）；6200 锯齿修复后重渲、6050 第三轮重渲、近鉄 B 组三辆收尾重渲——本页图片均为最终 GLB 的渲染（逐组核对渲染图时间戳晚于最终 GLB）。</p>
@@ -41,6 +41,8 @@
       <p class="lines">提交：55a2a32（models-pipeline 分支）</p>
       <p class="lines">DOME 0.84→0.93（顶角圆前照灯防斜切）；转向架中心距按网片 16.0 m（实车 14.6 m）；车顶带横向略压，车底带为实色深带（图纸原样）。</p>
       <div class="imgs">
+      <figure><img src="jr-shikoku-kiha40/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-shikoku-kiha40/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-shikoku-kiha40/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-shikoku-kiha40/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-shikoku-kiha40/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -53,6 +55,8 @@
       <p class="lines">提交：b43bde8（models-pipeline 分支）</p>
       <p class="lines">上件红点缺失（图纸画在脸外翻边区，不补）；无 3D 受电弓（车顶仅画底座，同 live kumamotosi-9700 口径）；Y_TOP 3.08 m 按立面取，侧墙纵向拉伸约 1%。</p>
       <div class="imgs">
+      <figure><img src="nagasakidenki-200/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="nagasakidenki-200/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="nagasakidenki-200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="nagasakidenki-200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="nagasakidenki-200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -65,6 +69,8 @@
       <p class="lines">提交：9a2c83e（models-pipeline 分支）</p>
       <p class="lines">车号牌空白（图纸未画 371，按红线不补字）；侧墙纵向拉伸约 13%，窗略高；371 常穿黄 wrap，本模型为标准涂装；无 3D 受电弓。</p>
       <div class="imgs">
+      <figure><img src="nagasakidenki-370/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="nagasakidenki-370/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="nagasakidenki-370/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="nagasakidenki-370/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="nagasakidenki-370/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -77,6 +83,8 @@
       <p class="lines">提交：59e762e（models-pipeline 分支）</p>
       <p class="lines">轮径按諸元 0.66 m（图纸约 0.54 m）；端件纵向预拉伸 1.52× 恢复等比；两端裙板角侧面特写有约 0.1 m 浅色小楔（端裙板边缘）。</p>
       <div class="imgs">
+      <figure><img src="kagoshimasiden-1000/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kagoshimasiden-1000/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kagoshimasiden-1000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kagoshimasiden-1000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kagoshimasiden-1000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -89,6 +97,8 @@
       <p class="lines">提交：af22ce4（models-pipeline 分支）</p>
       <p class="lines">受电弓按现行实车单臂建（图纸为菱形弓，2019 年已换装）；端件预拉伸 1.13×；裙板开豁已修为近垂直台阶；轮径按 FS-90 常见值 0.66 m。</p>
       <div class="imgs">
+      <figure><img src="kagoshimasiden-2100/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kagoshimasiden-2100/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kagoshimasiden-2100/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kagoshimasiden-2100/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kagoshimasiden-2100/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -101,6 +111,7 @@
       <p class="lines">提交：17461a0（models-pipeline 分支）</p>
       <p class="lines">车顶带／车底带按实色面边界收紧；图纸横向比例不一（空调风扇横向压窄约 27%→约 15%，侧窗纵向拉长约 19%）；轮轴距 2.31 m（实车 2.1 m），轮位以网片为准。</p>
       <div class="imgs">
+      <figure><img src="jr-shikoku-kiha47/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="jr-shikoku-kiha47/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-shikoku-kiha47/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-shikoku-kiha47/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -113,6 +124,8 @@
       <p class="lines">提交：4f17573（models-pipeline 分支）</p>
       <p class="lines">⚠️ 本批唯一返工：初版端件翻转轴错（「6000」读成「0002」）——三图端件在网里旋转 180°画，正确变换为 ROTATE_180；三辆全部重建＋重审＋重渲后前脸与立面一致。本页图片为重建后版本。简化菱形弓顶 4.10 m（实车折叠弓高 4.045 m）。</p>
       <div class="imgs">
+      <figure><img src="kumamotodentetu-6000/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kumamotodentetu-6000/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kumamotodentetu-6000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kumamotodentetu-6000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kumamotodentetu-6000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -125,6 +138,8 @@
       <p class="lines">提交：b2876ec（models-pipeline 分支）</p>
       <p class="lines">车号牌空白（图纸未画 502，不补字）；500 无橙带（与 370 不同）；侧墙纵向拉伸约 12%；无 3D 受电弓。</p>
       <div class="imgs">
+      <figure><img src="nagasakidenki-500/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="nagasakidenki-500/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="nagasakidenki-500/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="nagasakidenki-500/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="nagasakidenki-500/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -137,6 +152,8 @@
       <p class="lines">提交：754a49e（models-pipeline 分支）</p>
       <p class="lines">第 2 具单臂弓位置为镜像推定（图纸只标定 1 处）；取非 wrap 编成 137F（131F 为粉色くまモン wrap，勿用）；Mc 换装 2 具新型单臂弓。</p>
       <div class="imgs">
+      <figure><img src="kumamotodentetu-03/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kumamotodentetu-03/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kumamotodentetu-03/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kumamotodentetu-03/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kumamotodentetu-03/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -149,6 +166,8 @@
       <p class="lines">提交：1f1cf69（models-pipeline 分支）</p>
       <p class="lines">按图纸建菱形弓（实车为 TDK-4814 下框交叉形弓，差异已披露）；司机面纵向压缩约 11%（图纸画法）；图纸为 1009編成静岡時代カラー。</p>
       <div class="imgs">
+      <figure><img src="kumamotodentetu-1000/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kumamotodentetu-1000/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kumamotodentetu-1000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kumamotodentetu-1000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kumamotodentetu-1000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -161,6 +180,8 @@
       <p class="lines">提交：959eb43（models-pipeline 分支）</p>
       <p class="lines">脸号由图纸复用的“807”改为实车 810／1810（图纸自身字形像素剪贴，无手绘数字）；YT 3.255 m vs 实车 4.15 m（图纸纵向压缩，不拉伸）；810 带菱形弓，1810 无弓。</p>
       <div class="imgs">
+      <figure><img src="oumi-800/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="oumi-800/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="oumi-800/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="oumi-800/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="oumi-800/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -173,6 +194,8 @@
       <p class="lines">提交：51a82cc（models-pipeline 分支）</p>
       <p class="lines">⚠️ 水印修正后重推 ef210f7d：车底条 pepar.net 亮黄水印条＋淡黄描边已清（只换 6 个 GLB，consist／index 不变）。本页图片为修正后版本。无受电弓几何（图纸未画）；前台车按实测轮位建（图纸偏司机端约 0.75 m）；带弓中间车只有 4225／4525（4325 无弓，任务书已纠正）；4625 展望窗图纸未画（克隆局限）；司机端裙板角斜视角约 2 px 背景细线（构建器系统性特征）。</p>
       <div class="imgs">
+      <figure><img src="hukuokasub-4000/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="hukuokasub-4000/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="hukuokasub-4000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="hukuokasub-4000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="hukuokasub-4000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -185,6 +208,8 @@
       <p class="lines">提交：7020e18（models-pipeline 分支）</p>
       <p class="lines">轮距按图纸 2.2 m（实车 1.5 m）；受电弓无 3D 几何（车顶菱形弓为平画贴图）；图纸无车号，3001 为任务书指定号；右側板条倒画已用 SIDE_R_NOFLIP 修（只 ROTATE_270）。</p>
       <div class="imgs">
+      <figure><img src="tikuden-3000/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="tikuden-3000/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="tikuden-3000/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="tikuden-3000/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="tikuden-3000/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -197,6 +222,8 @@
       <p class="lines">提交：e7cf6b3（models-pipeline 分支）</p>
       <p class="lines">2023-02 新涂装（旧 2015 涂装图未用）；Y_BOT 1.15 m 为折中值；车顶空调为贴图、无几何凸起；司机端裙板角斜视角约 2 px 背景细线（构建器共性）。</p>
       <div class="imgs">
+      <figure><img src="amagi-ar307/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="amagi-ar307/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="amagi-ar307/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="amagi-ar307/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="amagi-ar307/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -209,6 +236,8 @@
       <p class="lines">提交：895c27d（models-pipeline 分支）</p>
       <p class="lines">201 菱形弓位置为照片估算 8.5 m ±1.5 m（图纸未画弓）；201 由 1201 网镜像补齐（同型车体，仅弓与车号不同）；YT 3.046 m vs 实车 4.065 m（图纸纵向压缩）；车头装 AI 线路检查相机。</p>
       <div class="imgs">
+      <figure><img src="oumi-200/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="oumi-200/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="oumi-200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="oumi-200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="oumi-200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -221,6 +250,8 @@
       <p class="lines">提交：c2fb371（models-pipeline 分支）</p>
       <p class="lines">⚠️ 现役状态：定期运行 2025-04-01 起休止（司机不足），2026-11-21–2027-01-30 有 10 日特别运行；两端面片金色花体字图纸本身画反，按红线原样保留。</p>
       <div class="imgs">
+      <figure><img src="hisatuorange-hsor100-orange/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="hisatuorange-hsor100-orange/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="hisatuorange-hsor100-orange/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="hisatuorange-hsor100-orange/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="hisatuorange-hsor100-orange/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -233,6 +264,8 @@
       <p class="lines">提交：1205055（models-pipeline 分支）</p>
       <p class="lines">1101 脸镜像已修（脸贴图整张水平翻转，logo 回左侧）；两网脸为同一图纸复用，故两车脸完全相同；弓在 1101 靠贯通端，1102 弓已撤；YT 3.346 m（图纸纵向压缩）。</p>
       <div class="imgs">
+      <figure><img src="kotoden-1100/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kotoden-1100/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kotoden-1100/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kotoden-1100/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kotoden-1100/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -245,6 +278,8 @@
       <p class="lines">提交：8af84ac（models-pipeline 分支）</p>
       <p class="lines">改号 3304→3303（图纸车 3304 为全面广告车，3303 是唯一能用图纸自身像素实现的号）；Y_TOP 3.35 m 为估值；受电弓无 3D 几何（平画贴图）；右側板条倒画已用 SIDE_R_NOFLIP 修。</p>
       <div class="imgs">
+      <figure><img src="sapporosiden-3300/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="sapporosiden-3300/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="sapporosiden-3300/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="sapporosiden-3300/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="sapporosiden-3300/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -257,6 +292,8 @@
       <p class="lines">提交：27a9205（models-pipeline 分支）</p>
       <p class="lines">Tc 偏高 0.235 m（统一 Y_TOP 4.15 m，Tc 实车 3,915 mm）；编成号取 PN51 为代表（图纸未标明）；车底带 pepar.net 横幅＋裙源白纸已清；轮距图纸比实车宽 22–25%。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-15400/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-15400/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-15400/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-15400/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-15400/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -269,6 +306,8 @@
       <p class="lines">提交：67ea3df（models-pipeline 分支）</p>
       <p class="lines">页序对应为假设（两辆キハ183 外观近同、内装不同）；车顶前缘 30 行风挡重叠暗带为图纸原样；轮距／转向架中心距以网片为准。</p>
       <div class="imgs">
+      <figure><img src="jr-kyusyu-kiha183-asoboy/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-kyusyu-kiha183-asoboy/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha183-asoboy/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha183-asoboy/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha183-asoboy/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -281,6 +320,8 @@
       <p class="lines">提交：22ca231（models-pipeline 分支）</p>
       <p class="lines">全长为推定值（Mc 20.8／Tc 20.5 m，按 22000系同族值）；轮径 0.86 m 为假设；轮距图纸 2.57 m vs 实车约 2.1 m；Tc 侧面带 Ace「A」标志＋「KINTETSU 22000」字样为图纸原样（未自行改字）。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-16400/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-16400/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-16400/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-16400/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-16400/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -293,6 +334,8 @@
       <p class="lines">提交：7e74815（models-pipeline 分支）</p>
       <p class="lines">轮径 0.86 m 为假设；轮距图纸 2.30 m vs 实车约 2.1 m；鼻侧橙三角已按立面从正脸去除（残留深色锯齿边为回折片裁切线，已弱化）；两网条带 split 不一致（R 网檐口处偏入车顶灰最多 11 px）。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-16600/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-16600/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-16600/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-16600/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-16600/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -305,6 +348,8 @@
       <p class="lines">提交：f9bb8b9（models-pipeline 分支）</p>
       <p class="lines">Mc 在大阪方、与 16400／16600 方向相反（唯一编组 Y11）；⚠️ 与富山地方鉄道 16010形缺口无关（不同车，缺口仍无图）；轮径 0.86 m 为假设；R 网第 4 轮心行为人工核对值。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-16010/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-16010/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-16010/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-16010/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-16010/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -317,6 +362,8 @@
       <p class="lines">提交：c5c28f6（models-pipeline 分支）</p>
       <p class="lines">consist.json 加 "flip": true（无 flip 时两端均为貫通端，flip 后两端司机门均在外端）；脸横向压缩约 24%；车底带纵向拉伸约 1.7×；p3 不是 Tc 是 M2（任务书已纠正）；car3 用 net3（无弓），car4 由 net1 绕 Y 转 180° 复用。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-1400/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-1400/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-1400/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-1400/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-1400/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -329,6 +376,8 @@
       <p class="lines">提交：8ea8b60（models-pipeline 分支）</p>
       <p class="lines">consist.json 加 "flip": true（同 1400）；car3（Mc2）由 net1 绕 Y 转 180° 复用（p3 不用）；脸号“2050”照原图保留（系列号）；受电弓中心 ±0.25 m。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-2050/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-2050/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-2050/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-2050/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-2050/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -341,6 +390,8 @@
       <p class="lines">提交：bd3e542（models-pipeline 分支）</p>
       <p class="lines">⚠️ 现役状态：定期运行 2025-03-15 结束，现特别／包车运行；台车中心距图纸 15.09 m vs 諸元 13.8 m（差 9.4%，图纸台车画外移，轮位按图纸）。</p>
       <div class="imgs">
+      <figure><img src="jr-kyusyu-kiha147-kawasemi/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-kyusyu-kiha147-kawasemi/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha147-kawasemi/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha147-kawasemi/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha147-kawasemi/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -353,6 +404,8 @@
       <p class="lines">提交：d9281d2（models-pipeline 分支）</p>
       <p class="lines">⚠️ 现役状态：2026-12 初起休止改造（绿座椅＋贩卖柜），2027 年春复归；car1 已换端重建（详绘 cabB 朝外、简绘 cabA 朝连接端）；海幸下件图纸未画裙板，裙板用中灰平铺（待图纸补全后可换实绘裙板）。</p>
       <div class="imgs">
+      <figure><img src="jr-kyusyu-kiha125-umiyama/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-kyusyu-kiha125-umiyama/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha125-umiyama/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha125-umiyama/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha125-umiyama/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -365,6 +418,8 @@
       <p class="lines">提交：e7233ce（models-pipeline 分支）</p>
       <p class="lines">⚠️ 本车 2023 年已改造为 BE220-1「BIG EYE」红色多功能检测车，黄色 DX 涂装已不存在于实车——本模型为历史涂装（最须 MC 定夺：留历史涂装还是撤下）。</p>
       <div class="imgs">
+      <figure><img src="jr-kyusyu-kiha220-nanohanadx/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-kyusyu-kiha220-nanohanadx/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha220-nanohanadx/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha220-nanohanadx/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-kyusyu-kiha220-nanohanadx/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -377,6 +432,8 @@
       <p class="lines">提交：2b13f24（models-pipeline 分支）</p>
       <p class="lines">⚠️ 任务书 4 辆编组三重错（M/T 顺序写反、第 4 辆是 Tc）＋4 辆编成已退役，改建现役 2 辆子集 [Mc][Tc]；v2 侧带重建：v1 侧面取窄致蓝主导，已改取 150 px 全幅重建为白主导＋蓝窗带（与实车照片一致）；车号留空（图纸脸件未印数字）；Tc 偏高 0.235 m。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-15200/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-15200/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-15200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-15200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-15200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -389,6 +446,8 @@
       <p class="lines">提交：c75afcf（models-pipeline 分支）</p>
       <p class="lines">Mc 脸混合印法（号「1421」与行先「上本町」镜像、雨刮／绿框印正），按图纸原样复现，等 MC 定夺；Tc 脸号「1421」读得正；两张脸车号均为 1421（图纸原文如此）。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-1420/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="kintetsu-1420/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="kintetsu-1420/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-1420/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-1420/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -401,6 +460,7 @@
       <p class="lines">提交：46f4834（models-pipeline 分支）</p>
       <p class="lines">⚠️ 任务书 [Tc][Mc] 错，实为 [Tc][M]（p2 车两端均为貫通端，不可能是 Mc；Mc 无图不建，3 辆标准编组留 MC 定）；车底带顶部透明带已填（转向架特写黑色三角锯齿已消，锯齿修复后重渲）；号牌「6200」已扶正；立面纵向约 6% 压扁（图纸原样）。</p>
       <div class="imgs">
+      <figure><img src="kintetsu-6200/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="kintetsu-6200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kintetsu-6200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kintetsu-6200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -413,6 +473,7 @@
       <p class="lines">提交：c753063（models-pipeline 分支）</p>
       <p class="lines">⚠️ 任务书「2 両 [Mc 6050][Tc 6550]」与图纸／实车编组表双重不符，已按总协调决定建 3 辆子集（缺 Tc2 6550 不虚构）；脸翻转系判断性决定（无文字可证，依 1420-Mc 同作者先例；实车双雨刮、图纸单雨刮）；上貫通端印倒已 ROTATE_180 修；第三轮重渲。</p>
       <div class="imgs">
+      <figure><img src="nisitetu-6050/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="nisitetu-6050/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="nisitetu-6050/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="nisitetu-6050/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
