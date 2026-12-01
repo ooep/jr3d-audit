@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hiroden-5100 适配验证（加载器 lenOf 逐车长，1 卡）</title>
+<style>
+
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.lessons{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 16px 0}
+.lessons h2{margin:0 0 4px;font-size:16px} .lessons p{margin:4px 0 6px;font-size:13px;color:#666}
+.lessons ol{margin:0;padding-left:20px} .lessons li{font-size:14px;line-height:1.7;margin:2px 0}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp figure{margin:0} .cmp img{width:100%;display:block;border-radius:8px;background:#eee}
+.tag{font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:4px}
+.tag.before{background:#fee2e2;color:#991b1b} .tag.after{background:#dcfce7;color:#166534}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;line-height:1.5}
+th{background:#f3f4f6} td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{background:#dcfce7;border:1px solid #86efac;border-radius:12px;padding:12px 14px;margin:10px 16px 0;font-size:15px;line-height:1.7}
+.verdict b{font-size:17px}
+pre{background:#111827;color:#e5e7eb;border-radius:8px;padding:10px 12px;font-size:12.5px;overflow-x:auto;line-height:1.55}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎸 hiroden-5100 适配验证 <span class="hl">加载器 lenOf 逐车长 · 1 卡</span></h1>
+<p>MC 2026-12-01 21:31 定：“渲染器针对这种类型的车单独做一个适配”（仅 5100 这一处推翻路线②“绝不动加载器”，其余 746 个编组仍按路线②逐个加 couple）。本页只验证适配结果，不部署、不合 main。</p>
+<p class="stat">验证 key：<b>rw-5100-adapt-20261201</b> · 编组 hiroden-5100（広島電鉄5100形「グリーンムーバーマックス」，5 辆）· 机制基线 models-pipeline <b>9476ee7</b> · 渲染：真实 vendor three.js r175 模拟＋同相机重渲</p>
+</header>
+
+<div class="verdict">✅ <b>结论：适配修好了。</b>car3 的缩放 s 由 <b>1.92644 回到 0.99241</b>，巨车消失；四处接缝 <b>全 0.13 m</b>；整列总长 <b>37.12 m → 27.79 m</b>。中间一辆看着还是明显短——<b>实车就这样（3.4 m 短车），不是没修好</b>，见下方第 6 节。</div>
+
+<section class="card"><div class="chead"><span class="num">1 · 数字对照表</span><span class="badge pushed">模拟＋渲染双量尺一致</span></div>
+<table>
+<tr><th>项目</th><th class="num">修前</th><th class="num">修后</th><th>判定</th></tr>
+<tr><td>car3 lenM（lenOf 取值）</td><td class="num">6.6 m（中间车统一定值）</td><td class="num"><b>3.4 m</b>（逐车 length）</td><td>✅ 恢复实车值</td></tr>
+<tr><td>car3 缩放 s</td><td class="num">1.92644</td><td class="num"><b>0.99241</b></td><td>✅ 回到 ~1</td></tr>
+<tr><td>car3 渲染尺寸（长×高×宽）</td><td class="num">6.600 × 6.646 × 4.720 m</td><td class="num"><b>3.400 × 3.424 × 2.431 m</b></td><td>✅ 与邻车同高同宽</td></tr>
+<tr><td>car3 高／邻车高</td><td class="num">1.94×（像素 186／96 px）</td><td class="num"><b>0.99×</b>（像素 95／96 px）</td><td>✅</td></tr>
+<tr><td>接缝 J0（car5–car2）</td><td class="num">+0.754 m</td><td class="num"><b>0.130 m</b></td><td>✅</td></tr>
+<tr><td>接缝 J1（car2–car3）</td><td class="num">+3.208 m</td><td class="num"><b>0.130 m</b></td><td>✅</td></tr>
+<tr><td>接缝 J2（car3–car4）</td><td class="num">+3.233 m</td><td class="num"><b>0.130 m</b></td><td>✅</td></tr>
+<tr><td>接缝 J3（car4–car1）</td><td class="num">−0.546 m（重叠）</td><td class="num"><b>0.130 m</b></td><td>✅</td></tr>
+<tr><td>car3 两侧大洞</td><td class="num">各约 3.2 m（像素 85 px）</td><td class="num"><b>无</b>（细缝 3–4 px）</td><td>✅</td></tr>
+<tr><td>整列总长（couple 口径）</td><td class="num">37.122 m</td><td class="num"><b>27.792 m</b></td><td>−9.330 m</td></tr>
+<tr><td>实际顶点跨度</td><td class="num">37.048 m</td><td class="num"><b>27.719 m</b></td><td>−9.329 m</td></tr>
+<tr><td>其余四车 s／尺寸</td><td class="num">0.99512／0.99608，正常</td><td class="num">0.99512／0.99608，<b>未变</b></td><td>✅ 适配只动了 car3</td></tr>
+<tr><td>正脸剪影高（car1／car5 端）</td><td class="num">517／505 px（含巨车探顶）</td><td class="num"><b>412／412 px</b>（仅端车）</td><td>✅</td></tr>
+</table>
+<p class="cmeta">修前模拟与接缝审计 sim_results.json 逐值一致；修后模拟与机制组 sim_after.json 逐值一致（s 5 位小数全同，coupleF／R 差 ≤0.0004 m 纯为 3 位小数舍入）。恒等式复核：Σ(coupleF+coupleR)＝27.672 m＋4×GAP 0.03 m＝27.792 m，与总长精确一致。</p>
+</section>
+
+<main id="list">
+
+<section class="card"><div class="chead"><span class="num">整列侧视</span>
+<span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
+<p class="cnote">修前：car3 高出邻车近一倍，两侧各 3.2 m 大洞。修后：五车一条直线，car3 短但与邻车齐高，接缝均匀细缝。</p>
+<div class="cmp"><figure><div class="tag before">修前</div>
+<img loading="lazy" src="img/before-hiroden-5100_prefixed_side.png" alt="整列侧视 修前"></figure>
+<figure><div class="tag after">修后</div>
+<img loading="lazy" src="img/after-hiroden-5100_postfixed_side.png" alt="整列侧视 修后"></figure></div>
+</section>
+<section class="card"><div class="chead"><span class="num">斜视角</span>
+<span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
+<p class="cnote">修前：巨车 car3 居中耸立。修后：巨车消失，五车比例正常，短 car3 居中清晰可辨。</p>
+<div class="cmp"><figure><div class="tag before">修前</div>
+<img loading="lazy" src="img/before-hiroden-5100_prefixed_oblique.png" alt="斜视角 修前"></figure>
+<figure><div class="tag after">修后</div>
+<img loading="lazy" src="img/after-hiroden-5100_postfixed_oblique.png" alt="斜视角 修后"></figure></div>
+</section>
+<section class="card"><div class="chead"><span class="num">三维形态图</span>
+<span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
+<p class="cnote">修前：高位视角下 car3 车顶＋受电弓区域放大 1.93 倍。修后：五车齐平，无放大。</p>
+<div class="cmp"><figure><div class="tag before">修前</div>
+<img loading="lazy" src="img/before-hiroden-5100_prefixed_3dform.png" alt="三维形态图 修前"></figure>
+<figure><div class="tag after">修后</div>
+<img loading="lazy" src="img/after-hiroden-5100_postfixed_3dform.png" alt="三维形态图 修后"></figure></div>
+</section>
+<section class="card"><div class="chead"><span class="num">正脸（+Z 端 car1 司机端）</span>
+<span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
+<p class="cnote">端车本身修前修后一致。修前剪影高 517 px——多出的约 105 px 是巨车 car3 在端车后方探出的车顶；修后 412 px，仅端车本身。</p>
+<div class="cmp"><figure><div class="tag before">修前</div>
+<img loading="lazy" src="img/before-hiroden-5100_prefixed_front.png" alt="正脸（+Z 端 car1 司机端） 修前"></figure>
+<figure><div class="tag after">修后</div>
+<img loading="lazy" src="img/after-hiroden-5100_postfixed_front.png" alt="正脸（+Z 端 car1 司机端） 修后"></figure></div>
+</section>
+<section class="card"><div class="chead"><span class="num">正脸（−Z 端 car5 司机端）</span>
+<span class="badge pushed">修前 ↔ 修后 · 同一相机</span></div>
+<p class="cnote">另一端司机端同样正常。修前剪影高 505 px，修后 412 px，后方再无巨车探顶。</p>
+<div class="cmp"><figure><div class="tag before">修前</div>
+<img loading="lazy" src="img/before-hiroden-5100_prefixed_front_end.png" alt="正脸（−Z 端 car5 司机端） 修前"></figure>
+<figure><div class="tag after">修后</div>
+<img loading="lazy" src="img/after-hiroden-5100_postfixed_front_end.png" alt="正脸（−Z 端 car5 司机端） 修后"></figure></div>
+</section>
+</main>
+
+<section class="card"><div class="chead"><span class="num">2 · 机制说明：加载器只改两行，consist 只改 5100</span></div>
+<p class="cmeta">两处 <code>lenOf</code> 各改一行：<b>优先读 <code>cars[i].length</code>，无此字段回退原逻辑</b>。只接受 <code>typeof === 'number'</code> 的字段，缺字段／null／字符串／数组一律回退，不会把脏数据带进缩放。normalizeCar 与 couple 公式本身未动——这不是路线①的“改一行去 c.z”，不触碰任何正常编组的 couple。</p>
+<pre>app.js:13342（loadConsist 内）
+  改前：const lenOf = i =&gt; (i === 0 || i === n - 1)
+           ? (consist.car_length_m || 20)
+           : (consist.middle_car_length_m || consist.car_length_m || 20);
+  改后：const lenOf = i =&gt; (typeof cars[i].length === 'number' ? cars[i].length
+           : ((i === 0 || i === n - 1) ? (consist.car_length_m || 20)
+           : (consist.middle_car_length_m || consist.car_length_m || 20)));
+
+train3d.js:412（consistMeta 内，同款改法，读 jj.cars[i].length）</pre>
+<p class="cmeta">5100 新 consist（定稿）：逐车长 <b>[5.3, 6.6, 3.4, 6.6, 5.3]</b>，couple 只调各车 f（r 保持缺省值）：</p>
+<pre>{
+  "car_length_m": 5.3, "middle_car_length_m": 6.6,
+  "cars": [
+    { "model": "car1.glb", "length": 5.3, "couple": [3.379315, 2.7] },
+    { "model": "car2.glb", "length": 6.6, "couple": [2.723544, 3.35] },
+    { "model": "car3.glb", "length": 3.4, "couple": [3.388436, 1.75] },
+    { "model": "car4.glb", "length": 6.6, "couple": [1.769806, 3.35] },
+    { "model": "car5.glb", "length": 5.3 }
+  ]
+}</pre>
+<p class="cmeta">测试分支 <b>test/5100-lenof-adapt @ 91425c9</b>（基底 origin/models-pipeline 9476ee7），<b>只改 2 行，绝不合 main／models-pipeline</b>。⚠️ <b>5100 consist 补丁只在适配工作目录，未进任何分支</b>，等主会话另定合并时机；且两者须同批落地才生效——只推 consist 不推加载器，car3 仍是巨车（s=1.93）；只推加载器不推 consist，5100 无变化（无 length 字段即回退旧逻辑）。</p>
+<p class="cmeta">病根回顾（诊断定论）：GLB 没错——五辆车尺寸与实车诸元（5.3＋6.6＋<b>3.4</b>＋6.6＋5.3 m）分毫不差，car3 的 3.4 m 是实车 E車浮动结构；错的是加载器只认端车／中间车两个数，三辆中间车被迫共用 6.6 m，car3 被均匀放大 1.92644 倍。couple-only 备选（car4 f=0.235 的 hack）已作废，未采用。</p>
+</section>
+
+<section class="card"><div class="chead"><span class="num">3 · 全库零变化：747 编组重模拟</span><span class="badge pushed">745 个逐值不变</span></div>
+<p class="cmeta">同一模拟器跑两遍（改前旧 lenOf＋现 consist；改后适配 lenOf＋5100 新 consist），其余输入完全相同，3,402 个 GLB 去纹理副本逐值比对 s／coupleF／coupleR／lenM／接缝／总长。</p>
+<table>
+<tr><th>类别</th><th class="num">数</th><th>说明</th></tr>
+<tr><td>逐值零变化</td><td class="num"><b>745</b></td><td>含全部 11 个带显式 couple 的正常编组、全部 tf2／新干线</td></tr>
+<tr><td>有差异（预期）</td><td class="num">1</td><td>hiroden-5100（本次修复目标）</td></tr>
+<tr><td>有差异（仅取整微差）</td><td class="num">1</td><td>hiroden-3900（见下）</td></tr>
+<tr><td>两版均加载失败（与适配无关）</td><td class="num">3</td><td>tobu-10000／10030／20000：9 个 GLB 与审计 #43 的 tokyu-5080／6000 同病（bufferView 缺 buffer 字段＋byteLength 虚报），两版同一错误，站内同样不可见，已转主会话另定</td></tr>
+</table>
+<p class="cmeta">⚠️ <b>唯一例外 hiroden-3900</b>：其 consist 本就带逐车 length 字段（10.2／7.12），而 car_length_m 是精确值（10.19／7.124）——适配激活了这组休眠字段，lenM 只是<b>取整口径变化</b>：s 端车 0.99873→0.99971、中间车 0.99995→0.99939；总长 27.86→27.88 m（+0.02 m）；<b>两处接缝改前改后均为 0.13 m，verdict OK</b>；渲染车长每辆变化 ≤1 cm。是否接受、还是把 3900 的 length 对齐为 10.19／7.124 以做到比特级零变化，请 MC 定（本组未动 3900 consist）。</p>
+<p class="cmeta">其余 <b>9 个</b>带 length 字段的编组，length 值与旧回退值逐值相等，<b>零变化</b>：aoimori-701、hukuokasub-3000、jr-east-251、jr-east-255、jr-kyusyu-kiha147、osakamono-3000、tizukyu-hot7000、tobu-100、tobu-200（全库共 11 个编组写 length 字段，含 5100 与 3900；审计“Class D = 0”的说法已证伪）。</p>
+<table>
+<tr><th>敏感编组</th><th class="num">改前接缝</th><th class="num">改后接缝</th><th class="num">总长改前 → 改后</th><th>结论</th></tr>
+<tr><td>hiroden-3900</td><td class="num">0.13, 0.13</td><td class="num">0.13, 0.13</td><td class="num">27.86 → 27.88</td><td>接缝不变，总长 +0.02（取整）</td></tr>
+<tr><td>yokkaitiasunaro-260</td><td class="num">0.13, 0.13</td><td class="num">0.13, 0.13</td><td class="num">43.02 → 43.02</td><td>无变化（接缝返工组刚修好，适配未扰动）</td></tr>
+<tr><td>jr-west-283</td><td class="num">0.13×5</td><td class="num">0.13×5</td><td class="num">129.87 → 129.87</td><td>无变化</td></tr>
+<tr><td>jr-east-e8</td><td class="num">0.13, 0.13, 0.13</td><td class="num">0.13, 0.13, 0.13</td><td class="num">87.64 → 87.64</td><td>无变化</td></tr>
+<tr><td>jr-kyusyu-800</td><td class="num">0.13×5</td><td class="num">0.13×5</td><td class="num">155.45 → 155.45</td><td>无变化</td></tr>
+<tr><td>jr-west-700e</td><td class="num">0.13×7</td><td class="num">0.13×7</td><td class="num">205.71 → 205.71</td><td>无变化</td></tr>
+<tr><td>tf2-n700s-16car</td><td class="num">0.032, 0.03×13, 0.032</td><td class="num">相同</td><td class="num">410.75 → 410.75</td><td>无变化</td></tr>
+<tr><td>tf2-n700s-8000-kamome</td><td class="num">0.032, 0.03×3, 0.032</td><td class="num">相同</td><td class="num">156.45 → 156.45</td><td>无变化</td></tr>
+<tr><td>tf2-n700-8000-8car</td><td class="num">0.032, 0.03×5, 0.032</td><td class="num">相同</td><td class="num">207.31 → 207.31</td><td>无变化</td></tr>
+<tr><td>tf2-e5-10car</td><td class="num">0.031, 0.026×7, 0.031</td><td class="num">相同</td><td class="num">255.34 → 255.34</td><td>无变化</td></tr>
+<tr><td>tf2-h5-10car</td><td class="num">0.031, 0.026×7, 0.031</td><td class="num">相同</td><td class="num">255.34 → 255.34</td><td>无变化</td></tr>
+</table>
+<p class="cmeta">train3d.js consistMeta 同样全库逐值对比：745 个编组返回值全等，仅 5100（gap 1.68→0.1475 m 是修好，旧值是模板长与名义长之差摊出的幻影间距）与 3900（毫米级）有差异。</p>
+</section>
+
+<section class="card"><div class="chead"><span class="num">4 · 三句必须说清</span></div>
+<ul>
+<li><b>① 修好后中间一辆看着还是明显短——实车就这样，不是没修好。</b>car3 实车 3.4 m（公开诸元 5.3＋6.6＋3.4＋6.6＋5.3，图纸亦然，E車浮动结构），修后渲染长 3.400 m 分毫不差。五辆一边长才与实车不符。</li>
+<li><b>② 27.79 m 与诊断手算 27.72 m 差 0.07 m，是口径差，不是误差。</b>27.79 m 是加载器 placement 实测跨度（Σ(coupleF+coupleR) 27.672 m＋4×GAP 0.03 m，含两端车钩面外伸）；实际顶点跨度 27.719 m，与手算 27.72 m 仅差 0.001 m。手算本身没错。</li>
+<li><b>③ 与实车 30.0 m 差的 2.8 m，是 4 处风挡段，纸模惯例、非缺陷。</b>每辆纸模车体长＝实车长减两端风挡段，4 处接缝共少约 2.8 m；修前修后皆如此，适配不改变，绝不能为了凑 30 m 去拉长车体。</li>
+</ul>
+</section>
+
+<section class="card"><div class="chead"><span class="num">5 · 状态：只做不部署</span><span class="badge pushed">验证页，未上站</span></div>
+<p class="cmeta">按 MC 07:26“部署再说”：本页是验证，适配<b>未上站、未合 main、未进 models-pipeline</b>。补丁在 floral-salad-8734 的测试分支 test/5100-lenof-adapt 上，不会自动上测试站（测试站是独立仓库 ooep/jr3d-maptest，其 app.js:13342／train3d.js:412 上下文与本补丁逐行一致，可原文搬运，何时以何流程上站请主会话定）。等 MC 看过本页再定：① 适配＋5100 consist 同批落地否；② 3900 的 1 cm 接受现状还是对齐 length 为 10.19／7.124；③ tobu-10000／10030／20000 的 9 个损坏 GLB 按 #43 模式修还是重建。</p>
+<p class="cmeta">来源：机制组 REPORT（group-mechanism/REPORT.md，补丁 lenof-adapt.patch、hiroden-5100-consist.json、sim_before.json、sim_after.json）· 修前渲染组 REPORT（group-render/REPORT.md）· 修后渲染组 REPORT（group-render-after/REPORT.md，修后模拟与 sim_after.json 逐值一致、5 张图逐张目检通过）· 诊断（couple-rework-20261201/groups/group-diag-5100/DIAGNOSIS-5100.md）。三组数字已交叉确认一致；机制组 REPORT 在修后渲染组终报时尚未落盘，现已落盘，本页按其定稿值制作。</p>
+<p class="note">口径注：① 任务书初稿写“其余 8 个带 length 字段的编组”，实为 9 个（名单见第 3 节），以机制组 REPORT §4.3 全量核对为准。② 机制组 diff_report.txt 快照里的 260／283／e8 等接缝仍是接缝返工前的缺陷值，第 3 节敏感编组表用的是接缝返工组修好后（基线 9476ee7）重跑的 0.13 值，适配前后均不变。</p>
+</section>
+
+</body>
+</html>
