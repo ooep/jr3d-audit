@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>接缝缺陷审核（couple 错位＋整列不可见，43 卡）</title>
+<title>接缝返工验收（修后版，43 卡）</title>
 <style>
 
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
@@ -51,24 +51,26 @@ code{font-size:12px;word-break:break-all}
 ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 
 .badge.severe{background:#fee2e2;color:#991b1b} .badge.obvious{background:#ffedd5;color:#9a3412} .badge.visible{background:#fef9c3;color:#854d0e} .badge.minor{background:#f3f4f6;color:#4b5563} .badge.group{background:#e0e7ff;color:#3730a3} .badge.route{background:#7c3aed;color:#fff}
+.badge.fixed{background:#dcfce7;color:#166534} .badge.pending{background:#fef9c3;color:#854d0e} .badge.nofix{background:#e0e7ff;color:#3730a3}
 </style>
 </head>
 <body>
 <header>
-<h1>🎸 接缝缺陷审核 <span class="hl">couple 错位＋整列不可见 · 43 卡</span></h1>
-<p>用法：MC 2026-12-01 20:05 指令“检查出来的不要直接改，你做审核页”——hiroden-3900 修完后全库重查的接缝／不可见问题。每卡一个编组（或一组同类问题）：模拟数字＋实拍图／示意图，点 <b>🔧 修</b> 或 <b>✅ 不修</b>（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一张未审的卡。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。本页只做检查，不改任何模型／数据／加载器。</p>
-<p class="stat">基线：models-pipeline <b>9ff16cb6</b>（2026-12-01 20:16，index 747）· 全库 747 个编组重查 · 模拟用站内同款 GLTFLoader＋MeshoptDecoder，逐字照抄 app.js 的 normalizeCar／noseEnd／排布逻辑，每处接缝按实际顶点算</p>
-<p>查出：接缝错位 <b>67</b> 个编组（严重 6、明显 12、可见 20、轻微 29）· 车长数组 NaN <b>22</b> 个编组整列不可见 · 缺 model 字段 <b>22</b> 个编组整列不可见（含 2 个无 GLB 文件）· GLB 损坏 <b>2</b> 个编组整列不可见 · 不受影响 <b>24</b> 个编组（见页末清单，含已修好的 hiroden-3900）</p>
-<p>⚠️ 两条路线（先答 #1 卡）：<b>① 加载器改一行</b>（coupleF = f·s，去掉 c.z 项）——实测 55/67 直接修好，但 11 个正常编组会变坏（须同步重调 couple，见 #1 卡）；<b>② 逐个编组加 couple</b>（不动加载器，3900 同款）——67 个逐个修，可调准 s≠1 的残差，11 个正常编组不动，但以后新纸模还会中招。NaN／缺 model／GLB 损坏三组与路线无关，都是数据修复。</p>
+<h1>🎸 接缝返工验收 <span class="hl">修后版 · 43 卡</span></h1>
+<p>用法：MC 2026-12-01 20:59 verdict（修 41 卡、不修 2 卡）之后，返工已按路线②做完，本页是修后验收。每卡一个编组（或一组同类问题）：下图全部为修后渲染（#3／#21／#22／#25／#40 除外，见卡上标注），点 <b>✅ 通过</b> 或 7 个返工原因（胶耳未清／贴图颠倒／端面方向反了／转向架问题／编组错误／头型／其他）；点完自动跳到下一张未审的卡。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。本页只做验收，不改任何模型／数据／加载器。</p>
+<p class="stat">基线：models-pipeline HEAD <b>9476ee7</b>（2026-12-01 21:53，index 747）· 返工提交 84 笔（severe2 5、obvious 10、visible 17、wave2b 10、fix-3000 1、fix-8000 2、数据组 39），动手前逐笔 <code>merge-base --is-ancestor</code> 复核全部在链上</p>
+<p>结果：接缝卡 38 张里 <b>34 张已修</b>（各缝 0.13 m）· #3 hiroden-5100 走渲染器适配（已验证，验证页见 #3 卡）· #21 787／#22 e261 编组纠正待定夺（本次未修）· #25 tf2-ae-8car 不修 · 分组卡 #41／#42／#43 已修、#40 轻微组不修。路线②已执行（MC 原话“选择最安全的方法不计成本也要做好”），5100 一处经 MC 21:31 特批走渲染器适配例外，其余 746 个编组未动加载器。</p>
+<p>⚠️ 旧标记提醒：本页与审核页共用同一标记 key（<code>rw-couple-20261201</code>，key 不变），上一轮“修／不修”的旧标记可能仍显示——请先点底部“清空”再重判，或直接改选；旧标记不代表本轮结论。</p>
 </header>
-<div class="lessons"><h2>怎么看这张页</h2>
-<p>每处接缝的“间隙”= 站内加载器排布后，两车端面之间的实测距离（实际顶点算的，不是纸面长度差）：设计值 0.13 m（0.05＋0.03＋0.05）；正值=空隙，负值=重叠（车体互相切入）。分级：≤0.20 m 正常；0.20–0.35 轻微；0.35–0.75 可见；0.75–1.50 明显；&gt;1.50 或重叠&gt;1.00 严重。</p>
+<div class="lessons"><h2>怎么验这张页</h2>
+<p>每处接缝的“间隙”= 站内加载器排布后，两车端面之间的实测距离：设计值 0.13 m；正值=空隙，负值=重叠。修后验收只看一点：每缝是不是 0.13 m 均匀细缝、整列是不是一条直线、两端司机端是不是朝外。</p>
 <ol>
-<li><b>严重 6 张</b>：每张都有整列侧视＋斜视角＋接缝特写＋排布示意图——先看这 6 张。</li>
-<li><b>明显／可见 32 张</b>：每张都有排布示意图（蓝=车体，红=接缝）；抽样 6 张有实拍图（shikoku-8000、sendai-sub-3000、tobu-100、e261、787、sotetsu-12000），其余以示意图＋模拟数字作证。tf2 的 3 张（e3、e6、ae）只有示意图——量化 GLB，Python 渲染器加载不了。</li>
-<li><b>轻微组 1 张</b>：29 个编组列清单，只抽样渲染了 om21000；路线①可修好其中 24 个。</li>
-<li><b>不可见三组（NaN／缺 model／GLB 损坏）</b>：整列在站内不显示，修法都是数据级（不动几何），见各卡。</li>
-<li><b>页末“不受影响”清单</b>：24 个编组，接缝都在正常范围，不用判。</li>
+<li><b>徽章</b>：✅ 已修（各缝 0.13 m）／✅ 适配已验证（#3，未部署）／⏳ 待定夺（#21／#22 编组纠正待定）／✅ 不修（MC 定，#25／#40）。</li>
+<li><b>严重／明显卡</b>：整列侧视＋斜视角＋逐缝特写＋排布示意图，全部修后图；tf2 的 2 张（e3、e6）只有示意图——量化 GLB，Python 渲染器加载不了，以 Node 真实加载器模拟作证。</li>
+<li><b>可见卡</b>：整列侧视＋斜视角＋J0 特写＋排布示意图，全部修后图。</li>
+<li><b>披露写在卡面上</b>，不要只看图：#6 800 两端鼻端朝内、#41 kitakyumono-1000 拉伸 +7.4% 与 ±1.0–1.6% 小拉伸、#12 8000 四项（22.35 m 几何长／logo 带／小方窗／底缘条带机理）、16400 的“KINTETSU 22000”字样、#42 两处审计纠正。</li>
+<li><b>分组卡 #41／#42／#43</b>：修的是数据（整列不可见→可加载），卡上是提交表＋抽样修后图；#40 轻微组不修，只放 om21000 抽样现状图。</li>
+<li><b>页末“不受影响”清单</b>：24 个编组，接缝都在正常范围，不用判（与审核页相同）。</li>
 </ol></div>
 <div class="filters" id="filters">
 <button data-f="all" class="on">全部 43</button>
@@ -82,555 +84,566 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </div>
 <main id="list">
 <section class="card" id="car-1" data-num="1" data-slug="route-decision" data-orig="路线" data-grade="route">
-  <div class="chead"><span class="num">#1</span> <span class="orig">路线</span> <span class="slug">根治路线二选一（先定这张，再逐辆判）</span>
-  <span class="badge route">必答</span></div>
-  <div class="cmeta">下面 38 张接缝卡＋4 张分组卡，都是“修不修”的问题；<b>怎么修</b>先在这里定。两条路线都经过站内加载器模拟实测（不是纸上谈兵），数字见页首说明。</div>
-  <div class="cnote"><b>路线① 加载器改一行</b>：normalizeCar 里 <code>coupleF = f·s − c.z</code> 改成 <code>coupleF = f·s</code>（coupleR 同理，去掉 c.z 项）。实测：67 个接缝缺陷里 <b>55 个直接修好</b>（含 260、283 翻转接缝、e8、800、700e）；但 <b>11 个现在正常的显式 couple 编组会变坏</b>（3900 最严重：0.13→+1.66／−1.40 m；N700S 系两端 1.06–1.16 m；E5/H5 两端 0.65 m；e257／京急 2100／京王 1000 轻微）——它们的 couple 值是按旧公式调过的，改加载器须同步把这 11 个的 couple 还原／重调。另有约 10 个留 0.2–0.7 m 残差（端车几何长≠标称长）。22 个 NaN 与 2 个 GLB 损坏不受影响，须另修。</div>
-  <div class="cnote"><b>路线② 逐个编组加 couple（不动加载器）</b>：67 个编组逐个加显式 couple（3900 同款做法：couple 值按实际跨度预补偿）。可把 s≠1 的残差也调准，5100 的 3.2 m 空隙也能填；11 个正常编组完全不动。代价：67 次编辑＋逐个核实；加载器 bug 还在，以后新纸模还会中招。</div>
+  <div class="chead"><span class="num">#1</span> <span class="orig">路线·已定</span> <span class="slug">路线②已执行：逐个编组加 couple（MC 2026-12-01 20:59 原话）</span>
+  <span class="badge fixed">✅ 已执行</span></div>
+  <div class="cmeta">MC 20:59 verdict 原话：“选择最安全的方法不计成本也要做好”——即路线②（逐编组加 couple，不动加载器）。本页 43 卡的返工就是按这条路线做的。</div>
+  <div class="cnote"><b>执行小结</b>：路线②已执行——41 张“修”卡里 37 张已修完（34 张接缝卡＋#41／#42／#43 三个分组），#3 hiroden-5100 一处经 MC 21:31 特批走渲染器适配例外（见 #3 卡），其余 746 个编组未动加载器；11 个正常编组（hiroden-3900、N700S 系、E5／H5、e257 系、京急 2100、京王 1000）一辆未动。返工提交共 84 笔（severe2 5、obvious 10、visible 17、wave2b 10、fix-3000 1、fix-8000 2、数据组 39），全部在 models-pipeline 链上（HEAD <code>9476ee7</code>）。</div>
+  <div class="cnote">路线①（加载器改一行）未采用：实测 55/67 直接修好，但会弄坏 11 个正常编组、36 个仍坏，已排除。</div>
 <div class="cbtns">
-    <button type="button" class="rb" data-reason="路线①加载器改一行">① 加载器改一行</button><button type="button" class="rb" data-reason="路线②逐个加couple">② 逐个加 couple</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-2" data-num="2" data-slug="jr-west-283" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#2</span> <span class="orig">🔴 严重</span> <span class="slug">jr-west-283</span>
-  <span class="badge severe">最差接缝 -21.08 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 22.141 m／中间车 21.209 m · 各车实际跨度 22.14／21.21／21.21／21.21／21.21／22.14 m<br>各接缝间隙：J0: +0.15 m · J1: -21.08 m · J2: +0.13 m · J3: +21.34 m · J4: +0.60 m（设计 0.13 m；正=空隙，负=重叠）</div>
-  <div class="cnote">⚠️ 特殊机制：中间车 car3／car4 的 consist 声明了 <b>flip:true</b>，加载器 flip 会把 couple 前后值对调；端原点车的 c.z 符号随之翻转，car2/car3 的 couple 前值只剩 0.05 m、后值 21.26 m——两车叠在一起 21 m，car3/car4 之间空出 21.3 m。修法：去掉中间车 flip（或按翻转后的几何重算 couple）。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.62 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-west-283-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-west-283-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 -21.08 m，负值=重叠）</div><img loading="lazy" src="img/jr-west-283-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">接缝 J3 特写（间隙 +21.34 m，负值=重叠）</div><img loading="lazy" src="img/jr-west-283-joint_3.png" alt="接缝 J3 特写"></div><div class="cev"><div class="cevlab">接缝 J4 特写（间隙 +0.60 m，负值=重叠）</div><img loading="lazy" src="img/jr-west-283-joint_4.png" alt="接缝 J4 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-west-283-diagram.png" alt="排布示意图"></div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 22.141 m／中间车 21.209 m · 各车实际跨度 22.14／21.21／21.21／21.21／21.21／22.14 m<br>各接缝间隙：J0: +0.15 m · J1: -21.08 m · J2: +0.13 m · J3: +21.34 m · J4: +0.60 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>e8df191</code>）</div>
+  <div class="cnote">⚠️ 特殊机制：中间车 car3／car4 的 consist 声明了 <b>flip:true</b>，加载器 flip 会把 couple 前后值对调；端原点车的 c.z 符号随之翻转，car2/car3 的 couple 前值只剩 0.05 m、后值 21.26 m——两车叠在一起 21 m，car3/car4 之间空出 21.3 m。实际修法：保留 flip，按翻转后几何重算 couple（car3／car4 [0.050004, 21.260692]）。</div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>e8df191</code>，严重组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-west-283-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-west-283-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-283-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-283-joint_1.png" alt="修后接缝 J1 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J2 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-283-joint_2.png" alt="修后接缝 J2 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J3 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-283-joint_3.png" alt="修后接缝 J3 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J4 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-283-joint_4.png" alt="修后接缝 J4 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-west-283-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-3" data-num="3" data-slug="hiroden-5100" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#3</span> <span class="orig">🔴 严重</span> <span class="slug">hiroden-5100</span>
-  <span class="badge severe">最差接缝 +3.21 m</span></div>
-  <div class="cmeta">编组：5 辆 · 端车 5.3 m／中间车 6.6 m · 各车实际跨度 5.30／6.60／6.60／6.60／5.30 m<br>各接缝间隙：J0: +0.75 m · J1: +3.21 m · J2: +3.23 m · J3: -0.55 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 适配已验证（未部署）</span></div>
+  <div class="cmeta">编组：5 辆 · 端车 5.3 m／中间车 6.6 m · 各车实际跨度 5.30／6.60／6.60／6.60／5.30 m<br>各接缝间隙：J0: +0.75 m · J1: +3.21 m · J2: +3.23 m · J3: -0.55 m（设计 0.13 m；正=空隙，负=重叠）<br>状态：✅ 渲染器适配已验证（验证页见下）；补丁在测试分支、未推 models-pipeline、未部署；部署时机等 MC 定。</div>
   <div class="cnote">⚠️ 双重缺陷：① car3（car3.glb）实际仅 <b>3.43 m</b>，consist 中间车长统一定 6.6 m，站内被拉长 <b>1.92×</b>；② 拉长后 couple 跟着错，car3 两侧各空出 3.2 m。加载器改一行<b>修不好</b>它（f·s 会把拉长再放大）；须逐个加 couple（治标）或按逐车长度重建／加载器支持逐车长度（治本）。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +3.22 m ❌ 修不好（须逐个加 couple 或重建 car3）</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/hiroden-5100-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/hiroden-5100-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 +0.75 m，负值=重叠）</div><img loading="lazy" src="img/hiroden-5100-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 +3.21 m，负值=重叠）</div><img loading="lazy" src="img/hiroden-5100-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">接缝 J2 特写（间隙 +3.23 m，负值=重叠）</div><img loading="lazy" src="img/hiroden-5100-joint_2.png" alt="接缝 J2 特写"></div><div class="cev"><div class="cevlab">接缝 J3 特写（间隙 -0.55 m，负值=重叠）</div><img loading="lazy" src="img/hiroden-5100-joint_3.png" alt="接缝 J3 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/hiroden-5100-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ <b>已改走渲染器适配路径（MC 2026-12-01 21:31 定）：加载器 lenOf 优先读逐车 length（app.js:13342＋train3d.js:412 各改一行，无字段回退原逻辑）；5100 consist 逐车长 [5.3,6.6,3.4,6.6,5.3]，couple car1 [3.379315,2.7]、car2 [2.723544,3.35]、car3 [3.388436,1.75]、car4 [1.769806,3.35]、car5 不动。适配已验证：全库 747 仅 5100 与 3900 有差异、其余 745 逐值不变；修后 car3 仍明显短（实车就这样）、与邻车齐平、接缝均匀。验证页：<a href="https://ooep.github.io/jr3d-audit/mc-review-5100-adapt-20261201/" target="_blank">mc-review-5100-adapt-20261201（key rw-5100-adapt-20261201）</a>。补丁在测试分支 test/5100-lenof-adapt @ 91425c9，未推 models-pipeline、未部署；加载器与 consist 须同批落地（加载器先），部署时机等 MC 定。</b></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-4" data-num="4" data-slug="yokkaitiasunaro-260" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#4</span> <span class="orig">🔴 严重</span> <span class="slug">yokkaitiasunaro-260</span>
-  <span class="badge severe">最差接缝 -1.97 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 15.6 m／中间车 11.46 m · 各车实际跨度 15.60／11.46／15.60 m<br>各接缝间隙：J0: -1.97 m · J1: +2.17 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 15.6 m／中间车 11.46 m · 各车实际跨度 15.60／11.46／15.60 m<br>各接缝间隙：J0: -1.97 m · J1: +2.17 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>75d01ad</code>）</div>
   <div class="cnote">端车 15.6 m vs 中间车 11.46 m（差 4.14 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/yokkaitiasunaro-260-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/yokkaitiasunaro-260-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -1.97 m，负值=重叠）</div><img loading="lazy" src="img/yokkaitiasunaro-260-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 +2.17 m，负值=重叠）</div><img loading="lazy" src="img/yokkaitiasunaro-260-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/yokkaitiasunaro-260-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>75d01ad</code>，严重组）：逐车 couple 已写入，修后 2 缝实测 0.13 m（J0 0.129999 m，6 位小数舍入，允差内）；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/yokkaitiasunaro-260-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/yokkaitiasunaro-260-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/yokkaitiasunaro-260-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（间隙 0.13 m）</div><img loading="lazy" src="img/yokkaitiasunaro-260-joint_1.png" alt="修后接缝 J1 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/yokkaitiasunaro-260-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-5" data-num="5" data-slug="jr-east-e8" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#5</span> <span class="orig">🔴 严重</span> <span class="slug">jr-east-e8</span>
-  <span class="badge severe">最差接缝 -1.18 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 23.075 m／中间车 20.5 m · 各车实际跨度 23.08／20.50／20.50／23.08 m<br>各接缝间隙：J0: -1.18 m · J1: +0.10 m · J2: +1.39 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 23.075 m／中间车 20.5 m · 各车实际跨度 23.08／20.50／20.50／23.08 m<br>各接缝间隙：J0: -1.18 m · J1: +0.10 m · J2: +1.39 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>9527589</code>）</div>
   <div class="cnote">端车 23.075 m vs 中间车 20.5 m（差 2.57 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-east-e8-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-east-e8-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -1.18 m，负值=重叠）</div><img loading="lazy" src="img/jr-east-e8-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J2 特写（间隙 +1.39 m，负值=重叠）</div><img loading="lazy" src="img/jr-east-e8-joint_2.png" alt="接缝 J2 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-east-e8-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>9527589</code>，严重组）：逐车 couple 已写入，修后 3 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-east-e8-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-east-e8-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-e8-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-e8-joint_1.png" alt="修后接缝 J1 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J2 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-e8-joint_2.png" alt="修后接缝 J2 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-east-e8-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-6" data-num="6" data-slug="jr-kyusyu-800" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#6</span> <span class="orig">🔴 严重</span> <span class="slug">jr-kyusyu-800</span>
-  <span class="badge severe">最差接缝 -1.08 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 27.35 m／中间车 25.0 m · 各车实际跨度 27.35／25.00／25.00／25.00／25.00／27.35 m<br>各接缝间隙：J0: +1.28 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: -1.08 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 27.35 m／中间车 25.0 m · 各车实际跨度 27.35／25.00／25.00／25.00／25.00／27.35 m<br>各接缝间隙：J0: +1.28 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: -1.08 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>d5a2b7d</code>）</div>
   <div class="cnote">端车 27.35 m vs 中间车 25.0 m（差 2.35 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.11 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-kyusyu-800-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-kyusyu-800-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 +1.28 m，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J4 特写（间隙 -1.08 m，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_4.png" alt="接缝 J4 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-800-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>d5a2b7d</code>，严重组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cnote">⚠️ <b>新发现（本次未修，待 MC 定）——两端鼻端均朝内</b>（既有缺陷，与本次 couple 改动无关；总协调员已目检 joint_0 特写确认：司机室鼻锥埋在中间接缝里，外端是贯通平面）。根因是加载器 noseEnd 只比最外切片箱，两端最外箱被裙板／转向架全宽低位顶点撑满，判读为 None、不翻转。候选修复：(a) 两端车加 flip:true＋按 flip 换算重算 couple（数据-only；severe2 已算出 car6 翻转后约 [27.40, 0.063]，不可沿用现值）或 (b) 重建模型；本轮不修，等 MC 定。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-kyusyu-800-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-kyusyu-800-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_1.png" alt="修后接缝 J1 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J2 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_2.png" alt="修后接缝 J2 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J3 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_3.png" alt="修后接缝 J3 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J4 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-joint_4.png" alt="修后接缝 J4 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-800-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-7" data-num="7" data-slug="jr-west-700e" data-orig="🔴 严重" data-grade="severe">
   <div class="chead"><span class="num">#7</span> <span class="orig">🔴 严重</span> <span class="slug">jr-west-700e</span>
-  <span class="badge severe">最差接缝 -1.07 m</span></div>
-  <div class="cmeta">编组：8 辆 · 端车 27.35 m／中间车 25.0 m · 各车实际跨度 27.35／25.00／25.00／25.00／25.00／25.00／25.00／27.35 m<br>各接缝间隙：J0: -1.07 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.10 m · J5: +0.10 m · J6: +1.28 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：8 辆 · 端车 27.35 m／中间车 25.0 m · 各车实际跨度 27.35／25.00／25.00／25.00／25.00／25.00／25.00／27.35 m<br>各接缝间隙：J0: -1.07 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.10 m · J5: +0.10 m · J6: +1.28 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>bfae6ab</code>）</div>
   <div class="cnote">端车 27.35 m vs 中间车 25.0 m（差 2.35 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-west-700e-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-west-700e-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -1.07 m，负值=重叠）</div><img loading="lazy" src="img/jr-west-700e-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J6 特写（间隙 +1.28 m，负值=重叠）</div><img loading="lazy" src="img/jr-west-700e-joint_6.png" alt="接缝 J6 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-west-700e-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>bfae6ab</code>，严重组）：逐车 couple 已写入，修后 7 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-west-700e-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-west-700e-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_1.png" alt="修后接缝 J1 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J2 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_2.png" alt="修后接缝 J2 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J3 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_3.png" alt="修后接缝 J3 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J4 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_4.png" alt="修后接缝 J4 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J5 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_5.png" alt="修后接缝 J5 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J6 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-joint_6.png" alt="修后接缝 J6 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-west-700e-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-8" data-num="8" data-slug="sendai-sub-1000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#8</span> <span class="orig">🟠 明显</span> <span class="slug">sendai-sub-1000</span>
-  <span class="badge obvious">最差接缝 -0.77 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 21.75 m／中间车 20.0 m · 各车实际跨度 21.75／20.00／20.00／21.75 m<br>各接缝间隙：J0: -0.77 m · J1: +0.10 m · J2: +0.98 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 21.75 m／中间车 20.0 m · 各车实际跨度 21.75／20.00／20.00／21.75 m<br>各接缝间隙：J0: -0.77 m · J1: +0.10 m · J2: +0.98 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>a003239</code>）</div>
   <div class="cnote">端车 21.75 m vs 中间车 20.0 m（差 1.75 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/sendai-sub-1000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>a003239</code>，明显组）：逐车 couple 已写入，修后 3 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/sendai-sub-1000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/sendai-sub-1000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/sendai-sub-1000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/sendai-sub-1000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-9" data-num="9" data-slug="hiroden-1000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#9</span> <span class="orig">🟠 明显</span> <span class="slug">hiroden-1000</span>
-  <span class="badge obvious">最差接缝 +0.75 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 5.3 m／中间车 6.6 m · 各车实际跨度 5.30／6.60／5.30 m<br>各接缝间隙：J0: +0.75 m · J1: -0.55 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 5.3 m／中间车 6.6 m · 各车实际跨度 5.30／6.60／5.30 m<br>各接缝间隙：J0: +0.75 m · J1: -0.55 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>d4e3299</code>）</div>
   <div class="cnote">端车 5.3 m vs 中间车 6.6 m（差 1.30 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/hiroden-1000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>d4e3299</code>，明显组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/hiroden-1000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/hiroden-1000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/hiroden-1000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/hiroden-1000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-10" data-num="10" data-slug="sendai-sub-3000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#10</span> <span class="orig">🟠 明显</span> <span class="slug">sendai-sub-3000</span>
-  <span class="badge obvious">最差接缝 -0.74 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 21.75 m／中间车 20.0 m · 各车实际跨度 21.75／20.00／20.00／21.75 m<br>各接缝间隙：J0: -0.74 m · J1: +0.13 m · J2: +1.00 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 21.75 m／中间车 20.0 m · 各车实际跨度 21.75／20.00／20.00／21.75 m<br>各接缝间隙：J0: -0.74 m · J1: +0.13 m · J2: +1.00 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>9476ee7</code>）</div>
   <div class="cnote">端车 21.75 m vs 中间车 20.0 m（差 1.75 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.13 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/sendai-sub-3000-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/sendai-sub-3000-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -0.74 m，负值=重叠）</div><img loading="lazy" src="img/sendai-sub-3000-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J2 特写（间隙 +1.00 m，负值=重叠）</div><img loading="lazy" src="img/sendai-sub-3000-joint_2.png" alt="接缝 J2 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/sendai-sub-3000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>9476ee7</code>，编组纠正组）：修后 3 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cnote">✅ <b>编组纠正（MC 20:59 附加意见 #10“编组也是错的”）</b>：文件车序改为 [car1, car3, car2, car4]＋逐车 couple（car1／car4 [0.05, 21.8]、car3／car2 [0.05, 20.05]），显示顺序为真实倒序 [3600, 3300, 3200, 3100]，受电弓车 3200 为从 3600 端数第 3 辆（从 3100 端数第 2 辆），与实车一致；两端司机面朝外。旧 couple 值已因错误邻接全部作废、未复用。</div>
+<div class="cev"><div class="cevlab">修后整列侧视（4 车一条直线、两端司机面朝外）</div><img loading="lazy" src="img/sendai-sub-3000-side.png" alt="修后整列侧视（4 车一条直线、两端司机面朝外）"></div><div class="cev"><div class="cevlab">修后斜视角（绿带全列连续）</div><img loading="lazy" src="img/sendai-sub-3000-oblique.png" alt="修后斜视角（绿带全列连续）"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（car4–car3，0.13 m）</div><img loading="lazy" src="img/sendai-sub-3000-joint_0.png" alt="修后接缝 J0 特写（car4–car3，0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（car3–car2，0.13 m）</div><img loading="lazy" src="img/sendai-sub-3000-joint_1.png" alt="修后接缝 J1 特写（car3–car2，0.13 m）"></div><div class="cev"><div class="cevlab">修后接缝 J2 特写（car2–car1，0.13 m）</div><img loading="lazy" src="img/sendai-sub-3000-joint_2.png" alt="修后接缝 J2 特写（car2–car1，0.13 m）"></div><div class="cev"><div class="cevlab">修后 3600 端正脸（司机面朝外：黑风挡带＋仙台 S 标＋绿带＋头灯＋底中车钩）</div><img loading="lazy" src="img/sendai-sub-3000-headon-3600.png" alt="修后 3600 端正脸（司机面朝外：黑风挡带＋仙台 S 标＋绿带＋头灯＋底中车钩）"></div><div class="cev"><div class="cevlab">修后 3100 端正脸（司机面朝外，同上）</div><img loading="lazy" src="img/sendai-sub-3000-headon-3100.png" alt="修后 3100 端正脸（司机面朝外，同上）"></div><div class="cev"><div class="cevlab">修后车顶特写：3200（受电弓车，近 +z 端有受电弓菱形描边）</div><img loading="lazy" src="img/sendai-sub-3000-top-car2-panto.png" alt="修后车顶特写：3200（受电弓车，近 +z 端有受电弓菱形描边）"></div><div class="cev"><div class="cevlab">修后车顶特写：3300 对照（只有两台空调，无受电弓）</div><img loading="lazy" src="img/sendai-sub-3000-top-car3-nopanto.png" alt="修后车顶特写：3300 对照（只有两台空调，无受电弓）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-11" data-num="11" data-slug="nankai-50000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#11</span> <span class="orig">🟠 明显</span> <span class="slug">nankai-50000</span>
-  <span class="badge obvious">最差接缝 -0.67 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 22.47 m／中间车 20.92 m · 各车实际跨度 22.47／20.92／20.92／20.92／20.92／22.47 m<br>各接缝间隙：J0: -0.67 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.90 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 22.47 m／中间车 20.92 m · 各车实际跨度 22.47／20.92／20.92／20.92／20.92／22.47 m<br>各接缝间隙：J0: -0.67 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.90 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>0d0e258</code>）</div>
   <div class="cnote">端车 22.47 m vs 中间车 20.92 m（差 1.55 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.11 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/nankai-50000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>0d0e258</code>，明显组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/nankai-50000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/nankai-50000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/nankai-50000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/nankai-50000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-12" data-num="12" data-slug="jr-shikoku-8000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#12</span> <span class="orig">🟠 明显</span> <span class="slug">jr-shikoku-8000</span>
-  <span class="badge obvious">最差接缝 -0.65 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 22.35 m／中间车 20.8 m · 各车实际跨度 22.35／20.80／22.35 m<br>各接缝间隙：J0: -0.65 m · J1: +0.91 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 22.35 m／中间车 20.8 m · 各车实际跨度 22.35／20.80／22.35 m<br>各接缝间隙：J0: -0.65 m · J1: +0.91 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>0aaa3cf</code>）</div>
   <div class="cnote">端车 22.35 m vs 中间车 20.8 m（差 1.55 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.13 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-shikoku-8000-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-shikoku-8000-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -0.65 m，负值=重叠）</div><img loading="lazy" src="img/jr-shikoku-8000-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 +0.91 m，负值=重叠）</div><img loading="lazy" src="img/jr-shikoku-8000-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-shikoku-8000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 两笔：car3.glb <code>e7a00c8</code>＋consist couple <code>0aaa3cf</code>，贴图＋接缝组）：car3 侧面贴图垂直翻回（新 car3.glb md5 <code>629b9d5aef547db1ee6292dbdb2f8c93</code>，255,424 B）＋逐车 couple（car1／car3 [0.05, 22.4]、car2 [0.05, 20.85]），修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cnote">⚠️ <b>披露（4 项，卡面写明）</b>：① car1／car3 几何均 22.35 m vs 实车 20.8 m（总长多 1.55 m；改长度须重建＋改 car_length_m＋重算 couple，须 MC 另定）。② logo 实测 0.55–0.74，未完全落进建成基线带 0.49–0.67（vendor 图自身比例所致，刚性翻转的极限；硬调 UV 会把窗带顶偏更多，已接受现状）。③ SIDE_R 专属司机端小方窗两面都没有（vendor 单张贴图两面共用，补它须拆分贴图并补画像素、触红线未做）。④ 底缘橙／品红条带机理已纠正：不是侧面 UV 越界，是三车共用 car1 的车底带贴图、其顶部 0–13 行印 car1 品红／橙门底色，修在 under 层（under-UV 重映射，8 字节），复验两侧＋站内 wrap 模式均为 0 px。</div>
+<div class="cev"><div class="cevlab">修后整列侧视（三车一条直线、两端鼻端朝外、接缝均匀、三车 logo 高度对齐、car3 底缘无色条）</div><img loading="lazy" src="img/jr-shikoku-8000-side.png" alt="修后整列侧视（三车一条直线、两端鼻端朝外、接缝均匀、三车 logo 高度对齐、car3 底缘无色条）"></div><div class="cev"><div class="cevlab">修后斜视角（整列一条直线、两端司机端朝外）</div><img loading="lazy" src="img/jr-shikoku-8000-oblique.png" alt="修后斜视角（整列一条直线、两端司机端朝外）"></div><div class="cev"><div class="cevlab">修后三维形态图</div><img loading="lazy" src="img/jr-shikoku-8000-form.png" alt="修后三维形态图"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（car3｜car2，0.13 m：car3 贯通端 logo＋小窗朝向正确、底缘无条带）</div><img loading="lazy" src="img/jr-shikoku-8000-joint_0.png" alt="修后接缝 J0 特写（car3｜car2，0.13 m：car3 贯通端 logo＋小窗朝向正确、底缘无条带）"></div><div class="cev"><div class="cevlab">修后接缝 J1 特写（car2｜car1，0.13 m）</div><img loading="lazy" src="img/jr-shikoku-8000-joint_1.png" alt="修后接缝 J1 特写（car2｜car1，0.13 m）"></div><div class="cev"><div class="cevlab">修后 car3 ＋Z 面（logo 回中下部、2-pane 小窗在 logo 上方、门窗在上部、底缘干净）</div><img loading="lazy" src="img/jr-shikoku-8000-car3-plusz.png" alt="修后 car3 ＋Z 面（logo 回中下部、2-pane 小窗在 logo 上方、门窗在上部、底缘干净）"></div><div class="cev"><div class="cevlab">修后 car3 −Z 面（同上，两面均已翻回）</div><img loading="lazy" src="img/jr-shikoku-8000-car3-minusz.png" alt="修后 car3 −Z 面（同上，两面均已翻回）"></div><div class="cev"><div class="cevlab">修后 car3 前脸（风挡正立、蓝带完整、车灯在位、两侧无白竖带）</div><img loading="lazy" src="img/jr-shikoku-8000-front.png" alt="修后 car3 前脸（风挡正立、蓝带完整、车灯在位、两侧无白竖带）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-13" data-num="13" data-slug="tf2-e3-2000-7car" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#13</span> <span class="orig">🟠 明显</span> <span class="slug">tf2-e3-2000-7car</span>
-  <span class="badge obvious">最差接缝 -0.60 m</span></div>
-  <div class="cmeta">编组：7 辆 · 端车 22.63 m／中间车 20.45 m · 各车实际跨度 22.63／20.45／20.45／20.45／20.45／20.45／22.63 m<br>各接缝间隙：J0: -0.60 m · J1: -0.42 m · J2: -0.42 m · J3: -0.42 m · J4: -0.42 m · J5: -0.60 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：7 辆 · 端车 22.63 m／中间车 20.45 m · 各车实际跨度 22.63／20.45／20.45／20.45／20.45／20.45／22.63 m<br>各接缝间隙：J0: -0.60 m · J1: -0.42 m · J2: -0.42 m · J3: -0.42 m · J4: -0.42 m · J5: -0.60 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>029f933</code>）</div>
   <div class="cnote">端车 22.63 m vs 中间车 20.45 m（差 2.18 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.49 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tf2-e3-2000-7car-diagram.png" alt="排布示意图"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋站内加载器模拟数字作证。</div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>029f933</code>，明显组）：couple 已写入，Node 真实加载器模拟 6 缝全 0.13 m；量化 GLB，Python 渲染器无实拍图，只出示意图。</div>
+<div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tf2-e3-2000-7car-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋Node 真实加载器模拟（6 缝全 0.13 m）作证。</div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-14" data-num="14" data-slug="tobu-100" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#14</span> <span class="orig">🟠 明显</span> <span class="slug">tobu-100</span>
-  <span class="badge obvious">最差接缝 -0.60 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 21.6 m／中间车 20.2 m · 各车实际跨度 21.60／20.20／20.20／20.20／20.20／21.60 m<br>各接缝间隙：J0: -0.60 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.80 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 21.6 m／中间车 20.2 m · 各车实际跨度 21.60／20.20／20.20／20.20／20.20／21.60 m<br>各接缝间隙：J0: -0.60 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.80 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>2ef9462</code>）</div>
   <div class="cnote">端车 21.6 m vs 中间车 20.2 m（差 1.40 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/tobu-100-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/tobu-100-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 -0.60 m，负值=重叠）</div><img loading="lazy" src="img/tobu-100-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">接缝 J4 特写（间隙 +0.80 m，负值=重叠）</div><img loading="lazy" src="img/tobu-100-joint_4.png" alt="接缝 J4 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tobu-100-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>2ef9462</code>，明显组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tobu-100-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tobu-100-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tobu-100-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tobu-100-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-15" data-num="15" data-slug="desneyrline-100" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#15</span> <span class="orig">🟠 明显</span> <span class="slug">desneyrline-100</span>
-  <span class="badge obvious">最差接缝 -0.57 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 15.05 m／中间车 13.7 m · 各车实际跨度 15.05／13.70／13.70／13.70／13.70／15.05 m<br>各接缝间隙：J0: -0.57 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.78 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 15.05 m／中间车 13.7 m · 各车实际跨度 15.05／13.70／13.70／13.70／13.70／15.05 m<br>各接缝间隙：J0: -0.57 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.78 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>2c47074</code>）</div>
   <div class="cnote">端车 15.05 m vs 中间车 13.7 m（差 1.35 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/desneyrline-100-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>2c47074</code>，明显组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/desneyrline-100-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/desneyrline-100-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/desneyrline-100-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/desneyrline-100-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-16" data-num="16" data-slug="jr-east-e751" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#16</span> <span class="orig">🟠 明显</span> <span class="slug">jr-east-e751</span>
-  <span class="badge obvious">最差接缝 -0.56 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 21.38 m／中间车 20.04 m · 各车实际跨度 21.38／20.04／20.04／21.38 m<br>各接缝间隙：J0: -0.56 m · J1: +0.10 m · J2: +0.77 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 21.38 m／中间车 20.04 m · 各车实际跨度 21.38／20.04／20.04／21.38 m<br>各接缝间隙：J0: -0.56 m · J1: +0.10 m · J2: +0.77 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>5ab56c4</code>）</div>
   <div class="cnote">端车 21.38 m vs 中间车 20.04 m（差 1.34 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.11 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-east-e751-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>5ab56c4</code>，明显组）：逐车 couple 已写入，修后 3 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-east-e751-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-east-e751-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-e751-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-east-e751-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-17" data-num="17" data-slug="tf2-e6-7car" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#17</span> <span class="orig">🟠 明显</span> <span class="slug">tf2-e6-7car</span>
-  <span class="badge obvious">最差接缝 -0.55 m</span></div>
-  <div class="cmeta">编组：7 辆 · 端车 22.94 m／中间车 20.26 m · 各车实际跨度 22.94／20.26／20.26／20.26／20.26／20.26／22.94 m<br>各接缝间隙：J0: -0.55 m · J1: -0.23 m · J2: -0.23 m · J3: -0.23 m · J4: -0.23 m · J5: -0.55 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：7 辆 · 端车 22.94 m／中间车 20.26 m · 各车实际跨度 22.94／20.26／20.26／20.26／20.26／20.26／22.94 m<br>各接缝间隙：J0: -0.55 m · J1: -0.23 m · J2: -0.23 m · J3: -0.23 m · J4: -0.23 m · J5: -0.55 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>f349a5e</code>）</div>
   <div class="cnote">端车 22.94 m vs 中间车 20.26 m（差 2.68 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.79 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tf2-e6-7car-diagram.png" alt="排布示意图"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋站内加载器模拟数字作证。</div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>f349a5e</code>，明显组）：couple 已写入，Node 真实加载器模拟 6 缝全 0.13 m；量化 GLB，Python 渲染器无实拍图，只出示意图。</div>
+<div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tf2-e6-7car-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋Node 真实加载器模拟（6 缝全 0.13 m）作证。</div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-18" data-num="18" data-slug="osakamono-3000" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#18</span> <span class="orig">🟠 明显</span> <span class="slug">osakamono-3000</span>
-  <span class="badge obvious">最差接缝 -0.54 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 15.76 m／中间车 14.48 m · 各车实际跨度 15.76／14.48／14.48／15.76 m<br>各接缝间隙：J0: -0.54 m · J1: +0.10 m · J2: +0.74 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 15.76 m／中间车 14.48 m · 各车实际跨度 15.76／14.48／14.48／15.76 m<br>各接缝间隙：J0: -0.54 m · J1: +0.10 m · J2: +0.74 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>b968d05</code>）</div>
   <div class="cnote">端车 15.76 m vs 中间车 14.48 m（差 1.28 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/osakamono-3000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>b968d05</code>，明显组）：逐车 couple 已写入，修后 4 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/osakamono-3000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/osakamono-3000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/osakamono-3000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/osakamono-3000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-19" data-num="19" data-slug="jr-tokai-371" data-orig="🟠 明显" data-grade="obvious">
   <div class="chead"><span class="num">#19</span> <span class="orig">🟠 明显</span> <span class="slug">jr-tokai-371</span>
-  <span class="badge obvious">最差接缝 -0.52 m</span></div>
-  <div class="cmeta">编组：7 辆 · 端车 21.25 m／中间车 19.75 m · 各车实际跨度 21.25／19.75／19.75／19.75／19.75／19.75／21.25 m<br>各接缝间隙：J0: -0.52 m · J1: +0.23 m · J2: +0.10 m · J3: +0.23 m · J4: +0.36 m · J5: +0.98 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：7 辆 · 端车 21.25 m／中间车 19.75 m · 各车实际跨度 21.25／19.75／19.75／19.75／19.75／19.75／21.25 m<br>各接缝间隙：J0: -0.52 m · J1: +0.23 m · J2: +0.10 m · J3: +0.23 m · J4: +0.36 m · J5: +0.98 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>0653b1d</code>）</div>
   <div class="cnote">端车 21.25 m vs 中间车 19.75 m（差 1.50 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.36 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-tokai-371-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>0653b1d</code>，明显组）：逐车 couple 已写入，修后 6 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-tokai-371-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-tokai-371-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-tokai-371-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-tokai-371-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-20" data-num="20" data-slug="jr-kyusyu-kiha72" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#20</span> <span class="orig">🟡 可见</span> <span class="slug">jr-kyusyu-kiha72</span>
-  <span class="badge visible">最差接缝 +0.69 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 22.48 m／中间车 21.3 m · 各车实际跨度 22.48／21.30／22.48 m<br>各接缝间隙：J0: +0.14 m · J1: +0.69 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 22.48 m／中间车 21.3 m · 各车实际跨度 22.48／21.30／22.48 m<br>各接缝间隙：J0: +0.14 m · J1: +0.69 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>c48605b</code>）</div>
   <div class="cnote">端车 22.48 m vs 中间车 21.3 m（差 1.18 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。 端车几何长≠标称长（car1 s=1.054），路线①后仍会留 0.2–0.7 m 残差，须再按实际跨度调 couple。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.73 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-kiha72-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>c48605b</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-kyusyu-kiha72-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-kyusyu-kiha72-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-kiha72-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-kyusyu-kiha72-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-21" data-num="21" data-slug="jr-kyusyu-787" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#21</span> <span class="orig">🟡 可见</span> <span class="slug">jr-kyusyu-787</span>
-  <span class="badge visible">最差接缝 +0.66 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 21.62 m／中间车 20.5 m · 各车实际跨度 21.62／20.50／21.62 m<br>各接缝间隙：J0: +0.14 m · J1: +0.66 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge pending">⏳ 本次未修</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 21.62 m／中间车 20.5 m · 各车实际跨度 21.62／20.50／21.62 m<br>各接缝间隙：J0: +0.14 m · J1: +0.66 m（设计 0.13 m；正=空隙，负=重叠）<br>状态：⏳ 本次未修——编组纠正待 MC 定夺，本次未改 couple。</div>
   <div class="cnote">端车 21.62 m vs 中间车 20.5 m（差 1.12 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。 端车几何长≠标称长（car1 s=1.053），路线①后仍会留 0.2–0.7 m 残差，须再按实际跨度调 couple。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.70 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-kyusyu-787-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-kyusyu-787-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 +0.66 m，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-787-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-787-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">⏳ <b>本次未修：编组纠正待 MC 定夺，本次未改 couple。</b>诊断：4 辆 BM 编成前三辆 [クロハ786][モハ787][モハ786]（受电弓车在第 3 位是决定性证据），缺 4 号车クハ787、只有一头司机室；补车文件应写 [car1,car3,car2,car4]（尾部追加会重蹈 3000 的覆辙）。クハ787 图纸是否在库内待核实（下载审批曾超时未批）。解算组给这辆算过的 couple 值已因编组错误作废、没有推上。另：三辆侧面 “TSUBAME” 全印成 “TUBAME”（kit 原文错字，仅备注，修要改贴图文字、须 MC 定）。</div>
+<div class="cev"><div class="cevlab">整列侧视（现状，本次未修）</div><img loading="lazy" src="img/jr-kyusyu-787-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角（现状，本次未修）</div><img loading="lazy" src="img/jr-kyusyu-787-oblique.png" alt="斜视角（现状，本次未修）"></div><div class="cev"><div class="cevlab">接缝 J1 特写（现状，未修：间隙 +0.66 m，负值=重叠）</div><img loading="lazy" src="img/jr-kyusyu-787-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（现状，未修）</div><img loading="lazy" src="img/jr-kyusyu-787-diagram.png" alt="排布示意图"></div>
+
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-22" data-num="22" data-slug="jr-east-e261" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#22</span> <span class="orig">🟡 可见</span> <span class="slug">jr-east-e261</span>
-  <span class="badge visible">最差接缝 +0.51 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 21.45 m／中间车 20.64 m · 各车实际跨度 21.45／20.64／21.45 m<br>各接缝间隙：J0: +0.12 m · J1: +0.51 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge pending">⏳ 本次未修</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 21.45 m／中间车 20.64 m · 各车实际跨度 21.45／20.64／21.45 m<br>各接缝间隙：J0: +0.12 m · J1: +0.51 m（设计 0.13 m；正=空隙，负=重叠）<br>状态：⏳ 本次未修——编组纠正待 MC 定夺，本次未改 couple。</div>
   <div class="cnote">端车 21.45 m vs 中间车 20.64 m（差 0.81 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。 端车几何长≠标称长（car1 s=1.038），路线①后仍会留 0.2–0.7 m 残差，须再按实际跨度调 couple。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.53 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/jr-east-e261-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/jr-east-e261-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J1 特写（间隙 +0.51 m，负值=重叠）</div><img loading="lazy" src="img/jr-east-e261-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-east-e261-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">⏳ <b>本次未修：编组纠正待 MC 定夺，本次未改 couple。</b>诊断：3 辆子集 [1号车 クロE260][6号车 モロE260-0][7号车 モロE261-200]（car2 有单臂弓＝7 号车、car3 无弓且除车顶外与 car2 逐字节相同＝6 号车），缺 2／3／4／5／8 号车，关键缺 8 号车 クロE261；最小修复只补 8 号车成 [1,6,7,8]，文件写 [car1,car2,car3,car4]。8 号车来源待 MC 定（镜像 1 号车改制 vs 等专用图）。解算组算过的 couple 值已因编组错误作废、没有推上。</div>
+<div class="cev"><div class="cevlab">整列侧视（现状，本次未修）</div><img loading="lazy" src="img/jr-east-e261-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角（现状，本次未修）</div><img loading="lazy" src="img/jr-east-e261-oblique.png" alt="斜视角（现状，本次未修）"></div><div class="cev"><div class="cevlab">接缝 J1 特写（现状，未修：间隙 +0.51 m，负值=重叠）</div><img loading="lazy" src="img/jr-east-e261-joint_1.png" alt="接缝 J1 特写"></div><div class="cev"><div class="cevlab">排布示意图（现状，未修）</div><img loading="lazy" src="img/jr-east-e261-diagram.png" alt="排布示意图"></div>
+
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-23" data-num="23" data-slug="tobu-200" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#23</span> <span class="orig">🟡 可见</span> <span class="slug">tobu-200</span>
-  <span class="badge visible">最差接缝 -0.50 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 20.51 m／中间车 19.31 m · 各车实际跨度 20.51／19.31／19.31／19.31／19.31／20.51 m<br>各接缝间隙：J0: -0.50 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.70 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 20.51 m／中间车 19.31 m · 各车实际跨度 20.51／19.31／19.31／19.31／19.31／20.51 m<br>各接缝间隙：J0: -0.50 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.70 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>1d9703f</code>）</div>
   <div class="cnote">端车 20.51 m vs 中间车 19.31 m（差 1.20 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tobu-200-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>1d9703f</code>，可见组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tobu-200-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tobu-200-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tobu-200-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tobu-200-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-24" data-num="24" data-slug="sotetsu-12000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#24</span> <span class="orig">🟡 可见</span> <span class="slug">sotetsu-12000</span>
-  <span class="badge visible">最差接缝 +0.47 m</span></div>
-  <div class="cmeta">编组：10 辆 · 端车 20.0 m／中间车 19.35 m · 各车实际跨度 20.00／19.35／19.35／19.35／19.35／19.35／19.35／19.35／19.35／20.00 m<br>各接缝间隙：J0: +0.47 m · J1: +0.13 m · J2: +0.13 m · J3: +0.13 m · J4: +0.13 m · J5: +0.13 m · J6: +0.13 m · J7: +0.13 m · J8: -0.24 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：10 辆 · 端车 20.0 m／中间车 19.35 m · 各车实际跨度 20.00／19.35／19.35／19.35／19.35／19.35／19.35／19.35／19.35／20.00 m<br>各接缝间隙：J0: +0.47 m · J1: +0.13 m · J2: +0.13 m · J3: +0.13 m · J4: +0.13 m · J5: +0.13 m · J6: +0.13 m · J7: +0.13 m · J8: -0.24 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>5fba2be</code>）</div>
   <div class="cnote">端车 20.0 m vs 中间车 19.35 m（差 0.65 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.13 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">整列侧视（站内加载器排布原样）</div><img loading="lazy" src="img/sotetsu-12000-side.png" alt="整列侧视"></div><div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="img/sotetsu-12000-oblique.png" alt="斜视角"></div><div class="cev"><div class="cevlab">接缝 J0 特写（间隙 +0.47 m，负值=重叠）</div><img loading="lazy" src="img/sotetsu-12000-joint_0.png" alt="接缝 J0 特写"></div><div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/sotetsu-12000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>5fba2be</code>，可见组）：逐车 couple 已写入，修后 9 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/sotetsu-12000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/sotetsu-12000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/sotetsu-12000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/sotetsu-12000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-25" data-num="25" data-slug="tf2-ae-8car" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#25</span> <span class="orig">🟡 可见</span> <span class="slug">tf2-ae-8car</span>
-  <span class="badge visible">最差接缝 -0.42 m</span></div>
-  <div class="cmeta">编组：8 辆 · 端车 19.85 m／中间车 19.45 m · 各车实际跨度 19.85／19.45／19.45／19.45／19.45／19.45／19.45／19.85 m<br>各接缝间隙：J0: -0.42 m · J1: -0.42 m · J2: -0.42 m · J3: -0.42 m · J4: -0.42 m · J5: -0.42 m · J6: -0.42 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge nofix">✅ 不修（MC 定）</span></div>
+  <div class="cmeta">编组：8 辆 · 端车 19.85 m／中间车 19.45 m · 各车实际跨度 19.85／19.45／19.45／19.45／19.45／19.45／19.45／19.85 m<br>各接缝间隙：J0: -0.42 m · J1: -0.42 m · J2: -0.42 m · J3: -0.42 m · J4: -0.42 m · J5: -0.42 m · J6: -0.42 m（设计 0.13 m；正=空隙，负=重叠）<br>状态：✅ 不修（MC 2026-12-01 20:59 verdict），本次未改。</div>
   <div class="cnote">端车 19.85 m vs 中间车 19.45 m（差 0.40 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝仍 -0.42 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tf2-ae-8car-diagram.png" alt="排布示意图"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋站内加载器模拟数字作证。</div>
+  <div class="cnote">修前参考（路线①预测，已作废）：最差接缝仍 -0.42 m（残差，须再调 couple）</div>
+<div class="cev"><div class="cevlab">排布示意图（现状，未修）</div><img loading="lazy" src="img/tf2-ae-8car-diagram.png" alt="排布示意图"></div><div class="warnline">tf2 车为量化／meshopt GLB，Python 渲染器无法加载，故无实拍图；以排布示意图＋站内加载器模拟数字作证。</div>
+
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-26" data-num="26" data-slug="kintetsu-21020" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#26</span> <span class="orig">🟡 可见</span> <span class="slug">kintetsu-21020</span>
-  <span class="badge visible">最差接缝 +0.40 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 21.1 m／中间车 20.5 m · 各车实际跨度 21.10／20.50／20.50／20.50／20.50／21.10 m<br>各接缝间隙：J0: -0.20 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.40 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 21.1 m／中间车 20.5 m · 各车实际跨度 21.10／20.50／20.50／20.50／20.50／21.10 m<br>各接缝间隙：J0: -0.20 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.40 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>9e97996</code>）</div>
   <div class="cnote">端车 21.1 m vs 中间车 20.5 m（差 0.60 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/kintetsu-21020-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>9e97996</code>，可见组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/kintetsu-21020-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/kintetsu-21020-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/kintetsu-21020-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/kintetsu-21020-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-27" data-num="27" data-slug="kintetsu-22000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#27</span> <span class="orig">🟡 可见</span> <span class="slug">kintetsu-22000</span>
-  <span class="badge visible">最差接缝 +0.40 m</span></div>
-  <div class="cmeta">编组：4 辆 · 端车 21.11 m／中间车 20.49 m · 各车实际跨度 21.11／20.49／20.49／21.11 m<br>各接缝间隙：J0: -0.20 m · J1: +0.09 m · J2: +0.40 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：4 辆 · 端车 21.11 m／中间车 20.49 m · 各车实际跨度 21.11／20.49／20.49／21.11 m<br>各接缝间隙：J0: -0.20 m · J1: +0.09 m · J2: +0.40 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>4ebc949</code>）</div>
   <div class="cnote">端车 21.11 m vs 中间车 20.49 m（差 0.62 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.11 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/kintetsu-22000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>4ebc949</code>，可见组）：逐车 couple 已写入，修后 3 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/kintetsu-22000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/kintetsu-22000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/kintetsu-22000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/kintetsu-22000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-28" data-num="28" data-slug="nisitetu-3000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#28</span> <span class="orig">🟡 可见</span> <span class="slug">nisitetu-3000</span>
-  <span class="badge visible">最差接缝 +0.39 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 21.25 m／中间车 20.68 m · 各车实际跨度 21.25／20.68／21.25 m<br>各接缝间隙：J0: -0.18 m · J1: +0.39 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 21.25 m／中间车 20.68 m · 各车实际跨度 21.25／20.68／21.25 m<br>各接缝间隙：J0: -0.18 m · J1: +0.39 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>14b2c09</code>）</div>
   <div class="cnote">端车 21.25 m vs 中间车 20.68 m（差 0.57 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/nisitetu-3000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>14b2c09</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/nisitetu-3000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/nisitetu-3000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/nisitetu-3000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/nisitetu-3000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-29" data-num="29" data-slug="tukubaexp-tx2000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#29</span> <span class="orig">🟡 可见</span> <span class="slug">tukubaexp-tx2000</span>
-  <span class="badge visible">最差接缝 -0.39 m</span></div>
-  <div class="cmeta">编组：6 辆 · 端车 20.8 m／中间车 20.0 m · 各车实际跨度 20.80／20.00／20.00／20.00／20.00／20.80 m<br>各接缝间隙：J0: -0.39 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.24 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：6 辆 · 端车 20.8 m／中间车 20.0 m · 各车实际跨度 20.80／20.00／20.00／20.00／20.00／20.80 m<br>各接缝间隙：J0: -0.39 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.24 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>60f7bb2</code>）</div>
   <div class="cnote">端车 20.8 m vs 中间车 20.0 m（差 0.80 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tukubaexp-tx2000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>60f7bb2</code>，可见组）：逐车 couple 已写入，修后 5 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tukubaexp-tx2000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tukubaexp-tx2000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tukubaexp-tx2000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tukubaexp-tx2000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-30" data-num="30" data-slug="jr-east-251" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#30</span> <span class="orig">🟡 可见</span> <span class="slug">jr-east-251</span>
-  <span class="badge visible">最差接缝 +0.38 m</span></div>
-  <div class="cmeta">编组：5 辆 · 端车 20.5 m／中间车 20.0 m · 各车实际跨度 20.50／20.00／20.00／20.00／20.50 m<br>各接缝间隙：J0: -0.12 m · J1: +0.13 m · J2: +0.13 m · J3: +0.38 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：5 辆 · 端车 20.5 m／中间车 20.0 m · 各车实际跨度 20.50／20.00／20.00／20.00／20.50 m<br>各接缝间隙：J0: -0.12 m · J1: +0.13 m · J2: +0.13 m · J3: +0.38 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>4f3b3ba</code>）</div>
   <div class="cnote">端车 20.5 m vs 中间车 20.0 m（差 0.50 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.13 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-east-251-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>4f3b3ba</code>，可见组）：逐车 couple 已写入，修后 4 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-east-251-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-east-251-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-251-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-east-251-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-31" data-num="31" data-slug="tokyu-2020" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#31</span> <span class="orig">🟡 可见</span> <span class="slug">tokyu-2020</span>
-  <span class="badge visible">最差接缝 +0.37 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.47 m<br>各接缝间隙：J0: +0.11 m · J1: +0.37 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.47 m<br>各接缝间隙：J0: +0.11 m · J1: +0.37 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>cefabaa</code>）</div>
   <div class="cnote">端车 20.47 m vs 中间车 20.0 m（差 0.47 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。 端车几何长≠标称长（car1 s=1.022），路线①后仍会留 0.2–0.7 m 残差，须再按实际跨度调 couple。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.34 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tokyu-2020-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>cefabaa</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tokyu-2020-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tokyu-2020-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tokyu-2020-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tokyu-2020-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-32" data-num="32" data-slug="tokyu-6020" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#32</span> <span class="orig">🟡 可见</span> <span class="slug">tokyu-6020</span>
-  <span class="badge visible">最差接缝 +0.37 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.47 m<br>各接缝间隙：J0: +0.11 m · J1: +0.37 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.47 m<br>各接缝间隙：J0: +0.11 m · J1: +0.37 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>ddcc7be</code>）</div>
   <div class="cnote">端车 20.47 m vs 中间车 20.0 m（差 0.47 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。 端车几何长≠标称长（car1 s=1.022），路线①后仍会留 0.2–0.7 m 残差，须再按实际跨度调 couple。</div>
-  <div class="cnote">路线①预测：最差接缝仍 +0.34 m（残差，须再调 couple）</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tokyu-6020-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>ddcc7be</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tokyu-6020-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tokyu-6020-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tokyu-6020-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tokyu-6020-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-33" data-num="33" data-slug="sangi-5000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#33</span> <span class="orig">🟡 可见</span> <span class="slug">sangi-5000</span>
-  <span class="badge visible">最差接缝 +0.36 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.65 m／中间车 20.14 m · 各车实际跨度 20.65／20.14／20.65 m<br>各接缝间隙：J0: -0.15 m · J1: +0.36 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.65 m／中间车 20.14 m · 各车实际跨度 20.65／20.14／20.65 m<br>各接缝间隙：J0: -0.15 m · J1: +0.36 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>b3d86c0</code>）</div>
   <div class="cnote">端车 20.65 m vs 中间车 20.14 m（差 0.51 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/sangi-5000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>b3d86c0</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/sangi-5000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/sangi-5000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/sangi-5000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/sangi-5000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-34" data-num="34" data-slug="tokyu-3020" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#34</span> <span class="orig">🟡 可见</span> <span class="slug">tokyu-3020</span>
-  <span class="badge visible">最差接缝 +0.36 m</span></div>
-  <div class="cmeta">编组：8 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.00／20.00／20.00／20.00／20.00／20.47 m<br>各接缝间隙：J0: -0.14 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.10 m · J5: +0.10 m · J6: +0.36 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：8 辆 · 端车 20.47 m／中间车 20.0 m · 各车实际跨度 20.47／20.00／20.00／20.00／20.00／20.00／20.00／20.47 m<br>各接缝间隙：J0: -0.14 m · J1: +0.10 m · J2: +0.10 m · J3: +0.10 m · J4: +0.10 m · J5: +0.10 m · J6: +0.36 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>da4f550</code>）</div>
   <div class="cnote">端车 20.47 m vs 中间车 20.0 m（差 0.47 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.11 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/tokyu-3020-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>da4f550</code>，可见组）：逐车 couple 已写入，修后 7 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/tokyu-3020-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/tokyu-3020-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/tokyu-3020-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/tokyu-3020-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-35" data-num="35" data-slug="hukuokasub-2000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#35</span> <span class="orig">🟡 可见</span> <span class="slug">hukuokasub-2000</span>
-  <span class="badge visible">最差接缝 +0.35 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.0 m／中间车 19.5 m · 各车实际跨度 20.00／19.50／20.00 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.0 m／中间车 19.5 m · 各车实际跨度 20.00／19.50／20.00 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>f655a84</code>）</div>
   <div class="cnote">端车 20.0 m vs 中间车 19.5 m（差 0.50 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/hukuokasub-2000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>f655a84</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/hukuokasub-2000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/hukuokasub-2000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/hukuokasub-2000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/hukuokasub-2000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-36" data-num="36" data-slug="jr-east-255" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#36</span> <span class="orig">🟡 可见</span> <span class="slug">jr-east-255</span>
-  <span class="badge visible">最差接缝 +0.35 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 21.0 m／中间车 20.5 m · 各车实际跨度 21.00／20.50／21.00 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 21.0 m／中间车 20.5 m · 各车实际跨度 21.00／20.50／21.00 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>cf9094f</code>）</div>
   <div class="cnote">端车 21.0 m vs 中间车 20.5 m（差 0.50 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-east-255-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>cf9094f</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-east-255-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-east-255-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-east-255-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-east-255-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-37" data-num="37" data-slug="jr-shikoku-2000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#37</span> <span class="orig">🟡 可见</span> <span class="slug">jr-shikoku-2000</span>
-  <span class="badge visible">最差接缝 +0.35 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.8 m／中间车 20.3 m · 各车实际跨度 20.80／20.30／20.80 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.8 m／中间车 20.3 m · 各车实际跨度 20.80／20.30／20.80 m<br>各接缝间隙：J0: -0.15 m · J1: +0.35 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>172017e</code>）</div>
   <div class="cnote">端车 20.8 m vs 中间车 20.3 m（差 0.50 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-shikoku-2000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>172017e</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-shikoku-2000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-shikoku-2000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-shikoku-2000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-shikoku-2000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-38" data-num="38" data-slug="jr-west-271" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#38</span> <span class="orig">🟡 可见</span> <span class="slug">jr-west-271</span>
-  <span class="badge visible">最差接缝 -0.32 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 20.85 m／中间车 20.0 m · 各车实际跨度 20.85／20.00／20.85 m<br>各接缝间隙：J0: -0.32 m · J1: +0.53 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 20.85 m／中间车 20.0 m · 各车实际跨度 20.85／20.00／20.85 m<br>各接缝间隙：J0: -0.32 m · J1: +0.53 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>6511a64</code>）</div>
   <div class="cnote">端车 20.85 m vs 中间车 20.0 m（差 0.85 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → +0.10 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/jr-west-271-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>6511a64</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/jr-west-271-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/jr-west-271-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/jr-west-271-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/jr-west-271-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-39" data-num="39" data-slug="yokohamasub-10000" data-orig="🟡 可见" data-grade="visible">
   <div class="chead"><span class="num">#39</span> <span class="orig">🟡 可见</span> <span class="slug">yokohamasub-10000</span>
-  <span class="badge visible">最差接缝 -0.32 m</span></div>
-  <div class="cmeta">编组：3 辆 · 端车 15.6 m／中间车 15.0 m · 各车实际跨度 15.60／15.00／15.60 m<br>各接缝间隙：J0: -0.32 m · J1: +0.07 m（设计 0.13 m；正=空隙，负=重叠）</div>
+  <span class="badge fixed">✅ 已修 · 各缝 0.13 m</span></div>
+  <div class="cmeta">编组：3 辆 · 端车 15.6 m／中间车 15.0 m · 各车实际跨度 15.60／15.00／15.60 m<br>各接缝间隙：J0: -0.32 m · J1: +0.07 m（设计 0.13 m；正=空隙，负=重叠）<br>✅ 修后：各接缝 0.13 m（提交 <code>3c213cf</code>）</div>
   <div class="cnote">端车 15.6 m vs 中间车 15.0 m（差 0.60 m）；加载器 couple 公式对端原点车多算了中心偏移，每处接缝错 (L<sub>前</sub>−L<sub>后</sub>)/2。</div>
-  <div class="cnote">路线①预测：最差接缝 → -0.02 m ✅ 修好</div>
-  <div class="cev"><div class="cevlab">排布示意图（蓝=车体，红=接缝间隙，负值=重叠）</div><img loading="lazy" src="img/yokohamasub-10000-diagram.png" alt="排布示意图"></div>
+  <div class="cnote">✅ 已修（models-pipeline 提交 <code>3c213cf</code>，可见组）：逐车 couple 已写入，修后 2 缝实测 0.13 m；下图全部为修后渲染。</div>
+<div class="cev"><div class="cevlab">修后整列侧视</div><img loading="lazy" src="img/yokohamasub-10000-side.png" alt="修后整列侧视"></div><div class="cev"><div class="cevlab">修后斜视角</div><img loading="lazy" src="img/yokohamasub-10000-oblique.png" alt="修后斜视角"></div><div class="cev"><div class="cevlab">修后接缝 J0 特写（间隙 0.13 m）</div><img loading="lazy" src="img/yokohamasub-10000-joint_0.png" alt="修后接缝 J0 特写（间隙 0.13 m）"></div><div class="cev"><div class="cevlab">修后排布示意图（各缝 0.13 m）</div><img loading="lazy" src="img/yokohamasub-10000-diagram.png" alt="修后排布示意图（各缝 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-40" data-num="40" data-slug="minor-group" data-orig="分组" data-grade="group">
   <div class="chead"><span class="num">#40</span> <span class="orig">分组</span> <span class="slug">轻微接缝组（29 个编组，最差 0.20–0.35 m）</span>
-  <span class="badge group">分组卡</span></div>
-  <div class="cmeta">29 个编组的最差接缝在 0.20–0.35 m（或重叠 0.10–0.20 m），肉眼几乎看不出，站内表现接近正常。</div>
+  <span class="badge nofix">✅ 不修（MC 定）</span></div>
+  <div class="cmeta">29 个编组的最差接缝在 0.20–0.35 m（或重叠 0.10–0.20 m），肉眼几乎看不出，站内表现接近正常。<br>✅ 不修（MC 2026-12-01 20:59 verdict），本次未改。</div>
   <div class="cnote">清单（按最差接缝从大到小）：jr-hokkaido-733（+0.31）、tukubaexpress-tx1000（+0.30）、jr-hokkaido-kiha261-1000（+0.29）、jr-hokkaido-kiha261-5000-hamanasu（+0.29）、jr-hokkaido-kiha261-5000-lavender（+0.29）、kintetsu-22600（+0.28）、sapporosub-5000（+0.28）、fujikyu-6000（+0.24）、jr-kyusyu-kiha183-asoboy（+0.24）、toyokousoku-2000（+0.24）、sapporosub-8000（+0.24）、nagasakidenki-3000（+0.23）、om21000（+0.23）、om22000（+0.23）、odakyu-30000（+0.23）、keio-5000（+0.23）、astram-7000（+0.21）、keihan-7200（+0.20）、keihan-9000（+0.20）、kintetsu-26000（+0.20）、osakametro-70（+0.20）、toyohasi-t1000（+0.20）、keihan-8000（+0.20）、sotetsu-21000（-0.15）、jr-west-289（-0.14）、sapporosiden-a1200（-0.14）、tokyometro-10000（-0.13）、hukuokasub-4000（-0.11）、tf2-nankai-8300-4car（-0.11）。各编组的排布示意图与模拟数字已随本页图片一并推送（img/&lt;slug&gt;-diagram.png），本卡只放 om21000 的抽样图。路线①可把其中大部分直接修好（实测 29 个里 24 个→正常），残差见各编组备注。</div>
-  <div class="cev"><div class="cevlab">抽样：om21000 整列侧视（最差接缝 0.23 m）</div><img loading="lazy" src="img/om21000-side.png" alt="om21000 整列侧视"></div><div class="cev"><div class="cevlab">抽样：om21000 斜视角</div><img loading="lazy" src="img/om21000-oblique.png" alt="om21000 斜视角"></div><div class="cev"><div class="cevlab">抽样：om21000 接缝 J8 特写（间隙 +0.23 m）</div><img loading="lazy" src="img/om21000-joint_8.png" alt="om21000 接缝 J8 特写"></div><div class="cev"><div class="cevlab">抽样：om21000 排布示意图</div><img loading="lazy" src="img/om21000-diagram.png" alt="om21000 排布示意图"></div>
+<div class="cev"><div class="cevlab">抽样现状（未修）：om21000 整列侧视（最差接缝 0.23 m）</div><img loading="lazy" src="img/om21000-side.png" alt="om21000 整列侧视"></div><div class="cev"><div class="cevlab">抽样现状（未修）：om21000 斜视角</div><img loading="lazy" src="img/om21000-oblique.png" alt="om21000 斜视角"></div><div class="cev"><div class="cevlab">抽样现状（未修）：om21000 接缝 J8 特写（间隙 +0.23 m）</div><img loading="lazy" src="img/om21000-joint_8.png" alt="om21000 接缝 J8 特写"></div><div class="cev"><div class="cevlab">抽样现状（未修）：om21000 排布示意图</div><img loading="lazy" src="img/om21000-diagram.png" alt="om21000 排布示意图"></div>
+
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-41" data-num="41" data-slug="nan-group" data-orig="分组" data-grade="group">
-  <div class="chead"><span class="num">#41</span> <span class="orig">分组</span> <span class="slug">车长数组 NaN 组（22 个多辆编组整列不可见）</span>
-  <span class="badge group">分组卡</span></div>
-  <div class="cmeta">22 个多辆编组：fujikyu-1000-tozan、hankyu-7000、hansin-8000、keihan-3000、keio-7000、kintetsu-1420、kintetsu-1430、kintetsu-16010、kintetsu-16400、kintetsu-16600、kintetsu-6200、kitakyumono-1000、nagoyasub-6050、nankai-8000、nisitetu-6050、odakyu-70000、osakyu-70000、seibu-8500、tamamono-1000、tamamono-1102、tokyo-monorail-2000-series、wakayama-2270</div>
+  <div class="chead"><span class="num">#41</span> <span class="orig">分组</span> <span class="slug">车长数组 NaN 组（30 个编组已修）</span>
+  <span class="badge fixed">✅ 已修</span></div>
+  <div class="cmeta">30 个编组（22 多车＋8 单车）的列表型 <code>car_length_m</code> 已改单值（＋<code>middle_car_length_m</code>）；8 个单车 1 元列表顺手规范为单值。<br>✅ 修后：真实 GLTFLoader 模拟 35/35 编组 load_ok、无 NaN；全库复核列表型 <code>car_length_m</code>／<code>middle_car_length_m</code>／<code>file</code> 字段残留 0 个。</div>
   <div class="cnote">根因：consist.json 里 <code>car_length_m</code> 写成了数组（如 [20.5, 20.8]），加载器 <code>lenOf()</code> 直接拿数组做除法，scale/couple 全变 NaN，整列在站内不显示（不是接缝问题，是整列消失）。修法（数据）：把数组拆成标量 <code>car_length_m</code>＋<code>middle_car_length_m</code>（各辆长度以 GLB 实际跨度为准，模拟已测出）。另有 8 个单辆编组也是数组写法，但只有 1 个元素，JS 会自动转数字，不受影响（它们另见“缺 model”组）：kobesub-5000、kumamotosi-1090、kumamotosi-1200、nagara-300、nagasakidenki-200、nagasakidenki-370、nagasakidenki-500、nagoyasub-n1000。</div>
-  
+  <div class="cnote">✅ <b>已修（数据组 39 笔提交中的 30 笔，9ec3576→24fb131）</b>，逐编组提交：fujikyu-1000-tozan <code>d67f89a</code>、hankyu-7000 <code>2be5e96</code>、hansin-8000 <code>341d594</code>、keihan-3000 <code>b65dc34</code>、keio-7000 <code>91a4ec9</code>、kintetsu-1420 <code>a7a210b</code>、kintetsu-1430 <code>6c442e3</code>、kintetsu-16010 <code>f3bef91</code>、kintetsu-16400 <code>f21bde9</code>、kintetsu-16600 <code>ba6d4ef</code>、kintetsu-6200 <code>6535683</code>、kitakyumono-1000 <code>6939751</code>、kobesub-5000 <code>99282cf</code>、kumamotosi-1090 <code>5206a66</code>、kumamotosi-1200 <code>470321e</code>、nagara-300 <code>99ccc3a</code>、nagasakidenki-200 <code>b7ec27b</code>、nagasakidenki-370 <code>3eacd90</code>、nagasakidenki-500 <code>782941d</code>、nagoyasub-6050 <code>dce2e36</code>、nagoyasub-n1000 <code>0abf90b</code>、nankai-8000 <code>4c3ab89</code>、nisitetu-6050 <code>6d787f3</code>、odakyu-70000 <code>cf296c9</code>、osakyu-70000 <code>0ec3be2</code>、seibu-8500 <code>41b78e1</code>、tamamono-1000 <code>6881ea3</code>、tamamono-1102 <code>9366112</code>、tokyo-monorail-2000-series <code>8e1f6fd</code>、wakayama-2270 <code>1a911c6</code>。</div>
+  <div class="cnote">其中 8 个编组的接缝由第二波 couple 另修（hansin-8000 <code>d644011</code>、keihan-3000 <code>abd5c56</code>、kintetsu-16400 <code>d1ef1a8</code>、kintetsu-16600 <code>cc66dfd</code>、kitakyumono-1000 <code>91beaad</code>、tamamono-1000 <code>20b6e82</code>、tamamono-1102 <code>1a73515</code>、tokyo-monorail-2000-series <code>40f4a03</code>），本卡只管数据修复；抽样图为数据修复＋第二波 couple 后的最终状态（各缝 0.13 m）。⚠️ <b>kitakyumono-1000 car2 拉伸 +7.4%</b>（几何 14.72 m vs 名义 15.81 m，s=1.072；接缝已修到 0.13 m，车体本身仍拉伸显示，窗／门／转向架间距均被拉长约 7%）。真解法 (a) 加载器逐车端长或 (b) 重建 car2 GLB，须 MC 定。⚠️ <b>小拉伸 ±1.0–1.6%</b>（数据组取两端较大值所致，couple 已精确补偿、接缝不受影响，目视难辨）：hansin-8000 car2 +1.0%、keihan-3000 car3 +1.0%、16400 car2 −1.6%、16600 car2 +1.3%。另：16400 左车侧面印有“KINTETSU 22000”字样（既有贴图复用，范围外未动）。</div>
+<div class="cev"><div class="cevlab">抽样：kitakyumono-1000 最终状态整列侧视（数据修复后可加载；接缝由第二波 couple 修至 0.13 m）</div><img loading="lazy" src="img/kitakyumono-1000-side.png" alt="抽样：kitakyumono-1000 最终状态整列侧视（数据修复后可加载；接缝由第二波 couple 修至 0.13 m）"></div><div class="cev"><div class="cevlab">抽样：hansin-8000 最终状态整列侧视（数据修复后可加载；接缝由第二波 couple 修至 0.13 m）</div><img loading="lazy" src="img/hansin-8000-side.png" alt="抽样：hansin-8000 最终状态整列侧视（数据修复后可加载；接缝由第二波 couple 修至 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-42" data-num="42" data-slug="missing-model-group" data-orig="分组" data-grade="group">
-  <div class="chead"><span class="num">#42</span> <span class="orig">分组</span> <span class="slug">缺 model 字段组（22 个编组整列不可见）</span>
-  <span class="badge group">分组卡</span></div>
-  <div class="cmeta">20 个编组用了 <code>file</code> 字段：fujikyu-1000-tozan、hankyu-7000、hansin-8000、keihan-3000、keio-7000、kintetsu-1430、kintetsu-16010、kintetsu-16400、kintetsu-16600、kobesub-5000、kumamotosi-1090、kumamotosi-1200、nagara-300、nagasakidenki-200、nagasakidenki-370、nagasakidenki-500、nagoyasub-6050、nagoyasub-n1000、nankai-8000、odakyu-70000、osakyu-70000、wakayama-2270</div>
+  <div class="chead"><span class="num">#42</span> <span class="orig">分组</span> <span class="slug">缺 model 字段组（24 个编组已修）</span>
+  <span class="badge fixed">✅ 已修</span></div>
+  <div class="cmeta">22 个编组（40 辆车）的 <code>file</code>→<code>model</code>；＋aoimori-701（2 辆）、jr-kyusyu-kiha147（1 辆）补 <code>model</code> 字段；＋nagoyasub-2000 删冗余 <code>file</code> 键×6（已有 <code>model</code>，加载行为不变）。<br>✅ 修后：模拟 load_ok；全库 <code>file</code> 字段残留 0 个。</div>
   <div class="cnote">根因：加载器只读 <code>car.model</code>（app.js 第 13377 行 <code>loader.loadAsync(base + car.model)</code>），这 20 个编组写的是 <code>file</code>，加载器去取 “…/undefined”，404 后 Promise.all 拒绝，<b>整列</b>不显示。修法（数据）：把 <code>file</code> 改名 <code>model</code> 即可，GLB 文件本身都在库里。另有 2 个编组（aoimori-701、jr-kyusyu-kiha147）的车连 <code>file</code> 都没有、且库里根本没有 GLB 文件——那是模型还没建，不是数据问题，修法是排建模批。</div>
-  
+  <div class="cnote">⚠️ <b>审计原文纠正</b>：“aoimori-701／kiha147 连 GLB 都没有，是建模缺口”是错的——两编组 GLB 自 2026-11-25 已在库（提交 <code>1bf94cc</code>／<code>0cd757a</code>），缺的只是 consist 的 <code>model</code> 字段，<b>无需建模、无需查图纸</b>（GLB 实测 Z 跨 20.026 m，与车内 length 20.0 一致；模拟 load_ok）。另“20 个 file 代替”数错，实为 22 编组 40 辆车。</div>
+  <div class="cnote">✅ <b>已修（数据组提交）</b>：22 个 file→model 与 #41 同一提交（见 #41 表）；aoimori-701 <code>6debfbf</code>、kiha147 <code>035d665</code>、nagoyasub-2000 <code>5b898d3</code>。抽样图为 file→model＋第二波 couple 后的最终状态（各缝 0.13 m）。</div>
+<div class="cev"><div class="cevlab">抽样：keihan-3000 最终状态整列侧视（file→model 后可加载；接缝由第二波 couple 修至 0.13 m）</div><img loading="lazy" src="img/keihan-3000-side.png" alt="抽样：keihan-3000 最终状态整列侧视（file→model 后可加载；接缝由第二波 couple 修至 0.13 m）"></div><div class="cev"><div class="cevlab">抽样：kintetsu-16400 最终状态整列侧视（file→model 后可加载；接缝由第二波 couple 修至 0.13 m）</div><img loading="lazy" src="img/kintetsu-16400-side.png" alt="抽样：kintetsu-16400 最终状态整列侧视（file→model 后可加载；接缝由第二波 couple 修至 0.13 m）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
 </section><section class="card" id="car-43" data-num="43" data-slug="broken-glb-group" data-orig="分组" data-grade="group">
-  <div class="chead"><span class="num">#43</span> <span class="orig">分组</span> <span class="slug">GLB 损坏组（2 个编组整列不可见）</span>
-  <span class="badge group">分组卡</span></div>
-  <div class="cmeta">tokyu-5080（3 辆）、tokyu-6000（3 辆）</div>
+  <div class="chead"><span class="num">#43</span> <span class="orig">分组</span> <span class="slug">GLB 损坏组（2 个编组已修）</span>
+  <span class="badge fixed">✅ 已修</span></div>
+  <div class="cmeta">tokyu-5080（3 辆）、tokyu-6000（3 辆）——6 个 GLB 已修补，整列可加载。<br>✅ 修后：GLTFLoader load_ok；接缝由第二波 couple 另修（5080 <code>6a862ed</code>、6000 <code>018df95</code>，各缝 0.13 m）。</div>
   <div class="cnote">根因：6 个 GLB 的全部 39 个 bufferView 都缺 <code>buffer</code> 字段，站内 GLTFLoader 在 <code>loadBuffer(undefined)</code> 处崩溃，整列无法加载（浏览器与模拟用的同一份加载器，行为一致）。修法（数据，不动几何）：给每个 bufferView 补 <code>"buffer": 0</code>。另：tokyu-5080 的 3 个 GLB 还各有 <code>buffers[0].byteLength</code> 虚报（比实际 BIN 长 31,024–39,836 字节），须一并改回实际值；tokyu-6000 的 byteLength 是对的。</div>
-  
+  <div class="cnote">✅ <b>已修（数据组 6 笔，只动 JSON 块，BIN 逐字节未动）</b>：5080 car1 <code>de92126</code>、car2 <code>a628c46</code>、car3 <code>2253783</code>（byteLength 一并纠回实际 BIN 长）；6000 car1 <code>019433d</code>、car2 <code>7f07dd0</code>、car3 <code>24fb131</code>（byteLength 本来就是对的，未动）。顶点数／包围盒与修前一致。</div>
+<div class="cev"><div class="cevlab">修后 tokyu-5080 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（整列侧视）</div><img loading="lazy" src="img/tokyu-5080-side.png" alt="修后 tokyu-5080 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（整列侧视）"></div><div class="cev"><div class="cevlab">修后 tokyu-5080 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（斜视角）</div><img loading="lazy" src="img/tokyu-5080-oblique.png" alt="修后 tokyu-5080 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（斜视角）"></div><div class="cev"><div class="cevlab">修后 tokyu-6000 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（整列侧视）</div><img loading="lazy" src="img/tokyu-6000-side.png" alt="修后 tokyu-6000 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（整列侧视）"></div><div class="cev"><div class="cevlab">修后 tokyu-6000 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（斜视角）</div><img loading="lazy" src="img/tokyu-6000-oblique.png" alt="修后 tokyu-6000 整列（GLB 修补后可加载；接缝由第二波 couple 修至 0.13 m）（斜视角）"></div>
 <div class="cbtns">
-    <button type="button" class="pb" data-act="pass">✅ 不修／接受现状</button>
-    <button type="button" class="rb" data-reason="修">🔧 修</button><button type="button" class="rb" data-reason="其他">其他</button>
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
   </div>
   <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
   <div class="cmark"></div>
@@ -639,7 +652,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="lessons"><h2>不受影响（24 个编组，不用判）</h2>
 <p>接缝都在正常范围（最差 −0.10–+0.20 m），或已有显式 couple 且工作正常。hiroden-3900 是已修好的那例（两处接缝均为 0.13 m）。</p>
 <ul><li><code>hansin-5700</code>（最差接缝 +0.01 m）</li><li><code>hiroden-3900</code>（最差接缝 +0.13 m）</li><li><code>hukuokasub-3000</code>（最差接缝 +0.12 m）</li><li><code>keio-1000</code>（最差接缝 +0.13 m）</li><li><code>kobedentetsu-2000</code>（最差接缝 +0.03 m）</li><li><code>meitetsu-2300</code>（最差接缝 +0.16 m）</li><li><code>nisitetu-8000</code>（最差接缝 +0.01 m）</li><li><code>osakyu-1000_hakonetozan</code>（最差接缝 +0.03 m）</li><li><code>sapporosub-9000</code>（最差接缝 +0.05 m）</li><li><code>sapporosub-9000-4cars</code>（最差接缝 +0.05 m）</li><li><code>shinkansen-n700-2-jr</code>（最差接缝 +0.07 m）</li><li><code>shinkansen-n700-2-jr-1781004934-n700-jrc-8-crp-f43837e2</code>（最差接缝 +0.07 m）</li><li><code>sotetsu-11000</code>（最差接缝 +0.04 m）</li><li><code>tf2-e257-2000-9car</code>（最差接缝 +0.03 m）</li><li><code>tf2-e257-500-5car</code>（最差接缝 +0.02 m）</li><li><code>tf2-e257-5500-5car</code>（最差接缝 +0.02 m）</li><li><code>tf2-e5-10car</code>（最差接缝 +0.03 m）</li><li><code>tf2-h5-10car</code>（最差接缝 +0.03 m）</li><li><code>tf2-keikyu-2100-8car</code>（最差接缝 +0.03 m）</li><li><code>tf2-n700-8000-8car</code>（最差接缝 +0.03 m）</li><li><code>tf2-n700s-16car</code>（最差接缝 +0.03 m）</li><li><code>tf2-n700s-8000-kamome</code>（最差接缝 +0.03 m）</li><li><code>tobu-50070</code>（最差接缝 +0.10 m）</li><li><code>tokyotoei-10300</code>（最差接缝 +0.03 m）</li></ul></section>
-<div id="bar"><span class="prog" id="prog">已审 0/43 · 不修 0 · 修 0</span>
+<div id="bar"><span class="prog" id="prog">已审 0/43 · 通过 0 · 返工 0</span>
 <span id="jump"><input id="jumpN" type="number" min="1" max="43" placeholder="#号"><button id="jumpBtn" type="button">跳转</button>
 <button id="autoJumpBtn" type="button">⏭ 自动跳下一题：开</button></span>
 <button id="copyBtn" type="button">复制结果</button><button id="clearBtn" type="button">清空</button></div>
@@ -668,13 +681,13 @@ function render(){
       if(st&&st.t==='rework'&&b.dataset.reason===st.reason) b.classList.add('sel-rework');
     });
     const mk=c.querySelector('.cmark');
-    if(st&&st.t==='pass'){mk.textContent='✅ 不修';mk.className='cmark pass';pass++;done++}
-    else if(st&&st.t==='rework'){mk.textContent='🔧 修：'+st.reason+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+st.reason+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
     else {mk.textContent='';mk.className='cmark'}
     const inp=c.querySelector('.cother input');
     if(st&&st.t==='rework'&&st.reason==='其他') inp.value=st.note||'';
   });
-  document.getElementById('prog').textContent=`已审 ${done}/43 · 不修 ${pass} · 修 ${rw}`;
+  document.getElementById('prog').textContent=`已审 ${done}/43 · 通过 ${pass} · 返工 ${rw}`;
 }
 // ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
 const AJKEY='rw-couple-20261201_autojump';
@@ -736,9 +749,9 @@ function copyText(){
     else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
     else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+st.reason+(st.note?'：'+st.note:'')+'）');
   });
-  const lines=['接缝缺陷审核（2026-12-01，共43卡）',
-    '不修（'+pass.length+'卡）：'+(pass.length?pass.join('、'):'无'),
-    '修（'+rw.length+'卡）：'+(rw.length?'':'无')];
+  const lines=['接缝返工验收（修后版，2026-12-01，共43卡）',
+    '通过（'+pass.length+'卡）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'卡）：'+(rw.length?'':'无')];
   rw.forEach(r=>lines.push(r));
   lines.push('未审（'+un.length+'卡）：'+ranges(un));
   return lines.join('\\n');
