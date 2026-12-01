@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合并决策清单 · 29 问（2026-12-02 早上）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#222;line-height:1.65;background:#fff}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:#666;font-size:14px;margin:0 0 12px}
+h2{font-size:18px;margin:26px 0 8px;border-left:4px solid #c00;padding-left:8px}
+h3{font-size:16px;margin:18px 0 6px}
+.box{background:#f7f7f7;border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:12px 0}
+.core{background:#fff4e5;border-color:#e8a33d}
+.err{background:#fdeeee;border-color:#d66}
+.q{margin:10px 0;padding:10px 12px;border:1px solid #e3e3e3;border-radius:8px}
+.q b{font-size:15px}
+.opt{color:#333}
+.note{color:#666;font-size:13px}
+a{color:#06c;word-break:break-all}
+.num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;background:#c00;color:#fff;border-radius:50%;font-size:14px;margin-right:6px}
+.strike{text-decoration:line-through;color:#999}
+footer{color:#888;font-size:13px;margin-top:28px;border-top:1px solid #ddd;padding-top:10px}
+</style>
+</head>
+<body>
+<h1>📋 合并决策清单 · 29 问</h1>
+<p class="sub">2026-12-02 早上 · MC 昨晚 01:10 说“明天早上我就来决定怎么样合并进我们的主站”——这就是拍板材料。代码一动没动，等你回数字再动手。</p>
+<p class="note">现状：live 仍是 11-16 版 · 部署链断（两次周更零部署） · models-pipeline HEAD <b>0c2b588</b> · index <b>748</b> · 主站 main 223dda1 · 下次周更 2026-12-06 周日 03:00 UTC（再拖落后变 3 周期）</p>
+
+<div class="box core">
+<h3 style="margin-top:0">🎯 核心 5 件（先回这 5 个就能动起来）</h3>
+<p>① 修代码 <b>1️⃣ 先修部署链</b>／<b>2️⃣ 部署链＋F1–F12 一起修</b><br>
+② 合并顺序：<b>先合 main</b>（时刻表跟上、全员 IDB 冷启动一次）还是<b>直接推 pipeline</b>（时刻表回退两周）<br>
+③ 确认轮整批批不批＋#108 三选一<br>
+④ 主站引擎 <b>v2／v3</b> 二选一<br>
+⑤ 缺口等图还是接受其他来源</p>
+</div>
+
+<div class="box err">
+<h3 style="margin-top:0">⚠️ 先认两个错（我核实后纠正的）</h3>
+<p>① 11-30 我说的“合后约 29,000 文件、超免费 20,000 上限”是错的。实数：main 7,265／pipeline 9,463／合并后 9,463，余量 10,537；模型根本不进 Pages（走 jr-static，增量仅 +2,190）。Cloudflare 不急了，1️⃣／2️⃣ 还是你定。<br>
+② 接缝终报说“修好 38 卡”，实核是 <b>37 卡</b>（37 修完＋#3 适配＋#21／#22 待定＋#25／#40 不修＋#1 路线卡＝43）。<br>
+另：缺口 9 项→<b>7 项</b>（樽見 mo330700 有图已建进 455；wa89-100 有图但 2010 年退役、不建）；“624 新模型”实测 <b>611</b>，差 13 来源未查明、没有模型缺失，以 611 为准。</p>
+</div>
+
+<h2>A. 漂移 bug＋部署链</h2>
+<div class="q"><span class="num">1</span><b>修代码 1️⃣ 还是 2️⃣</b><br><span class="opt">1️⃣ 先修部署链（触发链＋M-2），F1–F12 暂不动；2️⃣ 部署链＋F1–F12 一起修。</span></div>
+<div class="q"><span class="num">2</span><b>部署链修法三选一</b><br><span class="opt">(a) 改用 PAT 推送；(b) refresh 成功后 workflow_dispatch 触发 deploy；(c) 给 deploy 加定时兜底。</span></div>
+<div class="q"><span class="num">3</span><b>合并顺序</b><br><span class="opt">先把 main 并入 models-pipeline（时刻表跟上、DATA_VERSION 到 2026-11-29a，全员 IDB 冷启动），还是直接以 models-pipeline 为准部署（时刻表回退到 11-15a）？</span><br><span class="note">新坑：两分支 merge-base 恰为 live 提交 d23631e，pipeline 不含 11-22／11-29 两次时刻表刷新。</span></div>
+<div class="q"><span class="num">4</span><b>F1–F12</b><br><span class="opt">是否按 P0→P1→P2→P3 顺序执行、是否全修？</span></div>
+<div class="q"><span class="num">5</span><b>#7323／#3934</b><br><span class="opt">followup2 §9.1 原设计验证做不做？（千叶和弦两例，16.7 km／9.6 km 未解）</span></div>
+
+<h2>B. Cloudflare</h2>
+<div class="q"><span class="num">6</span><b>1️⃣ 上 Pro 还是 2️⃣ 不付费</b><br><span class="opt">1️⃣ 上 Pro（$20/月年付，或 $25/月按月）；2️⃣ 不付费（(a) 什么都不做／(b) 将来再拆站或压文件）。按当前数字两者都不急需，但决定权在你。</span><br><span class="note">另须 dashboard 核对：账号当前计划（Free／Pro／Workers Paid）；PAGES_WRANGLER_MAJOR_VERSION=4 是否已设；jr-static 精确文件数须一次 dry_run 构建实测。</span></div>
+
+<h2>C. 地图映射</h2>
+<div class="q"><span class="num">7</span><b>确认轮整批批不批</b><br><span class="opt">数据修复 136（add_name 60／key_change 43／other 26／add_to_index 7）／建模 38→35 目标／改编组 14／不动 19——整批通过，还是逐项改？</span><br><span class="note">执行前须先对齐已推的 R3 版（ce685d1c），并按 11-28 15:54 重核修正版执行（C-082“删八高線 key”是错的，千万别按原文执行）。</span></div>
+<div class="q"><span class="num">8</span><b>#108 三选一：広島電鉄循環線</b><br><span class="opt">①800形（已建，未进测试站 index）／②900形913号（未建、无图；维基明文“L号線メイン”）／③1900形（未建、无图）？过渡期暂指 hiroden-1000 还是留 hiroden-3900 不动？700形（2代）是否纳入候选？</span></div>
+<div class="q"><span class="num">9</span><b>17 项未决冲突（§7.1–7.17）逐项定</b><br><span class="opt">重点：7.1 287系 3両还是 4両（或分两个 slug）；7.2 683系按番台拆分；7.7 筑波山 5代目还是等 6代目；7.8 野岩6050 图纸来源（与 MP 里已有的 yagan-6050 冲突）；7.9 e261 3/8 子集接受与否；7.10 E8 4両子集能否先上 index；7.15 227-500 保留 2両指向还是暂空等 3両；7.17 是否接受 rail-trainpdf 以外图纸。</span></div>
+<div class="q"><span class="num">10</span><b>Joban 两步修法批不批</b><br><span class="opt">11-26 JOBAN_FIX.md（rules[8] none 加常磐線＋新增 東海道+常磐规则）。</span></div>
+<div class="q"><span class="num">11</span><b>缆车／观光 880 做不做</b><br><span class="opt">14 条缆车线合计平日 850 班无模型；其中 3 条已有模型只缺 key（高野山／比叡山／箱根登山），其余 11 条无模型。</span></div>
+
+<h2>D. 主站代码 10 项</h2>
+<div class="q"><span class="num">12</span><b>#1 引擎顺序二选一</b><br><span class="opt">主站 pathOf 改 v3，还是测试站结论按 v2 重裁？（测试站现行 v3：names→rules→多数线路；主站 v2：names→lines→rules）</span></div>
+<div class="q"><span class="num">13</span><b>#2／#4 部署掩盖与门禁</b><br><span class="opt">deploy.yml:126 加 pipefail 或去管道，是否在第一次大部署前修？是否把 verify_model_refs.py 接入 deploy.yml？4 个 ../ 跨目录引用 GLB 的 slug 是否接受？</span></div>
+<div class="q"><span class="num">14</span><b>#5 错映射逐 key 裁决</b><br><span class="opt">互换的一对（ゆりかもめ↔東京モノレール）、9 个运营商 key、13 个现存错线路 key、秩父錯指、中央・総武双模型冲突、rules[16] 千葉去留、rules[25] 去留——合并时改不改、改成什么？</span></div>
+<div class="q"><span class="num">15</span><b>#7 过期 index</b><br><span class="opt">删除跟踪的 models/index.json，或每次加模型时重生成？（主站该文件只有 131 条、已过期）</span></div>
+<div class="q"><span class="num">16</span><b>#8／#9 可靠性</b><br><span class="opt">init() 的 avail 竞态与 modelMap={} 永久禁用是否修？加载器 car_length_m 是否加类型校验？（触发数据已清零，但代码仍无校验）</span></div>
+<div class="q"><span class="num">17</span><b>#10 数值 bug</b><br><span class="opt">Math.cos 度数 bug 与 consistMeta 多算半辆首车，是否在合并前修？</span></div>
+<div class="q"><span class="num">18</span><b>#6 口径</b><br><span class="opt">“624 新模型”与实测 611 差 13，是否以 611 为准、13 的来源是否要查清？</span></div>
+
+<h2>E. 建模缺口</h2>
+<div class="q"><span class="num">19</span><b>7 个无图缺口：等图，还是接受 rail-trainpdf 以外来源？</b><br><span class="opt">无图 4：C57、富山 16010、京成 3150、阪神 5550；文件不可用 2：813系（全是京阪 600 错标）、20100-阿尔卑斯；暂缓 1：E2。</span><br><span class="note"><span class="strike">樽見 mo330700</span> 有图、已建进 455，删；<span class="strike">wa89-100</span> 有图但 2010 年退役、按现役口径不建，删。</span></div>
+<div class="q"><span class="num">20</span><b>伊予灘ものがたり 2 代目：456 批建不建？</b><br><span class="opt">标准涂装图已到（jr_shikoku_kiha185_iyonada.pdf，3 页 A4，我逐页看过：2 辆茜色＋1 辆陽光橙色完整 3 辆真网图，不是 10 周年特别涂装），可建成完整 3 辆。你点头就派 456。</span></div>
+<div class="q"><span class="num">21</span><b>去重后 30 项待处理，排期怎么定？</b><br><span class="opt">确认轮 21 项＋缺口新增 8 项＋伊予灘 2 代目 1 项。</span></div>
+<div class="q"><span class="num">22</span><b>西鉄貝塚線 600形建不建？</b><br><span class="opt">约 2028-03 全退役；平日 168 班无模型。</span></div>
+<div class="q"><span class="num">23</span><b>埼玉高速鉄道 2000系（#12）：452 终报已裁决“不推”，是否就此关闭该缺口？</b></div>
+
+<h2>F. 接缝返工＋5100 部署</h2>
+<div class="q"><span class="num">24</span><b>tobu 9 个 GLB 修不修？</b><br><span class="opt">tobu-10000／10030／20000 共 9 个 GLB 与 5080／6000 同病（44/44 bufferView 缺 buffer，3 个编组现在站上看不见），JSON 修复已备好未推。</span></div>
+<div class="q"><span class="num">25</span><b>255 “VIEW” logo 镜像修不修？</b><br><span class="opt">右车“WƎI⅃”镜像、左车正常，接缝均匀——我亲眼确认过。</span></div>
+<div class="q"><span class="num">26</span><b>787 缺クハ787 怎么处理？</b><br><span class="opt">现 3 辆是 4 辆 BM 编组的前 3 辆，缺 4 号车クハ787（图纸待核实）；另 "TUBAME" 错字（应为 TSUBAME）改不改？</span></div>
+<div class="q"><span class="num">27</span><b>e261 缺 8 号车：镜像改制 vs 等专用图？</b><br><span class="opt">现 3 辆子集 [1][6][7]，缺 2／3／4／5／8，关键是 8 号车クロE261；最少补 8 号车。</span></div>
+<div class="q"><span class="num">28</span><b>5100 部署时机</b><br><span class="opt">加载器补丁（test/5100-lenof-adapt 分支，2 行）＋新 consist 何时落地？加载器先、consist 后，同批，绝不单推 consist。只备好验好，未部署。</span></div>
+<div class="q"><span class="num">29</span><b>800 两端鼻端朝内、kitakyu car2 ＋7.4% 拉伸、8000 长度 22.35 m vs 实车 20.8 m，修不修？</b><br><span class="opt">800：(a) 两端车 flip:true＋重算 couple 或 (b) 重建；kitakyu：(a) 加载器单车端长或 (b) 重建 car2；8000：几何比实车长 1.55 m，logo 0.55–0.74、SIDE_R 小方窗双侧缺失。</span></div>
+
+<h2>🔗 相关审核页</h2>
+<p>🚃 455 批：<a href="https://ooep.github.io/jr3d-audit/mc-review-new455-20261202/">mc-review-new455-20261202</a>（3 卡，16 图）<br>
+🔧 接缝返工：<a href="https://ooep.github.io/jr3d-audit/mc-review-couple-20261201/">mc-review-couple-20261201</a>（43 卡，177 图）<br>
+📌 454 返工：<a href="https://ooep.github.io/jr3d-audit/mc-review-rework454-20261201/">mc-review-rework454-20261201</a>（17 卡，当前 16 过 1 返工，只剩 #32 西鉄 6050 等你判）</p>
+
+<footer>回法：在微信里回数字就行，比如“A1=2，A3=先合 main，B6=2，C7=批，C8=②900形”。完整核实细节在本地 REPORT.md（merge-readiness-20261202，384 行）。本页 key：rw-merge-decisions-20261202。</footer>
+</body>
+</html>
