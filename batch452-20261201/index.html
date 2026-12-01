@@ -26,7 +26,7 @@
 <body>
 <header>
   <h1>第 452 批审核（5 辆）</h1>
-  <p>每辆三张图：整列、斜视角、三维形态图。点击上方编号跳转。分支 models-pipeline，index 702→707 个模型（远端头 d9324b2，九州新幹線 800系 U001編成）。图纸库基线 8122228b／2de06ef2（本批按新基线重核：12系 yama_r 仍不建、京福 21形 27号待命未建、NTT 广告 wrap 不建，0 项追加）。</p>
+  <p>每辆四张图：正脸、整列、斜视角、三维形态图（两端司机端则两张正脸；正脸 2026-12-01 新截，审胶耳用）。点击上方编号跳转。分支 models-pipeline，index 702→707 个模型（远端头 d9324b2，九州新幹線 800系 U001編成）。图纸库基线 8122228b／2de06ef2（本批按新基线重核：12系 yama_r 仍不建、京福 21形 27号待命未建、NTT 广告 wrap 不建，0 项追加）。</p>
   <p class="fixnote">本批 5 辆、10 个新 GLB 全部已推，无停工：京福 21形 26号、京福 2001形新標準色（紫）、熊本市電 1090形、熊本市電 1200形、九州新幹線 800系。全部 unmapped 推，无新 map key；运行线见各车条目。顺序为推送顺序（最老在前，以远端 Add-commit 链为准）。</p>
   <p class="fixnote">📌附带核查：live hiroden-800 就是広島電鉄 800形 2代目 804号（端面车号 804＋车长 13.68 m），800形 2代缺口闭合，无需建模。京福 21形 27号图纸有效、现役、同涂装仅车号不同，本批未建（拟 keihuku-21-27 待命；要补齐 2 辆全车队一句话即可）。800系原指定图只有 1 辆网＋旧涂装，已改用 6 页套图，见第 5 卡。</p>
 </header>
@@ -39,6 +39,7 @@
       <p class="lines">提交：ba2d0654（models-pipeline 分支）</p>
       <p class="lines">1994 年平安遷都 1200 年导入，茶色＋金边复古涂装，3 枚窗前脸、双层车顶；26／27 号 2 辆现役，本批只建 26号。27号图纸有效、现役、同涂装仅车号不同（V2 补充核查），本批未建——拟 slug keihuku-21-27 待命，要补齐 2 辆全车队一句话即可。</p>
       <div class="imgs">
+      <figure><img src="keihuku-21/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="keihuku-21/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="keihuku-21/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="keihuku-21/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -51,6 +52,7 @@
       <p class="lines">提交：66dcc48a（models-pipeline 分支）</p>
       <p class="lines">涂装变体第二模型：现行标准色（紫）；现存 keihuku-2001（旧绿＋米黄）保留不动，另立 slug、不覆盖。返工 1 项已修：初版 DOME=0.60 时圆弧顶把 RANDEN 截成「RA」，改 DOME 0.60→0.80 后 RANDEN 六字母、白卵圆、双圆前灯全部全显。</p>
       <div class="imgs">
+      <figure><img src="keihuku-2001-murasaki/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="keihuku-2001-murasaki/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="keihuku-2001-murasaki/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="keihuku-2001-murasaki/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -63,6 +65,7 @@
       <p class="lines">提交：5fa5ff87（models-pipeline 分支）</p>
       <p class="lines">白底绿带标准涂装＝现行涂装（1091 号 2026-11-10 仍在跑）。披露：①WHEEL_D 0.66 m 为假设（图纸轮盘 0.64 m，未查到 FS-74 系轮径诸元；轮底贴轨不受影响）；②受电弓仅车顶平绘、不建几何（与 live kumamotosi-9700 同口径）；③侧面贴图底边转向架处有约 5–7 px 暗色凸入（图纸画法，与深色车底带连成一体，可接受）。</p>
       <div class="imgs">
+      <figure><img src="kumamotosi-1090/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="kumamotosi-1090/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kumamotosi-1090/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kumamotosi-1090/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -75,6 +78,7 @@
       <p class="lines">提交：8d763c6b（models-pipeline 分支）</p>
       <p class="lines">白底绿带标准涂装＝现行涂装（1200形 2018 年在籍 6 辆）。披露：①WHEEL_D 0.66 m 为假设（同 1090）；②受电弓仅车顶平绘（同 9700 口径）；③1201 曾穿 anabuki 广告 wrap（2026-10-27 照），本次建标准涂装。</p>
       <div class="imgs">
+      <figure><img src="kumamotosi-1200/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
       <figure><img src="kumamotosi-1200/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="kumamotosi-1200/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="kumamotosi-1200/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
@@ -87,6 +91,8 @@
       <p class="lines">提交：d9324b2（models-pipeline 分支）</p>
       <p class="lines">改用同一作者 Vayashi 的「新ロゴ」版套图 tsubame_new.pdf（6 页＝6 个车网，号车 1–6，受电弓只在 p2／p5）：原指定图 shinkansen.pdf 只有 1 个车网（821形 1号車）＋2011 年已撤销的旧「つばめ」书法涂装，无法拼 6 辆，C 组已正确停工、总协调批复改图。2、5号車 PS207K 单臂受电弓；现行新 logo 涂装；U005 已于 2018-03-16 废车，其余 8 编成现役。</p>
       <div class="imgs">
+      <figure><img src="jr-kyusyu-800/user_front.png" alt="正脸"><figcaption>正脸</figcaption></figure>
+      <figure><img src="jr-kyusyu-800/user_front_end.png" alt="正脸"><figcaption>正脸（另一端）</figcaption></figure>
       <figure><img src="jr-kyusyu-800/user_consist_side.png" alt="整列"><figcaption>整列</figcaption></figure>
       <figure><img src="jr-kyusyu-800/user_oblique.png" alt="斜视角"><figcaption>斜视角</figcaption></figure>
       <figure><img src="jr-kyusyu-800/user_3dform.png" alt="三维形态图"><figcaption>三维形态图</figcaption></figure>
