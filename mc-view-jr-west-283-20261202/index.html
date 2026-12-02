@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>JR西日本283系 · 3D 查看</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px}
+header h1{margin:0 0 6px;font-size:19px}
+header h1 .sub{font-size:13px;color:#9ca3af;font-weight:400}
+header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header a{color:#93c5fd}
+.toolbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e7eb;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.toolbar .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.toolbar .sep{width:1px;height:22px;background:#e5e7eb;margin:0 4px}
+button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+button:hover{border-color:#1f2937}
+button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+button.car-off{opacity:.45;text-decoration:line-through}
+#status{font-size:13px;color:#4b5563;padding:6px 14px}
+#status.err{color:#b91c1c;font-weight:700}
+#errors{font-size:13px;color:#b91c1c;padding:0 14px 6px;white-space:pre-wrap}
+#canvasWrap{position:relative;height:calc(100vh - 250px);min-height:420px;background:#eef1f4}
+#canvasWrap canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#4b5563;font-size:15px;background:#eef1f4;pointer-events:none}
+#loading .spin{width:28px;height:28px;border:3px solid #d1d5db;border-top-color:#1f2937;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.info{max-width:980px;margin:14px auto;padding:0 14px 40px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:16px}
+.card p,.card li{font-size:14px;line-height:1.7;margin:4px 0}
+.card code{background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:13px}
+.card ul{margin:6px 0;padding-left:20px}
+.note{color:#6b7280;font-size:13px}
+#debug{font-size:12px;color:#9ca3af;word-break:break-all}
+@media (max-width:640px){
+  #canvasWrap{height:calc(100vh - 300px);min-height:340px}
+  header h1{font-size:17px}
+  button{padding:6px 10px;font-size:13px}
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>JR西日本283系 · 3D 查看 <span class="sub">jr-west-283 · 6 辆编组</span></h1>
+  <p>拖动旋转 · 滚轮缩放 · 双指平移（手机可拖）。下方按钮可一键切换预设视角、单辆显隐 / 只看某一辆。</p>
+</header>
+
+<div class="toolbar">
+  <div class="grp" id="viewBtns">
+    <button data-view="oblique" class="on">斜视角</button>
+    <button data-view="front501">501 端正脸</button>
+    <button data-view="front1">全景端正脸</button>
+    <button data-view="side">侧面</button>
+    <button data-view="top">俯视</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button id="rotBtn" title="自动旋转开关">▶ 自动旋转</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp" id="carBtns"></div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button id="showAllBtn">全部显示</button>
+  </div>
+</div>
+<div id="status">正在加载 consist.json…</div>
+<div id="errors"></div>
+
+<div id="canvasWrap">
+  <div id="loading"><div class="spin"></div><div id="loadText">正在加载模型… 0/6</div></div>
+</div>
+
+<div class="info">
+  <div class="card">
+    <h2>编组信息</h2>
+    <p><b>显示顺序（站内加载器拼装顺序）：</b>[car6, car5, car4, car3, car2, car1] —— 非新干线，首尾车对调；两端司机端朝外。</p>
+    <p><b>车长：</b>端车 22.141 m，中间车 21.209 m；全长约 132 m（含车钩间隙）。</p>
+    <p><b>车号：</b>car1 全景端 · car2 · car3 · car4 · car5 · car6 501端。car2 与 car5 身份相同（同款中间车，均为 1,292,340 B；两者文件 md5 不同，非逐字节同一文件）。</p>
+    <p><b>R4 修复：</b>三车共用貫通端司机脸上下颠倒，已整张垂直翻正（纯行倒序、零填充、无新像素）。</p>
+    <p><b>提交：</b>car3 <code>ea8b3a79</code> · car4 <code>c31af06c</code> · car6 <code>04f37107</code>（models-pipeline HEAD <code>04f37107</code>）；consist <code>bb3d75b3</code>；index 749。</p>
+    <p>← 回<a href="https://ooep.github.io/jr3d-audit/mc-review-couple-rework2-20261202/">接缝返工验收页</a>（#2 卡，jr-west-283）</p>
+  </div>
+  <div class="card">
+    <h2>加载方式（与站内一致）</h2>
+    <ul>
+      <li>按站内加载器 <code>loadConsist</code> / <code>normalizeCar</code> / <code>noseEnd</code> 移植：首尾对调 → 长轴转 Z → 按车长缩放至米制 → 底贴 y=0 → couple 排布（GAP 0.03 m）→ 整组居中。</li>
+      <li>noseEnd 强收窄 ≥8% 才翻；283 为平头车，返回 null、不翻。</li>
+      <li>GLB 由 <code>raw.githubusercontent.com/ooep/floral-salad-8734/models-pipeline/…</code> 跨域加载；无 extensionsUsed，只用普通 GLTFLoader。</li>
+      <li>不含 LED 部件 / 前灯光束 / 地图实例，仅车体本身。</li>
+    </ul>
+    <p class="note">深链接：<code>?view=front501|front1|side|top|oblique</code> 可直接打开某一预设视角；<code>?car=car6</code> 只看某一辆。</p>
+    <p id="debug"></p>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const BASE = 'https://raw.githubusercontent.com/ooep/floral-salad-8734/models-pipeline/mini-japanrail-3d/models/jr-west-283/';
+const GAP = 0.03;
+const statusEl = document.getElementById('status');
+const errorsEl = document.getElementById('errors');
+const loadText = document.getElementById('loadText');
+const loadingEl = document.getElementById('loading');
+const debugEl = document.getElementById('debug');
+const errors = [];
+let loadedN = 0;
+
+function setStatus(t, isErr) {
+  statusEl.textContent = t;
+  statusEl.classList.toggle('err', !!isErr);
+}
+function addError(t) {
+  errors.push(t);
+  errorsEl.textContent = errors.join('\n');
+  setStatus('加载失败：' + t, true);
+}
+function setDebug(obj) {
+  debugEl.textContent = 'viewer: ' + JSON.stringify(obj);
+  window.__viewerState = obj;
+}
+
+/* ── 场景 ── */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  setStatus('WebGL 不可用：' + e.message, true);
+  loadingEl.innerHTML = '<div>WebGL 不可用，无法渲染 3D 模型：' + e.message + '</div>';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.getElementById('canvasWrap').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeef1f4);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.autoRotateSpeed = 1.0;
+controls.maxDistance = 600;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a6, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(60, 90, -50);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -90; sun.shadow.camera.right = 90;
+sun.shadow.camera.top = 90; sun.shadow.camera.bottom = -90;
+sun.shadow.camera.far = 400;
+scene.add(sun);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(500, 500),
+  new THREE.MeshStandardMaterial({ color: 0xdfe3e6, roughness: 1, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const grid = new THREE.GridHelper(500, 100, 0xc0c6cc, 0xd5d9dd);
+grid.position.y = 0.02;
+scene.add(grid);
+
+function resize() {
+  const w = document.getElementById('canvasWrap');
+  const cw = w.clientWidth, ch = w.clientHeight;
+  renderer.setSize(cw, ch, false);
+  camera.aspect = cw / ch;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ── 站内加载器移植（app.js loadConsist / normalizeCar / noseEnd，照抄） ── */
+function normalizeCar(gScene, car, lenM) {
+  if (car.flip) gScene.rotation.y += Math.PI;
+  gScene.updateMatrixWorld(true);
+  let box = new THREE.Box3().setFromObject(gScene), size = box.getSize(new THREE.Vector3());
+  if (size.x > size.z) gScene.rotation.y += Math.PI / 2; /* 长轴在 X → 转到 Z */
+  gScene.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(gScene); size = box.getSize(new THREE.Vector3());
+  const s = size.z > 1e-6 ? lenM / size.z : 1; /* 标定到真实米制车长 */
+  gScene.scale.multiplyScalar(s);
+  gScene.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(gScene);
+  const c = box.getCenter(new THREE.Vector3());
+  gScene.position.sub(new THREE.Vector3(c.x, box.min.y, c.z)); /* x/z 居中,轮对底贴 y=0 */
+  gScene.updateMatrixWorld(true);
+  let [f, r] = car.couple || [lenM / 2 + 0.05, lenM / 2 + 0.05];
+  if (car.flip) [f, r] = [r, f];
+  return { coupleF: f * s - c.z, coupleR: r * s + c.z, s, off: new THREE.Vector3(c.x, box.min.y, c.z), rotY: gScene.rotation.y };
+}
+
+function noseEnd(gScene) {
+  try {
+    gScene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(gScene), sz = box.getSize(new THREE.Vector3());
+    const axis = sz.x > sz.z ? 'x' : 'z', N = 12, w = new Array(N).fill(0);
+    const lo = axis === 'x' ? box.min.x : box.min.z, hi = axis === 'x' ? box.max.x : box.max.z;
+    const v = new THREE.Vector3();
+    gScene.traverse(o => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+      const pa = o.geometry.attributes.position;
+      for (let i = 0; i < pa.count; i += 3) {
+        v.fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld);
+        const t = axis === 'x' ? v.x : v.z;
+        const half = axis === 'x' ? Math.abs(v.z) : Math.abs(v.x);
+        const k = Math.min(N - 1, Math.max(0, Math.floor((t - lo) / (hi - lo + 1e-9) * N)));
+        if (half > w[k]) w[k] = half;
+      }
+    });
+    const sideTip = d => { let i = d > 0 ? 0 : N - 1;
+      while (i >= 0 && i < N && w[i] <= 0) i += d;
+      return i >= 0 && i < N ? w[i] : null; };
+    const h = sideTip(1), t2 = sideTip(-1);
+    if (h === null || t2 === null) return null;
+    if (Math.abs(h - t2) < Math.max(h, t2) * 0.08) return null; /* 无强收窄(中间车/平头车) */
+    return h < t2 ? 'minus' : 'plus';
+  } catch (e) { return null; }
+}
+
+const loader = new GLTFLoader();
+const carLabels = { car1: 'car1 全景端', car2: 'car2', car3: 'car3', car4: 'car4', car5: 'car5', car6: 'car6 501端' };
+const group = new THREE.Group();
+scene.add(group);
+const carWraps = [];   /* 显示顺序: [car6,car5,car4,car3,car2,car1] */
+const carBoxes = [];   /* 每辆车归一化后的包围盒(世界系,居中前 z 未减 cz 前的中心 z) */
+let consistLen = 0;
+let noseResults = {};
+
+async function loadConsist() {
+  setStatus('正在加载 consist.json…');
+  let consist;
+  try {
+    const r = await fetch(BASE + 'consist.json');
+    if (!r.ok) throw new Error('consist.json HTTP ' + r.status);
+    consist = await r.json();
+  } catch (e) {
+    addError('consist.json 加载失败：' + e.message);
+    loadingEl.innerHTML = '<div>consist.json 加载失败：' + e.message + '</div>';
+    return false;
+  }
+  let cars = consist.cars.slice();
+  const n = cars.length;
+  /* 非新干线:首尾对调 */
+  if (n >= 2) { const tmp = cars[0]; cars[0] = cars[n - 1]; cars[n - 1] = tmp; }
+  const lenOf = i => (i === 0 || i === n - 1) ? (consist.car_length_m || 20) : (consist.middle_car_length_m || consist.car_length_m || 20);
+
+  const loaded = await Promise.all(cars.map(async (car0, ci) => {
+    let car = car0;
+    const label = car.model;
+    try {
+      const r = await fetch(BASE + car.model);
+      if (!r.ok) throw new Error(label + ' HTTP ' + r.status);
+      const buf = await r.arrayBuffer();
+      const gltf = await loader.parseAsync(buf, BASE);
+      loadedN++;
+      loadText.textContent = '正在加载模型… ' + loadedN + '/' + n;
+      setStatus('正在加载模型… ' + loadedN + '/' + n);
+      const gScene = gltf.scene;
+      gScene.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; } });
+      /* 端车鼻端朝外修正(283 平头应返回 null) */
+      if (ci === 0 || ci === cars.length - 1) {
+        const ne = noseEnd(gScene);
+        noseResults[label] = ne;
+        const want = ci === 0 ? 'minus' : 'plus';
+        let neF = ne;
+        if (neF && car.flip) neF = neF === 'plus' ? 'minus' : 'plus';
+        if (neF) {
+          gScene.updateMatrixWorld(true);
+          const s0 = new THREE.Box3().setFromObject(gScene).getSize(new THREE.Vector3());
+          if (s0.x > s0.z) neF = neF === 'plus' ? 'minus' : 'plus';
+        }
+        if (neF && neF !== want) car = { ...car, flip: !car.flip };
+      }
+      const norm = normalizeCar(gScene, car, lenOf(ci));
+      const wrap = new THREE.Group();
+      wrap.add(gScene);
+      return { wrap, coupleF: norm.coupleF, coupleR: norm.coupleR, label, ci };
+    } catch (e) {
+      addError(label + ' 加载失败：' + e.message);
+      return null;
+    }
+  }));
+
+  if (loaded.some(x => x === null)) {
+    loadingEl.innerHTML = '<div>部分车厢加载失败，见上方报错。已加载 ' + loadedN + '/' + n + ' 辆。</div>';
+    return false;
+  }
+  /* couple 排布:GAP=0.03,z=0 起 */
+  let z = 0, prevR = 0;
+  for (let i = 0; i < n; i++) {
+    if (i > 0) z += prevR + GAP + loaded[i].coupleF;
+    loaded[i].wrap.position.z = z;
+    prevR = loaded[i].coupleR;
+  }
+  const minZ = -loaded[0].coupleF, maxZ = z + prevR;
+  const cz = (minZ + maxZ) / 2;
+  consistLen = maxZ - minZ;
+  for (const c of loaded) {
+    c.wrap.position.z -= cz;
+    group.add(c.wrap);
+    carWraps.push(c.wrap);
+    const b = new THREE.Box3().setFromObject(c.wrap);
+    carBoxes.push(b);
+  }
+  return true;
+}
+
+/* ── 相机预设:按包围盒实算距离,不写死 ── */
+function frameBox(box, dir, margin) {
+  margin = margin || 1.12;
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const vfov = camera.fov * Math.PI / 180 / 2;
+  const hfov = Math.atan(Math.tan(vfov) * camera.aspect);
+  const d = dir.clone().normalize();
+  const up0 = Math.abs(d.y) > 0.99 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
+  const right = new THREE.Vector3().crossVectors(d, up0).normalize();
+  const up = new THREE.Vector3().crossVectors(right, d).normalize();
+  let dist = 0;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    const p = new THREE.Vector3(center.x + sx * size.x / 2, center.y + sy * size.y / 2, center.z + sz * size.z / 2).sub(center);
+    const along = p.dot(d); /* 相机在 center + d*dist,视线 -d;角点深度 = dist - along */
+    const need = Math.max(Math.abs(p.dot(right)) / Math.tan(hfov), Math.abs(p.dot(up)) / Math.tan(vfov)) + along;
+    dist = Math.max(dist, need);
+  }
+  dist *= margin;
+  camera.position.copy(center).addScaledVector(d, dist);
+  controls.target.copy(center);
+  camera.lookAt(center);
+  controls.update();
+  return { dist: +dist.toFixed(2), center: center.toArray().map(v => +v.toFixed(2)), pos: camera.position.toArray().map(v => +v.toFixed(2)) };
+}
+
+function groupBox() { return new THREE.Box3().setFromObject(group); }
+
+const views = {
+  oblique() {
+    const az = 35 * Math.PI / 180, el = 18 * Math.PI / 180;
+    const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    return frameBox(groupBox(), dir, 1.12);
+  },
+  front501() { /* car6 在 -z 端,司机端朝 -z */
+    const b = carBoxes[0];
+    const c = b.getCenter(new THREE.Vector3());
+    const dir = new THREE.Vector3(0, 0.06, -1);
+    const r = frameBox(b, dir, 1.35);
+    controls.target.set(c.x, 2.0, c.z);
+    camera.position.set(c.x, 2.4, b.min.z - 7);
+    camera.lookAt(controls.target);
+    controls.update();
+    return { dist: 7, center: [c.x, 2.0, +c.z.toFixed(2)], pos: camera.position.toArray().map(v => +v.toFixed(2)), frame: r };
+  },
+  front1() { /* car1 在 +z 端,司机端朝 +z */
+    const b = carBoxes[carBoxes.length - 1];
+    const c = b.getCenter(new THREE.Vector3());
+    const dir = new THREE.Vector3(0, 0.06, 1);
+    const r = frameBox(b, dir, 1.35);
+    controls.target.set(c.x, 2.0, c.z);
+    camera.position.set(c.x, 2.4, b.max.z + 7);
+    camera.lookAt(controls.target);
+    controls.update();
+    return { dist: 7, center: [c.x, 2.0, +c.z.toFixed(2)], pos: camera.position.toArray().map(v => +v.toFixed(2)), frame: r };
+  },
+  side() {
+    return frameBox(groupBox(), new THREE.Vector3(1, 0.06, 0), 1.12);
+  },
+  top() {
+    const r = frameBox(groupBox(), new THREE.Vector3(0, 1, 0.02), 1.12);
+    return r;
+  }
+};
+
+let currentView = 'oblique';
+function setView(name) {
+  if (!views[name] || !carWraps.length) return null;
+  currentView = name;
+  const info = views[name]();
+  document.querySelectorAll('#viewBtns button').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+  return info;
+}
+document.getElementById('viewBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (b) {
+    const info = setView(b.dataset.view);
+    setDebug({ ready: true, view: b.dataset.view, cam: info, loaded: loadedN + '/6', errors });
+  }
+});
+
+/* 自动旋转 */
+const rotBtn = document.getElementById('rotBtn');
+rotBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  rotBtn.textContent = controls.autoRotate ? '⏸ 停止旋转' : '▶ 自动旋转';
+  rotBtn.classList.toggle('on', controls.autoRotate);
+});
+
+/* 单辆显隐 / 只看 */
+const carBtnsEl = document.getElementById('carBtns');
+function buildCarButtons() {
+  carWraps.forEach((wrap, i) => {
+    const label = carWraps[i].userData.label;
+    const chip = document.createElement('span');
+    chip.style.display = 'inline-flex';
+    chip.style.gap = '4px';
+    const vis = document.createElement('button');
+    vis.textContent = carLabels[label] || label;
+    vis.title = '点击显隐 ' + label;
+    vis.addEventListener('click', () => {
+      wrap.visible = !wrap.visible;
+      vis.classList.toggle('car-off', !wrap.visible);
+    });
+    const solo = document.createElement('button');
+    solo.textContent = '只看';
+    solo.title = '只看 ' + label;
+    solo.addEventListener('click', () => {
+      carWraps.forEach((w, j) => { w.visible = (j === i); });
+      carBtnsEl.querySelectorAll('button').forEach(b => b.classList.remove('car-off'));
+      document.querySelectorAll('#carBtns button').forEach(b => {
+        if (b !== solo && b.textContent !== '只看') b.classList.toggle('car-off', b._carIdx !== i);
+      });
+      frameBox(carBoxes[i], new THREE.Vector3(0.55, 0.32, -0.77), 1.25);
+      setDebug({ ready: true, view: 'solo:' + label, loaded: loadedN + '/6', errors });
+    });
+    vis._carIdx = i; solo._carIdx = i;
+    chip.appendChild(vis);
+    chip.appendChild(solo);
+    carBtnsEl.appendChild(chip);
+  });
+}
+document.getElementById('showAllBtn').addEventListener('click', () => {
+  carWraps.forEach(w => { w.visible = true; });
+  document.querySelectorAll('#carBtns button').forEach(b => b.classList.remove('car-off'));
+  setView(currentView);
+});
+
+/* 渲染循环 */
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+/* 启动 */
+const params = new URLSearchParams(location.search);
+loadConsist().then(ok => {
+  if (!ok) { setDebug({ ready: false, loaded: loadedN + '/6', errors }); return; }
+  carWraps.forEach((w, i) => { w.userData.label = ['car6', 'car5', 'car4', 'car3', 'car2', 'car1'][i]; });
+  buildCarButtons();
+  loadingEl.style.display = 'none';
+  setStatus('已加载 6/6 · 全长约 ' + consistLen.toFixed(2) + ' m · 两端司机端朝外（noseEnd：' +
+    Object.entries(noseResults).map(([k, v]) => k + '=' + v).join('，') + '）');
+  const wantView = params.get('view') || 'oblique';
+  const info = setView(views[wantView] ? wantView : 'oblique');
+  const soloCar = params.get('car');
+  if (soloCar) {
+    const idx = carWraps.findIndex(w => w.userData.label === soloCar);
+    if (idx >= 0) {
+      carWraps.forEach((w, j) => { w.visible = (j === idx); });
+      frameBox(carBoxes[idx], new THREE.Vector3(0.55, 0.32, -0.77), 1.25);
+    }
+  }
+  const camInfo = { pos: camera.position.toArray().map(v => +v.toFixed(2)), target: controls.target.toArray().map(v => +v.toFixed(2)) };
+  setDebug({ ready: true, view: wantView, cam: camInfo, frame: info, loaded: loadedN + '/6',
+    consistLen: +consistLen.toFixed(3), noseEnd: noseResults, errors });
+  document.body.dataset.ready = '1';
+  window.__ready = true;
+  window.__camera = camera;
+  window.__controls = controls;
+  window.__setView = setView;
+  window.__carWraps = carWraps;
+});
+</script>
+</body>
+</html>
