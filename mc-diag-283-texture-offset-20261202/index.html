@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>283 系全景端贴图偏移诊断＋修复（已修复，等 MC 再审）</title>
+<title>283 系全景端贴图偏移诊断＋修复（已修复 R4，等 MC 再审）</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:80px}
 header{background:#7c2d12;color:#fff;padding:16px 16px 14px} header h1{margin:0 0 6px;font-size:20px;line-height:1.4}
@@ -37,14 +37,82 @@ footer a{color:#2563eb}
 <body>
 <header>
 <h1>🔍 jr-west-283 全景端司机脸贴图偏移诊断</h1>
-<p class="big">✅ 已修复（2026-12-02，models-pipeline 2b3084d），等 MC 再审。</p>
-<p>下方 ①–⑧ 为 2026-12-02 诊断原文，留作历史记录，未改动；修复结果见正下方“✅ 已修复”一节。</p>
+<p class="big">✅ 已修复 R4 灯位对齐（2026-12-02，models-pipeline fe46738），等 MC 再审。</p>
+<p>新 car1 GLB md5 <b>45e4eddf</b>5c3d0c23417673f96cd6b66d（1,411,688 B），提交 fe46738。</p>
+<p>下方先是 R4 灯位对齐修复（最新），再是 R3 修复节，最后是 ①–⑧ 诊断原文，三者均留作历史记录，未改动。</p>
 <p>诊断对象：car1（全景端／クロ282・クロ283 形尖鼻端）司机脸贴图。模型版本：models-pipeline @ fdbddd2，car1 blob 7d537037（md5 133d1163…）、car6 blob fd623a57（md5 94e0b67d…）。</p>
 <p class="key">诊断页 key：rw-diag-283-texture-20261202（新 key，仅本页使用）</p>
 <p>MC 反馈原文（逐字引用）：</p>
 <blockquote><span class="who">2026-12-02 12:14</span><br>“他这个尖得这个这边车头形状没毛病了，但是贴图是不是显示不完全啊截图截得太靠左上角那一块了”</blockquote>
 <blockquote><span class="who">2026-12-02 12:16（澄清）</span><br>“不是说你的拍照截图太左上角了，而是这个车尖头那个司机室的贴图太左了”</blockquote>
 </header>
+
+<section>
+<h2>✅ 已修复 R4 灯位对齐（2026-12-02，models-pipeline fe46738）</h2>
+<p><b>car1 全景端司机脸已按 MC 意见修好灯位对齐并推上 models-pipeline</b>（提交 <b>fe46738</b>，父 2b3084d，线性，一车一 commit，只动 car1.glb；car6／consist／index 未动）。新 car1 GLB md5 <b>45e4eddf</b>5c3d0c23417673f96cd6b66d，1,411,688 B（大小不变），blob dc16280d。修法：<b>分段 v 重映射</b>——只换 prim[0] 的 TEXCOORD_0（bv7），<b>贴图一像素未换、几何零动</b>（其余 28 个 bufferView 字节相同，JSON 一字未动）。</p>
+<h3>MC 的两条原话（逐字引用）</h3>
+<blockquote><span class="who">2026-12-02 13:35</span><br>“你有没有感觉，你这个司机是这个车头的这个脸啊，还应该再往下再下沉一点点。因为你看，它左右两侧那个车灯儿和侧车厢侧面的那些车灯的贴图没有对齐都”</blockquote>
+<blockquote><span class="who">2026-12-02 13:37（纠正：不要只移灯，要整张脸往下移）</span><br>“不是你不可能说踢一脚动一下的，你肯定不只是灯往下移呀，你比如说，它肯定是整体整张图都往下移一点啊。你比如说，那个挡风玻璃，它和侧面的也没有对齐呀。你灯往下，你整体往下移，它就全都对齐了嘛”</blockquote>
+<h3>量测：不对齐属实，但“整体往下移就全都对齐”在数字上不成立</h3>
+<table>
+<tr><th>项目</th><th>前脸实测</th><th>侧面实测</th><th>差值</th></tr>
+<tr><td>前照灯中心高</td><td><b>1.813 m</b></td><td>侧面小灯 <b>1.555 m</b>（顶 1.639／底 1.469）</td><td><b>Δ_灯 0.26 m</b></td></tr>
+<tr><td>风挡玻璃底（中心）</td><td><b>2.044 m</b>（顶 3.265 m）</td><td>鼻侧风挡底缘近鼻端 <b>1.88 m</b>（向后上斜）</td><td><b>Δ_风挡 0.17 m</b></td></tr>
+</table>
+<p>灯要下移 <b>0.26 m</b>、风挡底只要 <b>0.17 m</b>，两者差 <b>0.09 m</b>（＞0.05 m 容差）——<b>均匀下移不可行</b>：下移 0.26 m 会让玻璃底反超侧面 <b>0.10 m</b>（两条橙线交叉），风挡顶上方空青带由 0.08 m 扩至 <b>0.34 m</b>。根因：前玻璃底缘是弯的（中心 2.04、角部 2.24），鼻侧玻璃底缘是反向斜的（鼻端 1.88、向后升至 2.12），两者在折线处本就有台阶，均匀平移只能让中线对齐、不能让整条底缘对齐。所以改用<b>分段 v 重映射</b>：风挡顶与脸底锚定不动，灯与风挡底各移到各自的目标高度，中间用无特征的纯色带吸收伸缩。</p>
+<h3>修法：分段 v 重映射控制点（y_new → y_src，段间线性插值，v 连续无跳变）</h3>
+<table>
+<tr><th>y_new（m）</th><th>y_src（m）</th><th>区段含义</th><th>变化</th></tr>
+<tr><td><b>3.348</b></td><td>3.348</td><td>脸顶锚定</td><td>不动</td></tr>
+<tr><td><b>3.27</b></td><td>3.27</td><td>风挡顶锚定</td><td>不动</td></tr>
+<tr><td><b>1.88</b></td><td>2.04</td><td>风挡玻璃底 2.04→1.88</td><td>玻璃纵向 <b>+13%</b> 拉伸（纯深色，雨刮同比例，几乎不可见）</td></tr>
+<tr><td><b>1.65</b></td><td>1.91</td><td>风挡下青额带底 1.91→1.65</td><td>纯青色带 <b>+77%</b> 拉伸，无纹理、不可见</td></tr>
+<tr><td><b>1.11</b></td><td>1.37</td><td>白带＋灯＋swoosh 底</td><td>整体平移 <b>−0.26 m</b>，高度不变、不变形</td></tr>
+<tr><td><b>0.848</b></td><td>0.848</td><td>脸底锚定</td><td>不动；青裙 0.52→<b>0.26 m</b>（纯青压缩约 50%，目视仅变窄）</td></tr>
+</table>
+<h3>修后实测（掩码渲染，量测组方法复用）</h3>
+<table>
+<tr><th>项目</th><th>修前（R3 版）</th><th>修后（R4，fe46738）</th><th>目标</th><th>残差</th></tr>
+<tr><td>前灯中心高</td><td>1.831 m</td><td>左 <b>1.570</b>／右 <b>1.579 m</b>（均值 ~1.575）</td><td>1.555</td><td><b>+0.02 m</b></td></tr>
+<tr><td>风挡玻璃底（中心）</td><td>2.039 m</td><td><b>1.876 m</b></td><td>1.88</td><td><b>−0.004 m</b></td></tr>
+<tr><td>风挡玻璃顶（中心）</td><td>3.269 m</td><td><b>3.266 m</b></td><td>不动</td><td>−0.003 m</td></tr>
+<tr><td>前灯面积（双灯像素）</td><td>13,003 px</td><td>12,832 px</td><td>损失 ≤8%</td><td><b>−1.3%</b></td></tr>
+<tr><td>前灯可见宽／外端裁切</td><td>宽 0.362／0.386 m，裁 0.066 m</td><td>宽 0.336／0.358 m，裁左 <b>0.097</b>／右 <b>0.075 m</b></td><td>≤0.10 m</td><td>在限内</td></tr>
+</table>
+<p>注：量测表前灯 1.813 m 为贴图质心值，修后实测表修前 1.831 m 为掩码渲染值，方法不同、差 0.018 m，均指向同一偏高事实。</p>
+<h3>修后正脸（标注版：红线 1.555 穿灯心、橙线 1.88 贴玻璃底）</h3>
+<img src="img/r4_front_annot.png" alt="R4 修后正脸标注版，红线 1.555 穿灯心，橙线 1.88 贴玻璃底">
+<p class="cap">红线 1.555 正穿双灯中心，橙线 1.88 正贴玻璃底中心缘——灯与风挡底同时与侧面基准对齐。</p>
+<h3>修后正脸（干净版）</h3>
+<img src="img/r4_front.png" alt="R4 修后正脸干净版">
+<p class="cap">双灯完整杏仁＋白高光、左右对称；风挡＋中柱＋双雨刮＋swoosh＋橄榄带＋黑线齐全；两侧无白竖条；青额带拉伸后仍为纯青色、无杂纹；青裙纯青变窄、无杂色。</p>
+<h3>双灯 3× 放大</h3>
+<div class="grid2">
+<figure><img src="img/r4_lampL_zoom.png" alt="R4 修后左灯 3 倍放大"><figcaption class="cap">左灯 3×：杏仁完整＋白高光，外端被鼻侧面切平一小截（实测裁 0.097 m），与 R3 版同款切口、未明显恶化</figcaption></figure>
+<figure><img src="img/r4_lampR_zoom.png" alt="R4 修后右灯 3 倍放大"><figcaption class="cap">右灯 3×：杏仁完整＋白高光，外端切口（实测裁 0.075 m），左右对称</figcaption></figure>
+</div>
+<h3>斜视角整列（car1＋car2）</h3>
+<img src="img/r4_twocar_oblique.png" alt="R4 修后斜视角整列 car1 加 car2">
+<p class="cap">两辆一条直线、前灯与侧灯同框；鼻形与实车一致；车体／转向架／车顶未动。</p>
+<h3>侧视（标注版：旧 1.81／2.04 虚线对照）</h3>
+<img src="img/r4_twocar_side_annot.png" alt="R4 修后侧视标注版，旧 1.81 与 2.04 虚线对照">
+<p class="cap">红实线 1.555 正穿 car1 鼻侧小灯中心，橙实线 1.88 正贴鼻侧风挡底缘，旧虚线 1.81／2.04 在其上方，对照鲜明；乘客窗带 1.75–2.70 蓝线无动。</p>
+<h3>侧视（干净版）</h3>
+<img src="img/r4_twocar_side.png" alt="R4 修后侧视干净版">
+<p class="cap">同上，无标注遮挡，形态正常。</p>
+<h3>修前对照（R3 版正脸）</h3>
+<img src="img/r4_old_front.png" alt="R3 版修前正脸对照，灯 1.83 米，玻璃底 2.04 米">
+<p class="cap">修前对照：灯 1.83 m、玻璃底 2.04 m，与修后差异一目了然。</p>
+<h3>⚠️ R4 残留披露（请 MC 定夺是否接受）</h3>
+<div class="warn"><b>① 灯中心残差 +0.02 m</b>（1.575 vs 目标 1.555；灯顶缘 1.65–1.67 m，比“约 1.47–1.63”高约 0.02–0.04 m）。属灯填像素上缘的取舍，肉眼不可辨；要压到 1.555 须再调控制点重做，不建议。<br>
+<b>② 玻璃底角部残差左 +0.056／右 −0.041 m</b>（1.936／1.839 vs 1.88），比量测组预期的 0.23 m 小得多——修复组直接探贴图证实玻璃底 y_src 全脸仅 2.02–2.12，量测组的 2.237 与贴图实测不符（该处深色行实为 73–266，底缘 2.044）；正脸肉眼仅见角部玻璃底缘微弯。要归零须 x 相关 v 重映射或改鼻侧几何，属 B 范畴，本次不做。<br>
+<b>③ 青裙 0.52→0.26 m</b>：纯青色带压缩约 50%，目视仅变窄，无变形、无杂色。<br>
+<b>④ 灯外端裁切约 0.10 m</b>（左 0.097／右 0.075 m；R3 版已有 0.066 m，略增，仍在 0.10 m 可接受线内）；要彻底消除须改鼻锥几何（B 范畴）。<br>
+<b>⑤ 灯间距仍 ±1.09 m</b>（比实车宽约 0.17 m／侧，R3 已披露）：本次未动，横向零压缩。<br>
+<b>⑥ 脸仍矮 0.89 m、脸底缘 y=0.848 m 之下鼻端仍敞口</b>（R3 旧遗留）：本次未动。</div>
+<p>🔗 相关链接：<a href="https://ooep.github.io/jr3d-audit/mc-view-jr-west-283-20261202/">283 查看页</a>（自动加载新 car1 GLB，无需改页） · models-pipeline 提交 fe46738（car1.glb md5 45e4eddf…）。</p>
+<p>修后渲染图均为修复组同机光栅渲染（正交正脸 1400×1400、斜视角／侧视 1400×900），修前对照图同参数渲染，可比。下方 R3 章节与诊断原文 ①–⑧ 留作历史记录，未改动。</p>
+</section>
 
 <section>
 <h2>✅ 已修复（2026-12-02，models-pipeline 2b3084d）</h2>
