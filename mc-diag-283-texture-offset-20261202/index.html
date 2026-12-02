@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>283 系全景端贴图偏移诊断（只诊断，不改模型）</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:80px}
+header{background:#7c2d12;color:#fff;padding:16px 16px 14px} header h1{margin:0 0 6px;font-size:20px;line-height:1.4}
+header p{margin:5px 0;font-size:14px;line-height:1.6;color:#fed7aa}
+header .big{font-size:16px;color:#fff;font-weight:700}
+header .key{font-size:12px;color:#fdba74}
+section{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 12px}
+h2{margin:0 0 8px;font-size:17px} h3{margin:12px 0 4px;font-size:15px}
+p,li{font-size:14px;line-height:1.7;margin:5px 0} ul,ol{margin:4px 0;padding-left:20px}
+blockquote{margin:8px 0;padding:8px 12px;background:#fff7ed;border-left:4px solid #ea580c;font-size:14px;line-height:1.7}
+blockquote .who{font-size:12px;color:#9a3412}
+img{width:100%;display:block;border-radius:8px;background:#eee}
+.cap{font-size:13px;color:#666;text-align:center;margin:6px 0 2px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;margin:8px 0}
+th,td{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f9fafb} td b{color:#7c2d12}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 figure{margin:0}
+.warn{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.7}
+.ok{background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.7}
+.texwrap{position:relative;max-width:315px;margin:0 auto}
+.texwrap img{width:100%}
+.mk{position:absolute;transform:translate(-50%,0);text-align:center;font-size:11px;font-weight:700;line-height:1.3;pointer-events:none}
+.mk .line{width:2px;background:#dc2626;margin:0 auto}
+.mk.uv .line{background:#2563eb}
+.mk.out{color:#dc2626}
+footer{margin:14px 12px;font-size:13px;line-height:1.8;color:#666}
+footer a{color:#2563eb}
+</style>
+</head>
+<body>
+<header>
+<h1>🔍 jr-west-283 全景端司机脸贴图偏移诊断</h1>
+<p class="big">只诊断、不改模型，等 MC 定夺。</p>
+<p>诊断对象：car1（全景端／クロ282・クロ283 形尖鼻端）司机脸贴图。模型版本：models-pipeline @ fdbddd2，car1 blob 7d537037（md5 133d1163…）、car6 blob fd623a57（md5 94e0b67d…）。</p>
+<p class="key">诊断页 key：rw-diag-283-texture-20261202（新 key，仅本页使用）</p>
+<p>MC 反馈原文（逐字引用）：</p>
+<blockquote><span class="who">2026-12-02 12:14</span><br>“他这个尖得这个这边车头形状没毛病了，但是贴图是不是显示不完全啊截图截得太靠左上角那一块了”</blockquote>
+<blockquote><span class="who">2026-12-02 12:16（澄清）</span><br>“不是说你的拍照截图太左上角了，而是这个车尖头那个司机室的贴图太左了”</blockquote>
+</header>
+
+<section>
+<h2>① 结论一句话</h2>
+<p><b>car1 全景端司机脸贴图是裁切框相对图纸偏左约 52.5 px（贴图宽的 16.7%）</b>：图纸内容中心在贴图 x≈210 px（u≈0.667），UV 窗口中心却在 u=0.500，内容渲染到脸上后向 +x 偏 <b>+0.47 m</b>；右前照灯镜像点在贴图 x≈354 px，已超出 315 px 宽的贴图，<b>根本没画进贴图</b>；左前照灯另有一半被鼻端折线处 v=0.664 的 UV 接缝压扁（103 px 压进 2.1 cm，约 34 倍），只剩顶部一小片。<b>根因在裁切框，不是端盖几何、不是 UV 方向。</b></p>
+<h3>方向口径（必须写清，勿含糊）</h3>
+<div class="warn">MC 原话“贴图太左”若指<b>裁切框在原图纸上的位置</b>，与实测完全一致——框偏左 52.5 px，图纸右半幅被裁掉（图纸实际宽约 372 px，框只取了左约 85%）。<br>
+若指<b>渲染后在脸上的位置</b>，则符号相反：内容在脸上向 +x／屏幕右侧偏 +0.47 m（迎面正视时为屏幕右侧）。<br>
+<b>修复方向是把裁切框在原图纸上向右移约 52.5 px，绝不是把渲染后的贴图向左挪。</b>只平移现有贴图的 UV 救不回右灯：采样器为 CLAMP_TO_EDGE，u&gt;1 会拉伸边缘像素，且右灯根本不在图内。</div>
+</section>
+
+<section>
+<h2>② 正脸对照：car1 全景端 vs car6 貫通端（501 端）</h2>
+<p>两图均为 GLB 正交前视渲染（700×700，迎面看司机脸）。car1 脸明显比 car6 小、且只有一只灯露顶部一小片；car6 双灯对称、連結器居中。</p>
+<div class="grid2">
+<figure><img src="img/car1_cab_render.png" alt="car1 全景端正脸渲染"><figcaption class="cap">car1 全景端：脸矮、左灯只剩顶部残片、右灯缺失、无連結器</figcaption></figure>
+<figure><img src="img/car6_cab_render.png" alt="car6 501 端正脸渲染"><figcaption class="cap">car6 貫通端（501 端）：双灯对称、連結器居中——正常对照</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>③ 放大：前照灯区 3× ＋ 連結器区 2×（car1）</h2>
+<h3>前照灯区 3× 放大</h3>
+<img src="img/car1_lights_zoom.png" alt="car1 前照灯区 3 倍放大">
+<p class="cap">红线＝脸中心线 x=0；青线＝左灯映射中心 x=−0.81 m；红横线＝鼻端折线 y=1.39 m。左灯上半截落在上斜面、只剩约 0.15 m 高的顶部残片，下半截被折线接缝压进约 0.5 cm 高的细线；右灯位置只有白底与 swoosh 弧线、无灯。</p>
+<h3>連結器区 2× 放大</h3>
+<img src="img/car1_coupler_zoom.png" alt="car1 連結器区 2 倍放大">
+<p class="cap">红线＝脸中心线 x=0。全幅平青裙、无連結器——贴图里没有、几何里也没有（见 §⑦③，这与实车一致，不列为缺失）。</p>
+</section>
+
+<section>
+<h2>④ car1 脸贴图原图（315×462 px，未改像素）</h2>
+<div class="texwrap">
+<img src="img/car1_face_texture.png" alt="car1 脸贴图原图">
+<div class="mk uv" style="left:50%;top:0;bottom:0"><div class="line" style="height:100%;opacity:.55"></div><div style="color:#2563eb;background:#fff;padding:0 2px;position:absolute;top:0;left:2px;white-space:nowrap">UV 中心<br>u=0.500<br>x=157.5</div></div>
+<div class="mk" style="left:66.7%;top:38%"><div style="color:#dc2626;background:#fff;padding:0 2px">图纸内容中心<br>x≈210（u≈0.667）</div></div>
+<div class="mk out" style="left:100%;top:62%"><div style="background:#fff;padding:0 2px">右灯镜像点 x≈354<br>⬅ 已出图外（图宽 315）</div></div>
+<div class="mk" style="left:21.1%;top:66.2%"><div style="color:#dc2626;background:#fff;padding:0 2px">左灯中心<br>(66.5, 305.9)</div></div>
+</div>
+<p class="cap">标注说明：蓝线为 UV 窗口中心（贴图 x=157.5 px）；图纸内容中心 x≈210 px，比 UV 中心右偏 52.5 px；右灯镜像点 x≈354 px 在图外 38.5 px。贴图左缘留 23–26 px 白边、轮廓完整，右缘所有行都被贴图边界截断（无白边、无圆角）——图纸右半幅被裁切框切掉。</p>
+<p><b>图纸内容中心 x≈210 px 的三点独立证据（会聚于 207–212 px）：</b>①风挡中柱 x≈207 px；②雨刮两杆 x≈190／≈233，中点 ≈212 px；③白 swoosh 带最低点 x≈212 px（最低段 x 175–249，y≈323）。按左缘 x≈24 与中心 210 推算，图纸右缘应在 x≈396 px，即图纸实际宽约 372 px。</p>
+<p>对照：car6 脸贴图（403×480 px）内容居中——双灯脸上 x=+0.85／−0.88 m（中点偏差 0.02 m）、連結器居中（+0.01 m）。<br><img src="img/car6_face_texture.png" alt="car6 脸贴图原图" style="max-width:403px;margin:8px auto"></p>
+<p class="cap">car6 脸贴图原图（对照组）：内容居中，双灯对称，連結器暗盒居中。</p>
+</section>
+
+<section>
+<h2>⑤ 量测表：car1 vs car6</h2>
+<table>
+<tr><th>项目</th><th>car1 全景端</th><th>car6 貫通端（501 端）</th></tr>
+<tr><td>脸几何（宽 × 高）</td><td><b>2.816 × 2.500 m</b>（y 0.848–3.348 m）</td><td><b>2.850 × 3.390 m</b>（y 0–3.390 m）</td></tr>
+<tr><td>脸高差</td><td colspan="2">car1 只矮 0.89 m（<b>−26.3%</b>），宽度基本相同（−1.2%）；正交投影面积 <b>67.3%</b>——解释“脸渲染得小”</td></tr>
+<tr><td>UV 窗口</td><td>u 0.006–0.994（98.8%）、v 0.065–0.995（93.0%），近乎整张铺满，无横向偏移</td><td>u 0–1、v 0–1，全幅</td></tr>
+<tr><td>u–x 方向</td><td>正向（x=−1.4→u≈0.013，x=0→u=0.500）</td><td>镜像（x=−1.425→u≈1.0）</td></tr>
+<tr><td>图纸内容中心</td><td>贴图 x≈210 px（u≈0.667），相对贴图中心右偏 <b>+52.5 px（16.7%）</b></td><td>贴图中心 x≈201.5 px，内容居中</td></tr>
+<tr><td>内容渲染偏移</td><td>向 +x 偏 <b>+0.47 m</b>（占脸宽 16.7%）</td><td>无偏移</td></tr>
+<tr><td>左前照灯中心</td><td>贴图 (66.5, 305.9) → 脸上 x=<b>−0.81 m</b>（−28.8% 脸宽）；若图纸居中应为 ±1.28 m</td><td>脸上 x=+0.85 m</td></tr>
+<tr><td>右前照灯</td><td>镜像点贴图 x≈<b>354 px</b>，超出 315 px 宽贴图，<b>没画进贴图</b></td><td>脸上 x=−0.88 m；两灯中点偏差 0.02 m，对称</td></tr>
+<tr><td>連結器</td><td>贴图与几何里都没有</td><td>贴图暗盒居中，脸上 +0.01 m</td></tr>
+<tr><td>鼻端折线 UV 接缝</td><td>v=0.664 处跳变至 0.883：103 px 压进 y 1.377–1.398（<b>2.1 cm</b>）鼻尖带，压缩约 <b>34 倍</b>；左灯约 52% 高度处被接缝切过</td><td>无（平端盖）</td></tr>
+<tr><td>鼻端几何</td><td>前倾 52.7° 斜楔，深 2.56 m（z=0 至 −2.564），鼻尖 y≈1.39 m 处折返</td><td>平面端盖（z=−21.2107 m）</td></tr>
+</table>
+</section>
+
+<section>
+<h2>⑥ 实车对照</h2>
+<p>实车基准（实车照片组量测）：<b>两端前照灯都左右对称</b>。全景端灯中心 x≈0.22／0.87（照片 1），间距约 0.61–0.67 脸宽；貫通端灯 x≈0.18–0.20／0.81–0.85。实车没有“灯偏左”这回事——双灯对称是设计本身。</p>
+<h3>全景端（两张）</h3>
+<img src="img/real_front1_1.jpg" alt="实车全景端前斜 3/4">
+<p class="cap">实车全景端（Wikimedia 主图，前斜 3/4）：双灯对称，灯中心 x≈0.22／0.87，灯中点 0.545 vs 风挡中柱 0.53（差 0.015，透视误差内）。金带下为黑内凹带＋全幅连续青裙，<b>无外露連結器</b>。</p>
+<img src="img/real_front1_2.jpg" alt="实车全景端站台近景">
+<p class="cap">实车全景端（站台左侧近景）：左灯 x≈0.31（强透视下拉宽，不可与上图 0.22 直接比）、y≈0.61；裙顶黑带上有红色小灯，同样无外露連結器。</p>
+<h3>貫通端（501 端对照，一张）</h3>
+<img src="img/real_front501_2.jpg" alt="实车貫通端近正脸">
+<p class="cap">实车貫通端近正脸（同型貫通端对照；未找到クハ282-501 本车正脸照）：双灯 x≈0.20／0.81、y≈0.65，对称；<b>連結器外露居中</b>（x≈0.48、y≈0.82），位于金带下方正中、两侧青裙挡板之间。模型 car6 有連結器是对的。</p>
+<p><b>实车结论：</b>全景端实车无外露連結器（金带下黑内凹带＋全幅连续青裙），所以模型 car1“无連結器”<b>不应列为缺失</b>，与实车一致；真缺的是<b>两只前照灯</b>（实车左右各一，位于风挡下白色鼻带内，y≈0.61–0.64）。</p>
+</section>
+
+<section>
+<h2>⑦ 浏览器三现象逐条解释</h2>
+<ol>
+<li><b>脸渲染得小</b>＝几何矮 0.89 m（−26.3%），正交投影面积 67.3%，<b>不是 UV 窗口小</b>（car1 UV 占贴图 98.8%×93.0%，与 car6 的 100% 无实质差别）。透视附加：car1 鼻端是 2.56 m 深斜楔，顶部比尖部远 2.56 m、显得更小（浏览器量得 305–325×255 px vs 501 端 390–405×450 px）。</li>
+<li><b>灯“被裙板遮住”</b>＝左灯被鼻端折线接缝压扁、右灯根本不在贴图里；<b>裙板没有遮挡几何</b>。鼻尖区只有 front 一个面，灯区正交前视 z-buffer 核实无其他 primitive 压在前面。折线 v=0.664 处 103 px 被压进 2.1 cm 鼻尖带（约 34 倍），左灯下半截被压成约 0.5 cm 细线、基本不可见；其下即 0.54 m 高平青裙（y 0.85–1.39 m），视觉上像被裙板吞掉。</li>
+<li><b>无連結器</b>＝贴图与几何里都没有，且<b>与实车一致（不是缺陷）</b>。全景端实车本来就没有外露連結器；真缺的是两只前照灯。</li>
+</ol>
+</section>
+
+<section>
+<h2>⑧ 修复提示（只提示、不执行）</h2>
+<p>须<b>从原图纸重裁</b>：裁切框在原图纸上向右移约 52.5 px，取全图纸宽约 372 px，把右半幅（右灯、右圆角、右半幅风挡分界线）裁进来。仅在现有 315 px 贴图上平移 UV 无法找回右灯（右灯不在图内；采样器 CLAMP_TO_EDGE，u&gt;1 会拉伸边缘）。</p>
+<p>另：鼻端折线压扁是另一独立问题（上斜面与下斜面共用一张贴图、v 在折线处跳变 0.219，属端盖几何分段与 v 分配问题），须与横向偏移分开定夺。</p>
+<div class="ok">本页只诊断，不改任何模型、不改任何已有页面。修复方案与是否执行，等 MC 定夺。</div>
+</section>
+
+<footer>
+<p>🔗 相关页面：<a href="https://ooep.github.io/jr3d-audit/mc-view-jr-west-283-20261202/?view=front1">283 查看页（全景端正脸 ?view=front1）</a> · <a href="https://ooep.github.io/jr3d-audit/mc-review-couple-rework2-20261202/">接缝页 #2 卡（283 编组返工页）</a></p>
+<p>诊断依据：GLB 量测组 REPORT.md（150 行，models-pipeline @ fdbddd2 原生解析）＋ 实车照片组 REPORT.md（100 行，ja.wikipedia 车型身份核实：全景型先头车为クロ282／クロ283 形）。图片均为两组交付原图，未改像素。</p>
+<p>页 key：rw-diag-283-texture-20261202 · 诊断页 2026-12-02</p>
+</footer>
+</body>
+</html>
