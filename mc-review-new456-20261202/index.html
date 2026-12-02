@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新车审核（456批，3辆）</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.lessons{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 16px 0}
+.lessons h2{margin:0 0 4px;font-size:16px} .lessons p{margin:4px 0 6px;font-size:13px;color:#666}
+.lessons ol{margin:0;padding-left:20px} .lessons li{font-size:14px;line-height:1.7;margin:2px 0}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+</style>
+</head>
+<body>
+<header>
+<h1>🎸 新车审核 <span class="hl">456批 · 3辆</span></h1>
+<p>用法：456批做题页（MC 2026-12-02 08:45 定建这一款，不凑 50）。每卡一辆车：正脸图（卡首，审胶耳）＋两侧面＋三张整列图（整列／斜视角／三维形态图）＋转向架特写，点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一辆未审的车。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。只放最终版图片，不放修前／对比图。</p>
+<p class="stat">共 <b>3</b> 辆 · ✅ 已推 <b>3</b> · 1 个新 slug · index <b>748→749</b>（models-pipeline <b>b3293753</b>，2026-12-02）</p>
+<p>范围：456批 1 款（伊予灘ものがたり 2代目，完整 3 辆编组）。图纸为今早到的标准涂装真网图（jr_shikoku_kiha185_iyonada.pdf，3 页，blob 46dbd9e6）。与既有 jr-shikoku-kiha185（一般色白＋浅蓝 2 辆）涂装、辆数、编组全不同，新建 slug，不覆盖。另见<a href="https://ooep.github.io/jr3d-audit/mc-review-new455-20261202/">455批新车审核（3辆）</a>。</p>
+<p>⚠️ 本批几处请 MC 重点看：#3 侧面大字「3 HARUKA Fiore Suite」图纸未画、#1/#3 风挡玻璃上的金字图纸未画（两处都未自行补字，等你定夺）；#3 左侧带红字图纸镜像已修（现两侧正读）；#2 两貫通端颜色图纸本就不同（已按原样）；转向架中心距图纸比实车宽 9.2%（画家拉宽，按图纸位置）。各卡已把披露要点写清。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 3</button>
+<button data-f="b456">456批 3</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 jr-shikoku-kiha185-iyonada">
+</div>
+<main id="list">
+<section class="card" id="car-1" data-num="1" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
+  <div class="chead"><span class="num">#1</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>1a27161d</code>（models-pipeline，新 slug；car1.glb 1,752,080 B）</div>
+  <div class="cnote"><b>1号車 キロ185-1401「茜の章」（八幡浜方先頭車，深茜红）</b></div>
+  <div class="cmeta">编组：3 辆 · 展示 [car1, car2, car3]（文件顺序 [car3, car2, car1]，加载器首尾对调后显示）<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
+  <div class="cnote">司机端 FLIP_Y180（显示首车朝外）；司机脸正立（灯在上、风挡＋貫通门、金带＋太阳纹＋王冠纹、裙＋連結器），6 张端面逐面目检无胶耳（填色 187,44,62）；两侧金色「伊予灘ものがたり」正读；司机车裙板延伸定暗色 (40,38,36)——图纸裙带红竖条不向下延；图纸未画风挡玻璃上的金色「伊予灘ものがたり」字（实车风挡玻璃下部有，见 REPORT），未自行补字，等定夺。</div>
+  <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_cab.png" alt="正脸（司机端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸（司机端）</div></div>
+  <div class="cev"><div class="cevlab">贯通端</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_gang.png" alt="贯通端"></div>
+  <div class="cev"><div class="cevlab">侧面</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_side.png" alt="侧面"></div>
+  <div class="cev"><div class="cevlab">侧面（另一侧）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_side_nz.png" alt="侧面（另一侧）"></div>
+  <div class="cev"><div class="cevlab">整列（3辆）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_consist_side.png" alt="整列（3辆）"></div>
+  <div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_oblique.png" alt="斜视角"></div>
+  <div class="cev"><div class="cevlab">三维形态图</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_3dform.png" alt="三维形态图"></div>
+  <div class="cev"><div class="cevlab">转向架特写</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_bogie.png" alt="转向架特写"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-2" data-num="2" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
+  <div class="chead"><span class="num">#2</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>a1770dd9</code>（models-pipeline；car2.glb 1,706,100 B）</div>
+  <div class="cnote"><b>2号車 キロ186-1402「黄金の章」（中間車，亮朱红／铜红）</b></div>
+  <div class="cmeta">编组：3 辆 · 中間車，两端都是貫通端，无司机室<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
+  <div class="cnote">独立 net，非 car1/car3 克隆；两侧金色「伊予灘ものがたり」正读，红色太阳圆纹在侧；图纸怪处（原样保留）：两张貫通端脸颜色本就不同——顶端中红 (194,59,55)、底端亮红 (241,90,80)，贯通端在车间缝内几乎不可见；两端胶耳填色各按本色（顶 194,59,55／底 241,90,80），逐面目检无白条。</div>
+  <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_gang2t.png" alt="贯通端（顶）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">贯通端（顶）</div></div>
+  <div class="cev"><div class="cevlab">贯通端（底）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_gang2b.png" alt="贯通端（底）"></div>
+  <div class="cev"><div class="cevlab">侧面</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_side.png" alt="侧面"></div>
+  <div class="cev"><div class="cevlab">侧面（另一侧）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_side_nz.png" alt="侧面（另一侧）"></div>
+  <div class="cev"><div class="cevlab">整列（3辆）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_consist_side.png" alt="整列（3辆）"></div>
+  <div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_oblique.png" alt="斜视角"></div>
+  <div class="cev"><div class="cevlab">三维形态图</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_3dform.png" alt="三维形态图"></div>
+  <div class="cev"><div class="cevlab">转向架特写</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_bogie.png" alt="转向架特写"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-3" data-num="3" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
+  <div class="chead"><span class="num">#3</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
+  <span class="badge pushed">✅ 已推</span></div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>b3293753</code>（models-pipeline；car3.glb 1,621,732 B）</div>
+  <div class="cnote"><b>3号車 キロ185-1403「陽華の章」（松山方先頭車，橙金色，Fiore Suite）</b></div>
+  <div class="cmeta">编组：3 辆 · 展示 [car1, car2, car3]（文件顺序 [car3, car2, car1]）<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
+  <div class="cnote">司机端自然（显示末车朝外）；左侧带红色「伊予灘ものがたり」字在图纸里即为镜像（画家误画，门窗对位 corr 0.996 证明带本身未反），仅文字矩形原位 u 镜像修复（h100 DECMO 前例），现两侧都正读；司机车裙板延伸定暗色 (40,38,36)；图纸未画侧面大字「3 HARUKA Fiore Suite」（实车侧面有，见 REPORT），未自行补字，等定夺；风挡玻璃上的金字图纸也未画（同 #1），等定夺。</div>
+  <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_cab.png" alt="正脸（司机端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸（司机端）</div></div>
+  <div class="cev"><div class="cevlab">贯通端</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_gang.png" alt="贯通端"></div>
+  <div class="cev"><div class="cevlab">侧面（文字已修）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_side.png" alt="侧面（文字已修）"></div>
+  <div class="cev"><div class="cevlab">侧面（另一侧）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_side_nz.png" alt="侧面（另一侧）"></div>
+  <div class="cev"><div class="cevlab">整列（3辆）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_consist_side.png" alt="整列（3辆）"></div>
+  <div class="cev"><div class="cevlab">斜视角</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_oblique.png" alt="斜视角"></div>
+  <div class="cev"><div class="cevlab">三维形态图</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/user_3dform.png" alt="三维形态图"></div>
+  <div class="cev"><div class="cevlab">转向架特写</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_bogie.png" alt="转向架特写"></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型く">头型く</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="32" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/32 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+const KEY='rw-new456-20261202';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reason,note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&st.reason==='其他');
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason===st.reason) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+st.reason+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&st.reason==='其他') inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/3 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-new456-20261202_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+  }else if(b.dataset.reason){
+    const r=b.dataset.reason;
+    if(cur&&cur.t==='rework'&&cur.reason===r) mark(card,null);
+    else mark(card,{t:'rework',reason:r,note:''});
+  } else return;
+  maybeAutoJump(card);
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&st.reason==='其他'){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+st.reason+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['456批新车审核（2026-12-02，共3辆）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>3){toast('请输入号码 #1–#3');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本批（3 辆，#1–#3）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='b456') ok=c.dataset.batch===curF.slice(1);
+    else if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
