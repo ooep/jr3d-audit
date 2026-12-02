@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>283 系全景端贴图偏移诊断（只诊断，不改模型）</title>
+<title>283 系全景端贴图偏移诊断＋修复（已修复，等 MC 再审）</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:80px}
 header{background:#7c2d12;color:#fff;padding:16px 16px 14px} header h1{margin:0 0 6px;font-size:20px;line-height:1.4}
@@ -37,13 +37,57 @@ footer a{color:#2563eb}
 <body>
 <header>
 <h1>🔍 jr-west-283 全景端司机脸贴图偏移诊断</h1>
-<p class="big">只诊断、不改模型，等 MC 定夺。</p>
+<p class="big">✅ 已修复（2026-12-02，models-pipeline 2b3084d），等 MC 再审。</p>
+<p>下方 ①–⑧ 为 2026-12-02 诊断原文，留作历史记录，未改动；修复结果见正下方“✅ 已修复”一节。</p>
 <p>诊断对象：car1（全景端／クロ282・クロ283 形尖鼻端）司机脸贴图。模型版本：models-pipeline @ fdbddd2，car1 blob 7d537037（md5 133d1163…）、car6 blob fd623a57（md5 94e0b67d…）。</p>
 <p class="key">诊断页 key：rw-diag-283-texture-20261202（新 key，仅本页使用）</p>
 <p>MC 反馈原文（逐字引用）：</p>
 <blockquote><span class="who">2026-12-02 12:14</span><br>“他这个尖得这个这边车头形状没毛病了，但是贴图是不是显示不完全啊截图截得太靠左上角那一块了”</blockquote>
 <blockquote><span class="who">2026-12-02 12:16（澄清）</span><br>“不是说你的拍照截图太左上角了，而是这个车尖头那个司机室的贴图太左了”</blockquote>
 </header>
+
+<section>
+<h2>✅ 已修复（2026-12-02，models-pipeline 2b3084d）</h2>
+<p><b>car1 全景端司机脸已按诊断修好并推上 models-pipeline</b>（提交 <b>2b3084d</b>，父 fdbddd2，一车一 commit，只动 car1.glb；car6／consist／index 未动）。修法：从原图纸重裁（新裁切框右移，见下表）＋折线 v 按高度统一线性重分（方案 B）。修后正脸一眼可见：<b>双灯完整对称、无压扁、无白竖条、无填充</b>。</p>
+<h3>修后正脸（大图）</h3>
+<img src="img/repair-candB_front.png" alt="修后 car1 全景端正脸">
+<p class="cap">修后正脸：双灯完整杏仁形＋白高光，左右对称；风挡＋中柱＋双雨刮＋白 swoosh＋橄榄带＋黑线＋蓝裙齐全；两侧无白竖条。</p>
+<h3>左右灯 3× 放大</h3>
+<div class="grid2">
+<figure><img src="img/repair-candB_lampL_zoom.png" alt="修后左前照灯 3 倍放大"><figcaption class="cap">左灯 3×：完整杏仁＋白高光，无压扁</figcaption></figure>
+<figure><img src="img/repair-candB_lampR_zoom.png" alt="修后右前照灯 3 倍放大"><figcaption class="cap">右灯 3×：完整杏仁＋白高光，无压扁</figcaption></figure>
+</div>
+<h3>斜视角 ＋ 三维形态图</h3>
+<div class="grid2">
+<figure><img src="img/repair-candB_oblique.png" alt="修后 car1 斜视角"><figcaption class="cap">斜视角：全景鼻＋大风挡＋白鼻带＋近侧灯＋蓝裙，形态与实车一致</figcaption></figure>
+<figure><img src="img/repair-candB_form.png" alt="修后 car1 三维形态图"><figcaption class="cap">三维形态图：高位 3/4 全车形态正常，鼻端两侧对称</figcaption></figure>
+</div>
+<h3>前后对照（修前 vs 修后）</h3>
+<div class="grid2">
+<figure><img src="img/repair-old_front.png" alt="修前 car1 全景端正脸"><figcaption class="cap">修前：左灯只剩顶部一小片、右灯全无</figcaption></figure>
+<figure><img src="img/repair-candB_front.png" alt="修后 car1 全景端正脸"><figcaption class="cap">修后：双灯完整对称</figcaption></figure>
+</div>
+<h3>关键数字</h3>
+<table>
+<tr><th>项目</th><th>修后值</th></tr>
+<tr><td>新裁切框（原图纸 artwork 坐标，实测）</td><td><b>x[144,274] y[8,170]</b>（130×162；旧框 x[136,241] y[8,162]，105×154）</td></tr>
+<tr><td>新脸贴图</td><td><b>390×486 px</b>（旧 315×462；UP=3 纯原图裁切＋LANCZOS 放大，零新像素、零填充）</td></tr>
+<tr><td>新 car1 GLB</td><td>md5 <b>709a73ac</b>4f1cc83b904d55c5dea28077，1,411,688 B（旧 md5 133d1163…，1,383,344 B），blob 2be9f703</td></tr>
+<tr><td>提交</td><td>models-pipeline <b>2b3084d</b>（父 fdbddd2，只动 car1.glb 一车一 commit）</td></tr>
+<tr><td>双灯脸上位置</td><td>左 <b>−1.09 m</b>、右 <b>+1.06 m</b>，中点 <b>−0.015 m</b>（对称）</td></tr>
+<tr><td>灯高（脸上）</td><td><b>1.73–1.89 m</b>，灯中心 1.81 m</td></tr>
+<tr><td>鼻端折线 v 跳变</td><td><b>0</b>（旧 0.664→0.883，跳变 0.219；现同一位置多 v 值 0 组，中心线 dv/dy 恒 0.3734 v/m）</td></tr>
+<tr><td>几何</td><td>POSITION／NORMAL／indices 全未动；side／side_f／roof／under 贴图全未动；car1 仍无連結器（与实车全景端一致，不是缺陷）</td></tr>
+</table>
+<h3>新脸贴图原图（390×486 px，未改像素）</h3>
+<img src="img/repair-front_new.png" alt="修后 car1 脸贴图原图 390x486" style="max-width:390px;margin:0 auto">
+<p class="cap">新贴图原图（390×486，md5 0675144c…）：纯原图裁切，内容居中（灯中点贴图 x=193.3，中心 195，差 1.7 px），双灯完整入图、左右缘为轮廓线本身、无白边截断、无填充。</p>
+<h3>⚠️ 两项披露（请 MC 定夺是否接受）</h3>
+<div class="warn"><b>① 方案 B 的代价——脸部图纸纵向统一压缩 22%（0.783×）。</b>灯中心由图纸位 1.40 m 抬到 <b>1.81 m</b>（实车约 1.22 m，高约 0.6 m）；风挡底由 1.51 m 抬到 <b>1.91 m</b>，风挡纵向短 22%。原因（实测，非推测）：灯在图纸原位高度（1.28–1.53 m）时根本不在正向脸面上——鼻锥侧壁在灯外侧前方，灯外半幅落在侧向壁板上、从正前方看被侧壁挡住；只改 v 不改灯高的方案 A／C 同机实测均为半埋（灯只剩内侧一小片），只有 B 把灯放进可见区。若不接受灯位偏高，<b>唯一不扭曲的出路是改鼻锥几何</b>（加宽前向面／平滑侧壁过渡），须另立任务、另请 MC 定夺，本次未擅自改几何。</div>
+<div class="warn"><b>② 灯间距 ±1.09 m，比实车宽约 0.17 m／侧</b>（实车约 ±0.92 m）。这是图纸自身比例，未做任何横向压缩（遵守“原图等比”铁律）。<b>纠正：</b>诊断页 §⑤ 写的“若图纸居中应为 ±1.28 m”是用旧 105 px 窄框的横向比例（0.0268 m/px）算的；真框 130 px 宽，横向比例 0.0215 m/px，与纵向 0.0212 m/px 基本等比（旧框是 1.26× 横向拉伸），任务书估计的 0.36 m／侧也是按旧窄框比例算错的，已纠正为 0.17 m／侧。若 MC 坚持实车间距，须他定夺是否破例横向压缩，本次按禁令未做。</div>
+<p>🔗 相关链接：<a href="https://ooep.github.io/jr3d-audit/mc-view-jr-west-283-20261202/">283 查看页</a>（自动加载新 car1 GLB，无需改页） · models-pipeline 提交 2b3084d（car1.glb md5 709a73ac…）。</p>
+<p>修后渲染图均为同机光栅渲染（正交正脸 700×700、透视斜视角／三维形态图 900×600），修前对照图与三候选同参数渲染，可比。候选 A／C 的 GLB 与渲染图未推送，保留在修复组目录供复核。</p>
+</section>
 
 <section>
 <h2>① 结论一句话</h2>
