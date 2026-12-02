@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>455 #3 Urara 端面 R2／R3 对照</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.cmp{background:#e0e7ff;color:#3730a3}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cmp figure{margin:0}
+.cmp img{width:100%;display:block;border-radius:8px;background:#eee}
+.cmp .tag{font-size:14px;font-weight:700;text-align:center;margin-bottom:4px}
+.cmp .tag.r2{color:#92400e} .cmp .tag.r3{color:#166534}
+.cmp figcaption{font-size:12px;color:#666;text-align:center;margin-top:4px;line-height:1.4}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+</style>
+</head>
+<body>
+<header>
+<h1>🎸 455 #3 Urara 端面 <span class="hl">R2／R3 对照</span></h1>
+<p>MC 09:23 判 #3 两侧奶油、须原图等比例占满。R3 按此做了，但占满两侧要裁脸上下特征——<b>不是纯改进，是取舍</b>。下面两组图，左边 R2（现在推着的版本），右边 R3（原图等比例占满试版，还没推），请你定夺：<b>占满两侧的代价是风挡顶到车顶、灯底被切、底边线没了，接受吗？</b>每组点一个选项，点完自动跳到下一组，底部可复制结果发我。</p>
+<p><b>R2：</b>脸完整（风挡顶框、车灯、底边线都在），但两侧是平坦浅灰带＋竖缝＋横缝，就是你说的奶油。<b>R3：</b>两侧是真图纸内容（无平坦带、无缝线），但风挡顶框＋银色眉带没了（风挡直通车顶）、前照灯底部约切 7 行、底边线没了；貫通端顶／底边线＋门底框被裁。</p>
+<p>为什么必然要裁：端面脸内容约 1:1、端盖区约 1.39:1，等比例占满必然要裁上下约 100 行，不是锚点没选好。非均匀拉伸（横向拉宽 39%）违反“等比例”，已排除。两组图同角度、同比例，可直接对比。</p>
+<p class="stat">共 <b>2</b> 组 · R3 试版 staging（未推，car1 <code>7270f38c</code>／car2 <code>a6eb5c25</code>／car3 <code>1fd1af4e</code>） · 现远端仍为 R2（<code>db39ca9</code>） · 455 页 #3 卡仍显示 R2 版</p>
+<p>另见<a href="https://ooep.github.io/jr3d-audit/mc-review-new455-20261202/">455批新车审核（3辆）</a>。接受 R3 的话，按 R3 推＋刷 #3 卡；选别的按新指令办，绝不悄悄回落到填色法。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 2</button>
+<button data-f="unreviewed">未选</button>
+<button data-f="reviewed">已选</button>
+<input type="search" id="q" placeholder="搜，如 司机端">
+</div>
+<main id="list">
+<section class="card" id="car-1" data-num="1" data-slug="jrw227-500 car1 司机端" data-orig="455 #3" data-batch="455" data-status="compare">
+  <div class="chead"><span class="num">#1</span> <span class="orig">455 #3</span> <span class="slug">jrw227-500 car1 司机端正脸</span>
+  <span class="badge cmp">🔍 对照</span></div>
+  <div class="cnote"><b>car1 司机端：</b>R2（左）脸完整，但两侧是平坦浅灰带（奶油），竖缝＋粉带高横缝。R3（右）两侧是真图纸内容，但风挡顶框＋银色眉带没了（风挡直通车顶）、前照灯底部约切 7 行、底边线没了。</div>
+  <div class="cmp">
+    <figure><div class="tag r2">R2（现在推着的）</div><img loading="lazy" src="img/r2_car1_cab_front.png" alt="R2 car1 司机端正脸" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><figcaption>脸完整，两侧奶油</figcaption></figure>
+    <figure><div class="tag r3">R3（原图占满试版）</div><img loading="lazy" src="img/r3_car1_cab_front.png" alt="R3 car1 司机端正脸"><figcaption>两侧真图纸，风挡顶到车顶</figcaption></figure>
+  </div>
+<div class="cbtns">
+    <button type="button" class="pb" data-choice="r3">✅ 接受 R3</button>
+    <button type="button" class="rb" data-choice="r2">留 R2</button><button type="button" class="rb" data-choice="no">都不接受</button><button type="button" class="rb" data-choice="other">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他做法备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-2" data-num="2" data-slug="jrw227-500 car3 贯通端A" data-orig="455 #3" data-batch="455" data-status="compare">
+  <div class="chead"><span class="num">#2</span> <span class="orig">455 #3</span> <span class="slug">jrw227-500 car3 貫通端 A 正脸</span>
+  <span class="badge cmp">🔍 对照</span></div>
+  <div class="cnote"><b>car3 貫通端 A：</b>R2（左）脸完整（顶边线、门底框、底边线都在），但两侧是平坦浅灰带（奶油），竖肋到缝就断了。R3（右）两侧竖肋直通脸边缘（真图纸内容），但顶边线被裁、貫通门底框被裙线切、底边线没了，右边两个小椭圆也没了。</div>
+  <div class="cmp">
+    <figure><div class="tag r2">R2（现在推着的）</div><img loading="lazy" src="img/r2_car3_gangA_front.png" alt="R2 car3 贯通端 A 正脸" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><figcaption>脸完整，两侧奶油</figcaption></figure>
+    <figure><div class="tag r3">R3（原图占满试版）</div><img loading="lazy" src="img/r3_car3_gangA_front.png" alt="R3 car3 贯通端 A 正脸"><figcaption>两侧竖肋直通，顶／底边线被裁</figcaption></figure>
+  </div>
+<div class="cbtns">
+    <button type="button" class="pb" data-choice="r3">✅ 接受 R3</button>
+    <button type="button" class="rb" data-choice="r2">留 R2</button><button type="button" class="rb" data-choice="no">都不接受</button><button type="button" class="rb" data-choice="other">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他做法备注（点“其他”后填这里）" maxlength="40"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="2" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已选 0/2 · 接受 R3 0 · 留 R2 0 · 都不接受 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+const KEY='rw-new455-r2r3-20261202';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+const cards=[...document.querySelectorAll('.card')];
+const CHOICE_LABEL={r3:'接受 R3',r2:'留 R2',no:'都不接受',other:'其他'};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {choice, note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,r3=0,r2=0,no=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    c.classList.toggle('mark-pass',!!st&&st.choice==='r3');
+    c.classList.toggle('mark-rework',!!st&&st.choice!=='r3');
+    c.classList.toggle('show-other',!!st&&st.choice==='other');
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.choice==='r3'&&b.dataset.choice==='r3') b.classList.add('sel-pass');
+      if(st&&st.choice&&st.choice!=='r3'&&b.dataset.choice===st.choice) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.choice==='r3'){mk.textContent='✅ 接受 R3';mk.className='cmark pass';r3++;done++}
+    else if(st&&st.choice==='r2'){mk.textContent='留 R2';mk.className='cmark rework';r2++;done++}
+    else if(st&&st.choice==='no'){mk.textContent='都不接受，另想办法';mk.className='cmark rework';no++;done++}
+    else if(st&&st.choice==='other'){mk.textContent='其他'+(st.note?'：'+st.note:'');mk.className='cmark rework';done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.choice==='other') inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已选 ${done}/2 · 接受 R3 ${r3} · 留 R2 ${r2} · 都不接受 ${no}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-new455-r2r3-20261202_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部选完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部选完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  const ch=b.dataset.choice;
+  if(!ch) return;
+  if(cur&&cur.choice===ch) mark(card,null);
+  else mark(card,{choice:ch,note:''});
+  maybeAutoJump(card);
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.choice==='other'){st.note=inp.value;save()}
+});
+function ranges(nums){ // [1,2] -> "#1、#2"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const lines=['455 #3 Urara 端面 R2／R3 对照（2026-12-02，共2组）'];
+  const un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    const name='#'+n+' '+c.dataset.slug;
+    if(!st) un.push(n);
+    else if(st.choice==='r3') lines.push(name+'：接受 R3');
+    else if(st.choice==='r2') lines.push(name+'：留 R2');
+    else if(st.choice==='no') lines.push(name+'：都不接受，另想办法');
+    else lines.push(name+'：其他'+(st.note?'：'+st.note:''));
+  });
+  lines.push('未选（'+un.length+'组）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>2){toast('请输入号码 #1–#2');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（2 组，#1–#2）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=(c.dataset.slug+' '+c.textContent).toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
