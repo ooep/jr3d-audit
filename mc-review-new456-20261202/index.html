@@ -54,8 +54,9 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <header>
 <h1>🎸 新车审核 <span class="hl">456批 · 3辆</span></h1>
 <p>用法：456批做题页（MC 2026-12-02 08:45 定建这一款，不凑 50）。每卡一辆车：正脸图（卡首，审胶耳）＋两侧面＋三张整列图（整列／斜视角／三维形态图）＋转向架特写，点 <b>✅ 通过</b> 或一个返工原因（可改选，再点一次取消）；<b>其他</b>点后在下方填备注；点完自动跳到下一辆未审的车。底部栏可<b>按号码跳转</b>、看进度、<b>复制结果</b>后粘贴到微信发我。标记存在本机浏览器里，刷新不丢。只放最终版图片，不放修前／对比图。</p>
-<p class="stat">共 <b>3</b> 辆 · ✅ 已推 <b>3</b> · 1 个新 slug · index <b>748→749</b>（models-pipeline <b>b3293753</b>，2026-12-02）</p>
+<p class="stat">共 <b>3</b> 辆 · ✅ 已推 <b>3</b> · 1 个新 slug · index <b>748→749</b>（models-pipeline <b>a4c6de4</b>（R1 返工后），2026-12-02）</p>
 <p>范围：456批 1 款（伊予灘ものがたり 2代目，完整 3 辆编组）。图纸为今早到的标准涂装真网图（jr_shikoku_kiha185_iyonada.pdf，3 页，blob 46dbd9e6）。与既有 jr-shikoku-kiha185（一般色白＋浅蓝 2 辆）涂装、辆数、编组全不同，新建 slug，不覆盖。另见<a href="https://ooep.github.io/jr3d-audit/mc-review-new455-20261202/">455批新车审核（3辆）</a>。</p>
+<p>🔄 <b>R1 返工已推，等 MC 再审</b>（2026-12-02，MC 09:47 verdict 后按铁律重做，3 辆全换 R1 版）。⚠️ <b>胶耳已清，但两司机脸的王冠被裁掉了（太阳底边微切、金横带被裁）——铁律下无法同时保住王冠与覆盖（王冠需 s≤1.22，覆盖需 s≥1.35），请 MC 定夺接不接受。</b></p>
 <p>⚠️ 本批几处请 MC 重点看：#3 侧面大字「3 HARUKA Fiore Suite」图纸未画、#1/#3 风挡玻璃上的金字图纸未画（两处都未自行补字，等你定夺）；#3 左侧带红字图纸镜像已修（现两侧正读）；#2 两貫通端颜色图纸本就不同（已按原样）；转向架中心距图纸比实车宽 9.2%（画家拉宽，按图纸位置）。各卡已把披露要点写清。</p>
 </header>
 <div class="filters" id="filters">
@@ -69,10 +70,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-1" data-num="1" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
   <div class="chead"><span class="num">#1</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
   <span class="badge pushed">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　提交 <code>1a27161d</code>（models-pipeline，新 slug；car1.glb 1,752,080 B）</div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>d430410</code>（models-pipeline，R1；car1.glb 1,719,828 B，md5 5022383d）</div>
+  <div class="warnline">⚠️ <b>胶耳已清，但本车司机脸的王冠被裁掉了（太阳底边微切约 2 行、金横带只剩顶部两条细金线、车号小牌被裁）——铁律下无法同时保住王冠与覆盖（王冠需 s≤1.22，覆盖需 s≥1.35），请 MC 定夺接不接受。</b><br>MC 09:47 verdict（3 辆理由相同）：“胶耳没有清理，我都说了上下左右不要给我乱填充，原图等比例填满端头面即可”。R1 按铁律重做：端面只用图纸原图等比例占满（cover-fit，锚定顶部）、零填充，s_cap 1.36–1.40，6 张端面边缘 0 白、纯纹理手术（几何／consist／index 未动）。本车 s_cap：司机脸 1.40／貫通端 1.38。貫通端门底框／底部两小椭圆＋左下小矩形亦被裁（同类取舍）。</div>
   <div class="cnote"><b>1号車 キロ185-1401「茜の章」（八幡浜方先頭車，深茜红）</b></div>
   <div class="cmeta">编组：3 辆 · 展示 [car1, car2, car3]（文件顺序 [car3, car2, car1]，加载器首尾对调后显示）<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
-  <div class="cnote">司机端 FLIP_Y180（显示首车朝外）；司机脸正立（灯在上、风挡＋貫通门、金带＋太阳纹＋王冠纹、裙＋連結器），6 张端面逐面目检无胶耳（填色 187,44,62）；两侧金色「伊予灘ものがたり」正读；司机车裙板延伸定暗色 (40,38,36)——图纸裙带红竖条不向下延；图纸未画风挡玻璃上的金色「伊予灘ものがたり」字（实车风挡玻璃下部有，见 REPORT），未自行补字，等定夺。</div>
+  <div class="cnote">司机端 FLIP_Y180（显示首车朝外）；司机脸正立（灯在上、风挡＋貫通门、太阳纹、裙＋連結器），R1 原图等比例占满、零填充，逐面目检两侧／顶角／底角无白；⚠️ 王冠纹与厚金横带已被裁（见本卡 verdict 行），等 MC 定夺；两侧金色「伊予灘ものがたり」正读；司机车裙板延伸定暗色 (40,38,36)——图纸裙带红竖条不向下延；图纸未画风挡玻璃上的金色「伊予灘ものがたり」字（实车风挡玻璃下部有，见 REPORT），未自行补字，等定夺。</div>
   <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_cab.png" alt="正脸（司机端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸（司机端）</div></div>
   <div class="cev"><div class="cevlab">贯通端</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_gang.png" alt="贯通端"></div>
   <div class="cev"><div class="cevlab">侧面</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car1_side.png" alt="侧面"></div>
@@ -91,10 +93,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-2" data-num="2" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
   <div class="chead"><span class="num">#2</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
   <span class="badge pushed">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　提交 <code>a1770dd9</code>（models-pipeline；car2.glb 1,706,100 B）</div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>d43d237</code>（models-pipeline，R1；car2.glb 1,700,492 B，md5 9f36f0a6）</div>
+  <div class="warnline">⚠️ <b>胶耳已清。</b>两貫通端门底框／底部小件被裁（同类取舍，见 #1/#3 卡）；两司机脸的王冠被裁掉了（太阳底边微切、金横带被裁）——铁律下无法同时保住王冠与覆盖（王冠需 s≤1.22，覆盖需 s≥1.35），请 MC 定夺接不接受。（本车无司机脸，王冠披露见 #1/#3 卡。）<br>MC 09:47 verdict（3 辆理由相同）：“胶耳没有清理，我都说了上下左右不要给我乱填充，原图等比例填满端头面即可”。R1 按铁律重做：端面只用图纸原图等比例占满（cover-fit，锚定顶部）、零填充，s_cap 1.36–1.40，6 张端面边缘 0 白、纯纹理手术（几何／consist／index 未动）。本车 s_cap：頂貫通端 1.3577／底貫通端 1.3577。</div>
   <div class="cnote"><b>2号車 キロ186-1402「黄金の章」（中間車，亮朱红／铜红）</b></div>
   <div class="cmeta">编组：3 辆 · 中間車，两端都是貫通端，无司机室<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
-  <div class="cnote">独立 net，非 car1/car3 克隆；两侧金色「伊予灘ものがたり」正读，红色太阳圆纹在侧；图纸怪处（原样保留）：两张貫通端脸颜色本就不同——顶端中红 (194,59,55)、底端亮红 (241,90,80)，贯通端在车间缝内几乎不可见；两端胶耳填色各按本色（顶 194,59,55／底 241,90,80），逐面目检无白条。</div>
+  <div class="cnote">独立 net，非 car1/car3 克隆；两侧金色「伊予灘ものがたり」正读，红色太阳圆纹在侧；图纸怪处（原样保留）：两张貫通端脸颜色本就不同——顶端中红 (194,59,55)、底端亮红 (241,90,80)，贯通端在车间缝内几乎不可见；R1 原图等比例占满、零填充，逐面目检无白条（原填色做法已废除）。</div>
   <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_gang2t.png" alt="贯通端（顶）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">贯通端（顶）</div></div>
   <div class="cev"><div class="cevlab">贯通端（底）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_gang2b.png" alt="贯通端（底）"></div>
   <div class="cev"><div class="cevlab">侧面</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car2_side.png" alt="侧面"></div>
@@ -113,10 +116,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-3" data-num="3" data-slug="jr-shikoku-kiha185-iyonada" data-orig="456批" data-batch="456" data-status="pushed">
   <div class="chead"><span class="num">#3</span> <span class="orig">456批</span> <span class="slug">jr-shikoku-kiha185-iyonada</span>
   <span class="badge pushed">✅ 已推</span></div>
-  <div class="pushline">✅ <b>已推</b>　提交 <code>b3293753</code>（models-pipeline；car3.glb 1,621,732 B）</div>
+  <div class="pushline">✅ <b>已推</b>　提交 <code>a4c6de4</code>（models-pipeline，R1；car3.glb 1,658,768 B，md5 aab55ba5）</div>
+  <div class="warnline">⚠️ <b>胶耳已清，但本车司机脸的王冠被裁掉了（太阳仅底边约 1 行被削、仍呈圆形，金横带只剩顶部两条细金线）——铁律下无法同时保住王冠与覆盖（王冠需 s≤1.22，覆盖需 s≥1.35），请 MC 定夺接不接受。</b><br>MC 09:47 verdict（3 辆理由相同）：“胶耳没有清理，我都说了上下左右不要给我乱填充，原图等比例填满端头面即可”。R1 按铁律重做：端面只用图纸原图等比例占满（cover-fit，锚定顶部）、零填充，s_cap 1.36–1.40，6 张端面边缘 0 白、纯纹理手术（几何／consist／index 未动）。本车 s_cap：司机脸 1.3577／貫通端 1.3577。貫通端门底框／底部小件亦被裁（同类取舍）。</div>
   <div class="cnote"><b>3号車 キロ185-1403「陽華の章」（松山方先頭車，橙金色，Fiore Suite）</b></div>
   <div class="cmeta">编组：3 辆 · 展示 [car1, car2, car3]（文件顺序 [car3, car2, car1]）<br>运行线：JR四国 伊予灘ものがたり（予讃線） · 未映射</div>
-  <div class="cnote">司机端自然（显示末车朝外）；左侧带红色「伊予灘ものがたり」字在图纸里即为镜像（画家误画，门窗对位 corr 0.996 证明带本身未反），仅文字矩形原位 u 镜像修复（h100 DECMO 前例），现两侧都正读；司机车裙板延伸定暗色 (40,38,36)；图纸未画侧面大字「3 HARUKA Fiore Suite」（实车侧面有，见 REPORT），未自行补字，等定夺；风挡玻璃上的金字图纸也未画（同 #1），等定夺。</div>
+  <div class="cnote">司机端自然（显示末车朝外）；R1 原图等比例占满、零填充，司机脸王冠纹与厚金横带已被裁（见本卡 verdict 行），等 MC 定夺；左侧带红色「伊予灘ものがたり」字在图纸里即为镜像（画家误画，门窗对位 corr 0.996 证明带本身未反），仅文字矩形原位 u 镜像修复（h100 DECMO 前例），现两侧都正读；司机车裙板延伸定暗色 (40,38,36)；图纸未画侧面大字「3 HARUKA Fiore Suite」（实车侧面有，见 REPORT），未自行补字，等定夺；风挡玻璃上的金字图纸也未画（同 #1），等定夺。</div>
   <div class="cimg"><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_cab.png" alt="正脸（司机端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸（司机端）</div></div>
   <div class="cev"><div class="cevlab">贯通端</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_gang.png" alt="贯通端"></div>
   <div class="cev"><div class="cevlab">侧面（文字已修）</div><img loading="lazy" src="../batch456-20261202/jr-shikoku-kiha185-iyonada/car3_side.png" alt="侧面（文字已修）"></div>
