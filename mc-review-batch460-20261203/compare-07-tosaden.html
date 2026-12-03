@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#7 tosaden-100 — 最左节侧面左右对换对比（请 MC 定夺）</title>
+<style>
+body{margin:0;padding:20px;background:#111827;color:#f9fafb;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:20px;margin:0 0 8px}
+p{line-height:1.7;color:#d1d5db}
+.tag{display:inline-block;background:#374151;border-radius:4px;padding:2px 8px;font-size:13px;margin-right:6px}
+.rec{background:#1f2937;border:1px solid #374151;border-radius:8px;padding:14px 16px;margin:16px 0}
+.rec b{color:#fbbf24}
+figure{margin:24px 0}
+figcaption{font-size:15px;margin-bottom:8px;color:#e5e7eb}
+figcaption .tag{margin-right:8px}
+img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.note{font-size:13px;color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>#7 tosaden-100 — 最左节侧面左右对换对比</h1>
+<p><span class="tag">未推</span><span class="tag">请 MC 定夺</span><span class="tag" style="background:#166534">已按你 01:27 的话修好</span></p>
+<p>按你说的：最左侧那节车厢的车体侧面左右对换。修前两头车侧面一模一样（门都在左、101B 都在左）；修后左车变为窗＋TOSADEN 标志在司机端、门居中、号板近关节，与右车互为镜像，文字全部正读。修的是编组最左节 car3，几何／UV 一字未动，只换了一张侧面贴图（图纸原带整张刚性翻转，无填充、无拉伸、无新像素）；司机脸／编组／其余两辆车全没动。</p>
+<div class="rec"><b>主会话推荐意见：</b>布局这版是对的——和实车照片逐项一致。只有一个地方要你定：修后左车号板由“101B”变为“101A”。这是图纸 C 段右带的原文（图纸本身把 101A／101B 写串了，之前已跟你说过）；正确布局只能从这条带子取，号板是跟着带子一起过来的，改号就得移字拼图——那是禁令，不做。你一句话：推这版（接受 101A），还是维持原状？</div>
+
+<figure>
+<figcaption><span class="tag">修前／修后</span>编组侧视：上修前（两头一模一样），下修后（左车已镜像）</figcaption>
+<img src="compare-07-tosaden/compare.png" alt="修前修后编组侧视对比">
+</figure>
+<figure>
+<figcaption><span class="tag">实车对照</span>ja.wikipedia 20070105 实拍后端车：标志在司机端、门居中、号板近关节</figcaption>
+<img src="compare-07-tosaden/real-leftcar.png" alt="实车后端车">
+</figure>
+<p class="note">如实披露：①修后号板“101A”（修前“101B”），图纸原文误标，实车该位置读“101B”；②另一面（−X 面）未动，仍为实车镜像布局（图纸固有，编组侧视看不到的那面）。新 car3.glb md5 06cd902a（未推，live 仍是 4f47b328）。2026-12-04 02:1x 主会话核实：GLB 结构（accessors／meshes／nodes／materials）与原车逐项相同，仅侧面贴图像素变了；逐张目检通过。</p>
+</div>
+</body>
+</html>
