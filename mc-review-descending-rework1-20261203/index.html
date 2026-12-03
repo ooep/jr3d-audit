@@ -68,6 +68,7 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="chead"><span class="num">#3</span> <span class="orig">倒序通查返工第1轮</span> <span class="slug">jr-east-e131-200</span>
   <span class="badge pending">⏳ 待审</span></div>
   <div class="cnote">第 2 轮修复后图（方案B-tex，models-pipeline 2fc2ca3：car1 8c2e600／car3 2fc2ca3；car2 未动 1ad0a27c）。consist [car3, car2, car1]，3 辆。MC 2026-12-03 第 1 轮 verdict：返工（其他：司机室的图重新弄）——第 2 轮已按方案B 重做两张司机脸。</div>
+  <div class="cnote">MC 2026-12-03 第 2 轮 verdict：一塌糊涂这轮——第 2 轮重做不通过，待第 3 轮诊断。</div>
   <div class="cnote">Mc 黑脸（car1）：图纸像素带块刚性对调（±165 行整带平移，无拉伸、无新像素，不是 warp）——风挡带上移至行 110–250、圆点黑带下移至行 300–440、贯通门窗随风挡带到门上半（门高 29–48%）；下角两颗白圆删除；前灯改到风挡上外角（实车照片取形取色）；顶部行先显示改 LED「快速 長野」；门框竖线按图纸接续无断口。只换 front 贴图，side／roof／under／frontf 逐字节未动。</div>
   <div class="cnote">Tc 白脸（car3）：按实车照片重画——双风挡（照片像素，雨刮在位）＋风挡下横贯黑带＋双侧圆点簇（Mc 图纸圆点整块复用）＋风挡上外角双灯（与 Mc 同式）＋LED 板；贯通门窗图纸原图搬移到门上半（中心门高 28%）；门侧小方块标记删除；裙部平色死板改为白带＋深灰雪犁裙＋中央车钩。门体留图纸米色（见披露③）。只换 front 贴图，其余逐字节未动。</div>
   <div class="warnline">披露①：行先显示按实车照片 0.60 m（任务书 1.0–1.2 m 会宽过门，与照片冲突）。披露②：Mc 风挡顶 y 2.91 m（目标 3.26 m，差 0.35 m；其上额头灰与玻璃同色、视觉连续）；Tc 圆点簇沿用 Mc 图纸宽度、比实车窄。披露③：Tc 门体留图纸米色（诊断定），在深色风挡间较显眼；若要改黑色请定夺。缝隙／拱线填补均为图纸素像素刚性复用、无拉伸。</div>
