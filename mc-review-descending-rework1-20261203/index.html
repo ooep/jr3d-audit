@@ -67,16 +67,16 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <section class="card" id="car-3" data-num="3" data-slug="jr-east-e131-200" data-orig="倒序通查返工第1轮" data-v="rework" data-status="pending">
   <div class="chead"><span class="num">#3</span> <span class="orig">倒序通查返工第1轮</span> <span class="slug">jr-east-e131-200</span>
   <span class="badge pending">⏳ 待审</span></div>
-  <div class="cnote">修复后图（方案A，models-pipeline 948db52：car1 c5ecc5f／car2 4b59ba3／car3 948db52）。consist [car3, car2, car1]，3 辆。MC 2026-12-03 verdict：返工（贴图有问题）。</div>
-  <div class="cnote">MC 2026-12-03 第 1 轮 verdict：返工（其他：司机室的图重新弄）——第 2 轮返工已派，司机室重做中。</div>
-  <div class="cnote">本轮修了三项：① Mc 黑脸左簇＋双前灯恢复（clean_flaps v2 重洗，Mc 原框不变；左簇 71 点恢复、底部两角白前灯在位）② Tc 白脸框收紧＋裙部色延展（框收紧为 (1750,660,2030,796)，脸底均匀裙板色、无黑窗／无蓝条）③ 四处貫通端深灰假窗＋米色假墙清除（均匀浅灰＋中央米色门＋深色门窗）。只换 6 张端面贴图，side／roof／under 与 consist 均未动，几何／朝向未动。</div>
-  <div class="warnline">未动，等 MC 定：方案B（#4 图纸与实车偏差：Mc 圆点位置、Tc 脸缺黑带／圆点／前灯）未动；车顶掠角白 fringe 修前即有、本轮未变。</div>
-  <div class="q">请 MC 定夺：修复后图是否通过？（方案B 另定）</div>
+  <div class="cnote">第 2 轮修复后图（方案B-tex，models-pipeline 2fc2ca3：car1 8c2e600／car3 2fc2ca3；car2 未动 1ad0a27c）。consist [car3, car2, car1]，3 辆。MC 2026-12-03 第 1 轮 verdict：返工（其他：司机室的图重新弄）——第 2 轮已按方案B 重做两张司机脸。</div>
+  <div class="cnote">Mc 黑脸（car1）：图纸像素带块刚性对调（±165 行整带平移，无拉伸、无新像素，不是 warp）——风挡带上移至行 110–250、圆点黑带下移至行 300–440、贯通门窗随风挡带到门上半（门高 29–48%）；下角两颗白圆删除；前灯改到风挡上外角（实车照片取形取色）；顶部行先显示改 LED「快速 長野」；门框竖线按图纸接续无断口。只换 front 贴图，side／roof／under／frontf 逐字节未动。</div>
+  <div class="cnote">Tc 白脸（car3）：按实车照片重画——双风挡（照片像素，雨刮在位）＋风挡下横贯黑带＋双侧圆点簇（Mc 图纸圆点整块复用）＋风挡上外角双灯（与 Mc 同式）＋LED 板；贯通门窗图纸原图搬移到门上半（中心门高 28%）；门侧小方块标记删除；裙部平色死板改为白带＋深灰雪犁裙＋中央车钩。门体留图纸米色（见披露③）。只换 front 贴图，其余逐字节未动。</div>
+  <div class="warnline">披露①：行先显示按实车照片 0.60 m（任务书 1.0–1.2 m 会宽过门，与照片冲突）。披露②：Mc 风挡顶 y 2.91 m（目标 3.26 m，差 0.35 m；其上额头灰与玻璃同色、视觉连续）；Tc 圆点簇沿用 Mc 图纸宽度、比实车窄。披露③：Tc 门体留图纸米色（诊断定），在深色风挡间较显眼；若要改黑色请定夺。缝隙／拱线填补均为图纸素像素刚性复用、无拉伸。</div>
+  <div class="q">请 MC 定夺：第 2 轮司机室重做后图是否通过？（含三点披露是否接受）</div>
   <div class="cimg"><img loading="lazy" src="img/03_e131_side.png" alt="修复后：整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">修复后：整列侧面</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_oblique.png" alt="修复后：斜视角"><div class="cap">修复后：斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_3dform.png" alt="修复后：三维形态"><div class="cap">修复后：三维形态</div></div>
-  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car1_end_minZ.png" alt="修复后：−Z 外端 Mc 黑脸司机面（左簇＋双前灯已恢复）"><div class="cap">修复后：−Z 外端 Mc 黑脸司机面（左簇＋双前灯已恢复）</div></div>
-  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car3_end_maxZ.png" alt="修复后：＋Z 外端 Tc 白脸司机面（框收紧＋裙部色延展）"><div class="cap">修复后：＋Z 外端 Tc 白脸司机面（框收紧＋裙部色延展）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car1_end_minZ.png" alt="第 2 轮：−Z 外端 Mc 黑脸司机面（风挡上移／圆点下移／下角白灯已删／双灯＋LED 板）"><div class="cap">第 2 轮：−Z 外端 Mc 黑脸司机面（风挡上移／圆点下移／下角白灯已删／双灯＋LED 板）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car3_end_maxZ.png" alt="第 2 轮：＋Z 外端 Tc 白脸司机面（双风挡＋黑带＋圆点／白带＋裙板＋车钩）"><div class="cap">第 2 轮：＋Z 外端 Tc 白脸司机面（双风挡＋黑带＋圆点／白带＋裙板＋车钩）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car1_end_maxZ.png" alt="修复后：car1 貫通端（假窗／假墙已清除）"><div class="cap">修复后：car1 貫通端（假窗／假墙已清除）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car2_end_minZ.png" alt="修复后：car2 貫通端（−Z 侧）"><div class="cap">修复后：car2 貫通端（−Z 侧）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_e131_car2_end_maxZ.png" alt="修复后：car2 貫通端（＋Z 侧）"><div class="cap">修复后：car2 貫通端（＋Z 侧）</div></div>
