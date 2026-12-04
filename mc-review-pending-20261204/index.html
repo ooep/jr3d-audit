@@ -1122,6 +1122,15 @@ function applyFilter(){
     if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
     c.style.display=ok?'':'none';
   });
+  // 分隔条与卡片同显隐：本批无可见卡时标题也隐藏，避免“只有标题、下面没车”
+  document.querySelectorAll('#list .batchsep').forEach(sep=>{
+    let el=sep.nextElementSibling, any=false;
+    while(el && !el.classList.contains('batchsep')){
+      if(el.classList.contains('card') && el.style.display!=='none'){any=true;break}
+      el=el.nextElementSibling;
+    }
+    sep.style.display=any?'':'none';
+  });
 }
 document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
