@@ -68,76 +68,6 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </div>
 <main id="list">
 <div class="batchsep">458批 · 无明确结论 1 卡</div>
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>461批第1轮返工 — 22 辆返工图审核</title>
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
-header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
-header .stat b{color:#fff} .hl{color:#fbbf24}
-.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
-.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
-.card.unpushed-card{border:2px solid #dc2626}
-.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
-.card.mark-pass.unpushed-card{border:2px solid #16a34a}
-.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
-.orig{font-size:12px;color:#888;white-space:nowrap}
-.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
-.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
-.badge.pending{background:#fef3c7;color:#92400e}
-.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
-.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
-.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
-.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
-.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
-.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
-.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
-.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
-.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
-.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
-.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
-.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
-.card.show-other .cother{display:block}
-.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
-.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
-.note{font-size:13px;color:#888;line-height:1.7}
-code{font-size:12px;word-break:break-all}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
-#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
-#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
-#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
-.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
-ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
-.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
-.cevlab.old{color:#b91c1c;font-weight:700}
-.cbtns .confirm-btn{display:none}
-.card.mark-rework .cbtns .confirm-btn{display:inline-block}
-
-.batchsep{margin:16px 10px 4px;font-size:15px;font-weight:700;color:#1f2937;border-left:4px solid #f59e0b;padding-left:8px}
-</style>
-</head>
-<body>
-<header>
-<h1>未过关汇总 — 37 辆待审（458／459／460／461）</h1>
-<p class="stat">458／459／460／461 四批未过关汇总 · 2026-12-04 · 本页 37 卡 · 458 #11（1 卡）＋459（19 卡）＋460（5 卡）＋461（12 卡）· 各轮返工落地后本页同步换新图</p>
-<p>本页用途（一句话）：458／459／460／461 四批各轮还没有过关的车，单独拉出来放在同一个页面，MC 在这页上审。只放返工后图，不放返工前／对比图。已通过的车不在本页。扫查页（orientation-sweep）20 卡是全库司机端朝内系统性审计，另页审，不进本页。判的时候请按“批＋卡号”报，如“461批 #2”。</p>
-</header>
-<div class="filters" id="filters">
-<button data-f="all" class="on">全部 37</button>
-<button data-f="unreviewed">未审</button>
-<button data-f="reviewed">已审</button>
-<input type="search" id="q" placeholder="搜 slug，如 kintetsu-6020">
-</div>
-<main id="list">
-<div class="batchsep">458批 · 未过关 1 卡（第 R9 轮返工）</div>
 <section class="card" id="car-1" data-num="1" data-slug="fukui-770" data-orig="458批 #11" data-v="pending" data-status="pending" data-batch="458" data-onum="11">
   <div class="chead"><span class="num">458批 #11</span> <span class="slug">fukui-770</span>
   <span class="badge pending">⏳ 待审</span></div>
@@ -409,7 +339,6 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <div class="batchsep">461批 · 无明确结论 9 卡</div>
 
-<div class="batchsep">461批 · 未过关 12 卡（第 R1 轮返工）</div>
 <section class="card" id="car-12" data-num="12" data-slug="oigawa-oha35" data-orig="461批 #2" data-v="pending" data-status="pending" data-batch="461" data-onum="2">
   <div class="chead"><span class="num">461批 #2</span> <span class="slug">oigawa-oha35</span>
   <span class="badge pending">⏳ 待审</span></div>
@@ -682,8 +611,8 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 </main>
 <div id="bar">
-  <div id="jump"><span>汇总 #</span><input id="jumpN" type="number" min="1" max="37" inputmode="numeric" placeholder="汇总序号 1–37"><button id="jumpBtn">跳转</button></div>
-  <div class="prog" id="prog">已审 0/37 · 通过 0 · 返工 0</div>
+  <div id="jump"><span>汇总 #</span><input id="jumpN" type="number" min="1" max="20" inputmode="numeric" placeholder="汇总序号 1–20"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/20 · 通过 0 · 返工 0</div>
   <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
   <button id="copyBtn">📋 复制结果</button>
   <button id="clearBtn">清空</button>
@@ -727,7 +656,7 @@ function render(){
     const inp=c.querySelector('.cother input');
     if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
   });
-  document.getElementById('prog').textContent=`已审 ${done}/37 · 通过 ${pass} · 返工 ${rw}`;
+  document.getElementById('prog').textContent=`已审 ${done}/20 · 通过 ${pass} · 返工 ${rw}`;
 }
 // ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
 const AJKEY='rw-pending-unreviewed-20261204_autojump';
@@ -796,7 +725,7 @@ function copyText(){
     else if(st.t==='pass') pass.push(ref);
     else rw.push(ref+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
   });
-  const lines=['未过关汇总（2026-12-04，共37卡）',
+  const lines=['返工汇总（2026-12-04，共20卡）',
     '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
     '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
   rw.forEach(r=>lines.push(r));
@@ -815,9 +744,9 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 document.getElementById('jumpBtn').addEventListener('click',()=>{
   const n=+document.getElementById('jumpN').value;
-  if(!n||n<1||n>37){toast('请输入汇总序号 #1–#37');return}
+  if(!n||n<1||n>20){toast('请输入汇总序号 #1–#20');return}
   const el=document.getElementById('car-'+n);
-  if(!el){toast('该号码不在本页（本页汇总 #1–#37）');return}
+  if(!el){toast('该号码不在本页（本页汇总 #1–#20）');return}
   showAll();
   el.scrollIntoView({behavior:'smooth',block:'center'});
   el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
