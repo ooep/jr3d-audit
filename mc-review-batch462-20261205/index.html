@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>462批 — 10 个新建模型审核</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pending{background:#fef3c7;color:#92400e}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
+.cevlab.old{color:#b91c1c;font-weight:700}
+.cbtns .confirm-btn{display:none}
+.card.mark-rework .cbtns .confirm-btn{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h1>462批 — 10 个新建模型审核</h1>
+<p class="stat">462批 · 2026-12-05 · 本页 10 卡 · 10 slug／37 辆 · index 884</p>
+<p>本页用途（一句话）：462批 10 个建模组全部完成并经总协调员独立核实通过，10 个新建 slug 的建成图，MC 定夺是否通过。只放建成图，不放返工前／对比图。</p>
+<p>⚠️ 另跳过 1 型（aidu-kiha8500，2010-05-30 已退役）、暂缓 1 型（nankai-2200-tenku，定期运行已结束、现为不定期团体专列，等 MC 确认）。对账：10 建成＋1 跳过＋1 暂缓＝12 型。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 10</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 tobu-50050">
+</div>
+<main id="list">
+<section class="card" id="car-1" data-num="1" data-slug="hiroden-5000" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#1</span> <span class="orig">462批</span> <span class="slug">hiroden-5000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 5 辆。consist [car5, car2, car3, car4, car1]，显示序 A-C-E-D-B，车长 5.54 m／中間 6.6 m（広島電鉄5000形「グリーンムーバー」）。只放建成图。</div>
+<div class="cnote">E 车站内拉伸 1.92×（3.44 m 按 6.6 m，5200 前例 1.78× 已通过）；关节间隙约 0.70 m/处（推导值，不入 consist）。图纸为 5001 编成（仅 5008/5011 在运）；行先显示器空白（图纸原样）；GREEN MOVER 字仅右侧带。</div>
+<div class="cnote">car5 −X 侧「GREEN MOVER」字尾 R 截断已返工修好（R2，提交 124d67fe）：本卡 car5 −X 侧图为 R2 版，11 字完整正读；整列 −X 侧视亦按 R2 新件重渲。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/01_hiroden-5000_side.png" alt="整列侧面（−X，显示序）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（−X，显示序）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_face1.png" alt="B 端 car5 司机脸（+Z 端）"><div class="cap">B 端 car5 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_face2.png" alt="A 端 car1 司机脸（−Z 端）"><div class="cap">A 端 car1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_side_px.png" alt="整列侧面（+X）"><div class="cap">整列侧面（+X）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_hiroden-5000_car5_sideR.png" alt="car5 −X 侧（R2 版）"><div class="cap">car5 −X 侧（R2 版）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-2" data-num="2" data-slug="yokohamasub-3000a" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#2</span> <span class="orig">462批</span> <span class="slug">yokohamasub-3000a</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 6 辆。consist [car6, car2, car3, car4, car5, car1]，车长 18.04 m（横浜市営地下鉄3000A形）。只放建成图。</div>
+<div class="cnote">编成 Tc1–M2–M3–M4–M5–Tc6（car1＝Tc1，提交信息沿用任务书原文称 Mc 有误）；中間车每侧 3 副双开门、无单开门（司机室门仅端车有）；中間车相对实车 17,500 mm ＋3.1%（本批 3000 系既定口径）。</div>
+<div class="cnote">转向架 3/4 视角取景失败（近端车出左框，纯相机问题）未放本页，转向架见正侧特写；两端裙下带色调差异（Tc6 深灰／Tc1 较浅灰）留 MC 定。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/02_yokohamasub-3000a_side.png" alt="整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_yokohamasub-3000a_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_yokohamasub-3000a_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_yokohamasub-3000a_face1.png" alt="Tc6 司机脸（+Z 端）"><div class="cap">Tc6 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_yokohamasub-3000a_face2.png" alt="Tc1 司机脸（−Z 端）"><div class="cap">Tc1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_yokohamasub-3000a_bogie_side.png" alt="转向架侧视"><div class="cap">转向架侧视</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-3" data-num="3" data-slug="yokohamasub-3000r" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#3</span> <span class="orig">462批</span> <span class="slug">yokohamasub-3000r</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 6 辆。consist [car6, car2, car3, car4, car5, car1]，车长 18.04 m（横浜市営地下鉄3000R形）。只放建成图。</div>
+<div class="cnote">蓝线为直流 750 V 第三轨条、集电方式接触靴，全系列无受电弓——中間车无弓与实车一致，「补弓」待定项不存在；中間车每侧 3 副双开门＋两端大窗、无单开门无黑楔。</div>
+<div class="cnote">转向架 3/4 视角取景失败未放本页，转向架见正侧特写；两端裙下带色调差异留 MC 定；镜像大窗到 D1 间隙 52–56 行。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/03_yokohamasub-3000r_side.png" alt="整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_yokohamasub-3000r_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_yokohamasub-3000r_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_yokohamasub-3000r_face1.png" alt="Tc6 司机脸（+Z 端）"><div class="cap">Tc6 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_yokohamasub-3000r_face2.png" alt="Tc1 司机脸（−Z 端）"><div class="cap">Tc1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/03_yokohamasub-3000r_bogie_side.png" alt="转向架侧视"><div class="cap">转向架侧视</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-4" data-num="4" data-slug="yokohamasub-3000s" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#4</span> <span class="orig">462批</span> <span class="slug">yokohamasub-3000s</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 6 辆。consist [car6, car2, car3, car4, car5, car1]，车长 18.04 m（横浜市営地下鉄3000S形）。只放建成图。</div>
+<div class="cnote">car4 已按 18.04 m 重建（与同型一致）；下带图纸实测「蓝夹浅蓝」（与 prep 引「浅蓝夹蓝」不符，按图纸原样）；car6 front 横向约 7.6% 各向异性（紧框所致）。</div>
+<div class="cnote">转向架 3/4 视角取景失败未放本页；两端裙下带色调差异留 MC 定；car2 司机端行 1..22 主带缺失（图纸原样）。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/04_yokohamasub-3000s_side.png" alt="整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/04_yokohamasub-3000s_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/04_yokohamasub-3000s_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/04_yokohamasub-3000s_face1.png" alt="Tc6 司机脸（+Z 端）"><div class="cap">Tc6 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/04_yokohamasub-3000s_face2.png" alt="Tc1 司机脸（−Z 端）"><div class="cap">Tc1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/04_yokohamasub-3000s_bogie_side.png" alt="转向架侧视"><div class="cap">转向架侧视</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-5" data-num="5" data-slug="fukui-f2000" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#5</span> <span class="orig">462批</span> <span class="slug">fukui-f2000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 3 辆。consist [car3, car2, car1]，端车 8.9 m／中間 3.44 m（福井鉄道 F2000形「FUKURAM Liner」）。只放建成图。</div>
+<div class="cnote">中間车实为 3.44 m 短车（任务书「约 7.1 m」是错的）；三车合计 21.40 m＝实车；car3 8.84 m（car1 交接称 8.47 为粗读数），合计 21.77 m（＋1.7%）；「フクルン号」拉花不做（按图纸原涂装）。</div>
+<div class="cnote">car2 底带深色 vs 两端浅灰；car2 侧显左右不对称按图纸原样。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/05_fukui-f2000_side.png" alt="整列侧面（+X）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（+X）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/05_fukui-f2000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/05_fukui-f2000_face1.png" alt="car1 司机脸（−Z 端）"><div class="cap">car1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/05_fukui-f2000_face2.png" alt="car3 司机脸（+Z 端）"><div class="cap">car3 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/05_fukui-f2000_side_minusX.png" alt="整列侧面（−X）"><div class="cap">整列侧面（−X）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-6" data-num="6" data-slug="nankai-6300" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#6</span> <span class="orig">462批</span> <span class="slug">nankai-6300</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 4 辆。consist [car4, car2, car3, car1]，车长 20.725 m（南海電鉄6300系）。只放建成图。</div>
+<div class="cnote">编成 [◇Mc1][T1][T2][◇Mc2] 无 Tc（クハ6700 只在 2 辆编成出现）；p2＝中間车（非先头车），car2／car3 均由 p2 建；car4 为 p1 镜像 Mc2（モハ6371，有菱形弓）；号牌「6000」图纸原样。</div>
+<div class="cnote">窗式两面不对称（图纸固有：p2 两面单窗本就在相反端，sideL 单窗朝 car1、sideR 单窗朝 car4；flip 零和、不重建，按图纸原样，两面图均可见）；转向架 3/4 视角取景失败未放本页。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/06_nankai-6300_side.png" alt="整列侧面（+X）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（+X）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_face1.png" alt="car4 Mc2 司机脸（+Z 端）"><div class="cap">car4 Mc2 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_face2.png" alt="car1 Mc1 司机脸（−Z 端）"><div class="cap">car1 Mc1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_bogie_side.png" alt="转向架侧视"><div class="cap">转向架侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/06_nankai-6300_side_minusX.png" alt="整列侧面（−X）"><div class="cap">整列侧面（−X）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-7" data-num="7" data-slug="hiroden-3800" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#7</span> <span class="orig">462批</span> <span class="slug">hiroden-3800</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 3 辆。consist [car3, car2, car1]，车长 9.95 m／中間 7.15 m（広島電鉄3800形「サニクリーン」）。只放建成图。</div>
+<div class="cnote">角形组合灯版＝3804～（3801–3803 圆灯版不在覆盖范围）；2008「サニクリーン」广告涂装按图纸原样；车顶纹理横向压缩约 0.86×；car2 中段敞空透明（中段几何全清）。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/07_hiroden-3800_side.png" alt="整列侧面（+X）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（+X）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/07_hiroden-3800_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/07_hiroden-3800_face1.png" alt="car1 司机脸（−Z 端）"><div class="cap">car1 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/07_hiroden-3800_face2.png" alt="car3 司机脸（+Z 端）"><div class="cap">car3 司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/07_hiroden-3800_side_minusX.png" alt="整列侧面（−X）"><div class="cap">整列侧面（−X）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-8" data-num="8" data-slug="aidu-at750" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#8</span> <span class="orig">462批</span> <span class="slug">aidu-at750</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 1 辆。consist 单车 18.5 m（会津鉄道 AT750形）。只放建成图。</div>
+<div class="cnote">两端均为司机脸；图纸用 aidu_at650.pdf（文件名错标、内容确为完整 AT-750 图纸，已核实）；aidu_at750.pdf 截断损坏、绝未用。</div>
+<div class="cnote">两端共用同一张正视图（后盖 u 镜像）；侧视／斜视角／三维形态／转向架图为 car1 终报 preview（现行 GLB 所渲），两端面图为收尾展示序渲染。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/08_aidu-at750_side.png" alt="整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/08_aidu-at750_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/08_aidu-at750_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/08_aidu-at750_face1.png" alt="司机脸（−Z 端）"><div class="cap">司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/08_aidu-at750_face2.png" alt="司机脸（+Z 端）"><div class="cap">司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/08_aidu-at750_bogie.png" alt="转向架特写"><div class="cap">转向架特写</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-9" data-num="9" data-slug="choshi-22000" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#9</span> <span class="orig">462批</span> <span class="slug">choshi-22000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 2 辆。consist [car2, car1]，车长 17.725 m（銚子電気鉄道22000形 22007－22008編成）。只放建成图。</div>
+<div class="cnote">22007（クハ，有菱形弓）＋22008（デハ，无弓，实车照片核实）；旧南海色浅绿＋深绿带；转向架中心距 12.35 m vs 实车 12.20 m（＋1.2%）。</div>
+<div class="cnote">整列侧视已按收尾 28 m 相机重渲（两端留边各 4.38%）；第一版 20 m 相机版（两车终报共用的 two_side.png）两端被裁（留边 0%），已作废、未用。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/09_choshi-22000_side.png" alt="整列侧面（28 m 重渲，留边 4.38%）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（28 m 重渲，留边 4.38%）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/09_choshi-22000_oblique_plusZ.png" alt="斜视角（+Z 端，见 car2 司机端）"><div class="cap">斜视角（+Z 端，见 car2 司机端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/09_choshi-22000_oblique_minusZ.png" alt="斜视角（−Z 端，见 car1 司机端）"><div class="cap">斜视角（−Z 端，见 car1 司机端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/09_choshi-22000_face1.png" alt="car1 クハ22007 司机脸（−Z 端）"><div class="cap">car1 クハ22007 司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/09_choshi-22000_face2.png" alt="car2 デハ22008 司机脸（+Z 端）"><div class="cap">car2 デハ22008 司机脸（+Z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-10" data-num="10" data-slug="hiroden-600" data-orig="462批" data-v="batch462" data-status="pending">
+  <div class="chead"><span class="num">#10</span> <span class="orig">462批</span> <span class="slug">hiroden-600</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">新建 1 辆。consist 单车 13.646 m（広島電鉄600形 602）。只放建成图。</div>
+<div class="cnote">602 唯一残存（2023-01 换单臂弓）；两端均为司机脸；轮径 0.66 m 假设；行先框图纸居中 vs 实车右上；脸窗与侧窗高差约 0.3–0.45 m。</div>
+<div class="cnote">netbuild SIDEL_TEXT_FIX 屋顶切片缺陷已在本车修复（车顶完整）。</div>
+<div class="q">请 MC 定夺：建成图是否通过？</div>
+  <div class="cimg"><img loading="lazy" src="img/10_hiroden-600_side.png" alt="整列侧面" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/10_hiroden-600_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/10_hiroden-600_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/10_hiroden-600_face1.png" alt="司机脸（+Z 端）"><div class="cap">司机脸（+Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/10_hiroden-600_face2.png" alt="司机脸（−Z 端）"><div class="cap">司机脸（−Z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/10_hiroden-600_side_nz.png" alt="整列侧面（−X）"><div class="cap">整列侧面（−X）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="10" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/10 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+// 审核页 quiz 脚本 v2（多选错因）——462 批页（按三处替换后内嵌）。
+// 按页替换三处（拼页脚本生成时做，与 v1 同法）：
+//   1) KEY 与 AJKEY：'rw-batch462-20261205'
+//   2) render() 里 `已审 ${done}/10`；jumpBtn 里 `n>10` 与 '请输入号码 #1–#10'
+//   3) copyText() 里 '462批（2026-12-05，共10卡）'
+// 其余与 v1 逐行相同，改动只在：state.reasons 数组、错因按钮 toggle、多选不跳题、确认按钮跳题、copyText 拼多个错因、旧格式自动归一。
+
+const KEY='rw-batch462-20261205';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+// 旧单选格式兼容：{t:'rework',reason:'…'} -> {t:'rework',reasons:['…']}
+let _norm=false;
+for(const k in state){const st=state[k]; if(st&&st.t==='rework'&&!st.reasons){st.reasons=st.reason?[st.reason]:[]; delete st.reason; _norm=true;}}
+if(_norm){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reasons:[],note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    const rs=(st&&st.t==='rework')?(st.reasons||[]):[];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&rs.includes('其他'));
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason&&rs.includes(b.dataset.reason)) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+rs.join('、')+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/10 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-batch462-20261205_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+    maybeAutoJump(card);
+  }else if(b.dataset.act==='confirm'){
+    // 多选确认：只有已选错因的返工卡才跳题（通过卡不走这支）
+    if(cur&&cur.t==='rework') maybeAutoJump(card);
+  }else if(b.dataset.reason){
+    // 多选：点一下选中、再点取消；选了即记返工，但不跳题，等「确认返工」再跳
+    const r=b.dataset.reason;
+    let rs=(cur&&cur.t==='rework')?[...(cur.reasons||[])]:[];
+    const i=rs.indexOf(r);
+    if(i>=0) rs.splice(i,1); else rs.push(r);
+    if(!rs.length) mark(card,null);
+    else mark(card,{t:'rework',reasons:rs,note:(cur&&cur.t==='rework')?cur.note||'':''});
+  } else return;
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&(st.reasons||[]).includes('其他')){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['462批（2026-12-05，共10卡）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>10){toast('请输入号码 #1–#10');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（本页 #1–#10）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
