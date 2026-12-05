@@ -67,12 +67,13 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-16" data-num="16" data-slug="kintetsu-6020" data-orig="461批 #16" data-v="batch461-rework12" data-status="pending">
   <div class="chead"><span class="num">#16</span> <span class="orig">461批 #16</span> <span class="slug">kintetsu-6020</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge pushed">✅ 通过</span></div>
 <div class="cnote">新建 3 辆。consist [car3, car2, car1]，车长 20.72 m（近鉄 6020系 6023F「こふん電車」）。只放返工后图。</div>
 <div class="cnote">第 12 轮返工（2026-12-05）：R12 是整车删除后全新重建（MC 2026-12-05 09:40 verdict），非 R10 refill 的延续；R10 三辆（a79bddef／3b2666c6／fcf5f01b）已删，R9 试验件 395f8db8 作废永不推。三辆已推 models-pipeline（HEAD 32b600c0：car1 cc637b60／car2 4267436d／car3 3b9ea48d，consist 新建 4dbba511，文件序 [car3, car2, car1]、车长 20.72 m、无 flip）。关卡 check_orientation.py PASS。整列展示序渲染（显示序 [car1, car2, car3]），返工后图，待 MC 再审。</div>
 <div class="cnote">披露（第 12 轮）：①三车统一 2.8 m 宽、4.14 m 高：实车宽 2,709 mm，2.8 m 宽 3.3% 属 MC 接受范围；car1 首建曾取 2.71 m＋立体弓（高 5.475 m），已修正为 2.8 m、无立体弓，与 car2／car3 一致；car1 现无受电弓（车顶板贴图本无弓件）。②“6200”末位“0”：car1 脸上末位“0”仍被圆顶切掉（模型侧裁切，非取景问题）；car3 脸四位全读；若要 car1 也全读可另案换脸源（整张脸须重审），等 MC 定。③车号按图纸“6200”（与系名 6020 不符，不改号）；貫通端用 net2 足高件（net1 自身件纵向拉伸 87% 禁用）；端件纵向 4–8% 各向异性属图纸自身。④car2：车顶贴图画弓、无 3D 菱形弓（全库惯例）；车顶两肩偏白按原图未改色；Y_BOT 1.0 m 与 car3 的 1.145 m 各按图纸，拼装裙线仍对齐。⑤car3：图纸各向异性（侧面／脸纵向约 16–17%、貫通端约 27%，图纸原样）；远侧小字镜像（skill 接受）；图纸轮径 0.916 m（实车 0.86 m）按图纸保留。</div>
 <div class="q">请 MC 定夺：三辆全新重建后图是否通过？（通过＝#16 结案；返工＝再返工）</div>
   <div class="cnote">MC 2026-12-05 09:40 verdict（#16 整车删除＋新智能体重做）：09:39“侧面重截”已被这条更晚更彻底的 verdict 覆盖，R11 已停；R10 三辆已删（index 884→883），R12 全新重建。</div>
+  <div class="cnote">MC 2026-12-05 11:50 verdict（461 第 12 轮返工页）：通过。</div>
   <div class="cimg"><img loading="lazy" src="img/16_kintetsu-6020_side.png" alt="整列侧面（显示序，左＝car3 鼻朝外、右＝car1 鼻朝外）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（显示序，左＝car3 鼻朝外、右＝car1 鼻朝外）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_kintetsu-6020_oblique.png" alt="斜视角（近端 car3 鼻朝外）"><div class="cap">斜视角（近端 car3 鼻朝外）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_kintetsu-6020_3dform.png" alt="三维形态（高斜视角，近端 car3）"><div class="cap">三维形态（高斜视角，近端 car3）</div></div>
