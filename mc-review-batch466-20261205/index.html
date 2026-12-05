@@ -68,8 +68,9 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-1" data-num="1" data-slug="jr-west-14-miyabi" data-orig="466批" data-v="batch466" data-status="pending">
   <div class="chead"><span class="num">#1</span> <span class="orig">466批</span> <span class="slug">jr-west-14-miyabi</span>
-  <span class="badge unpushed">🔧 返工</span></div>
+  <span class="badge pushed">✅ 通过</span></div>
   <div class="cnote">MC 2026-12-05 21:22 verdict（466批）：返工（其他：检查编组，司机室应该在整全列列车的首尾两头）。</div>
+  <div class="cnote">MC 2026-12-06 00:11 verdict（466批 R2 后）：通过（#1 jr-west-14-miyabi）。4 辆客车编组＋EF65 1115 单车均接受；EF65 同编组挂接三选一仍为另案，待 MC 定。</div>
   <div class="cnote">MC 2026-12-05 23:04 verdict（466批 R1 诊断后）：“那就按照现实当中的做”——主会话初判为 A（按现状通过），23:08 曾翻 ✅。</div>
   <div class="cnote">MC 2026-12-05 23:16 追补：“那就尽量按照现实当中的做”——主会话认定为纠正：需动手按实车编成补齐（B 补 EF65＋C 换端车 802），故 ✅ 撤回、恢复 🔧，R2 返工进行中。</div>
   <div class="cnote">R2（2026-12-05 23:19 派出）已做：C 完成——新 car4 スロフ14 802（克隆 car1 绕 Y 转 180°，三窗端朝外，md5 1ad2ac25），编成 3→4 辆 [801／オロ14 801／オロ14 803／802]，两端皆真端车；B 完成一半——EF65 1115 已新建已推（car5，md5 e85ecad1，16.53 m，特急色，车号图纸像素拼 "1115"），单车图见本卡下方。⚠️ EF65 未入编组：站内加载器 loadConsist 只认端车／中間车两种长度（app.js L13342 lenOf），两端车须同长；16.53 m 机车与 21.33 m 客车同编组必拉伸／压缩其一（EF65 拉 29% 或 802 压 22%），故本次只推 4 辆客车编组、机车单车待挂。挂接三选一等 MC 定：①修加载器认逐车 length_m（1 行改动、向后兼容，同修 Q28 等长度案）②EF65 独立 slug、客车编组保持 4 辆 ③接受拉伸／压缩（不推荐）。</div>
