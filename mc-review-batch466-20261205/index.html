@@ -55,9 +55,9 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <body>
 <header>
 <h1>466批 — 1 个新建模型审核</h1>
-<p class="stat">466批 · 2026-12-05 · 本页 1 卡 · 1 slug／3 辆 · index 892</p>
-<p>本页用途（一句话）：466批（MC 16:01 新口径“有图就直接做”）14系「みやび」3 辆子集的建成图，MC 定夺是否通过。只放建成图，不放返工前／对比图。</p>
-<p>⚠️ 实车为 1986 年和風客車 7 辆编成、已退役（余部鉄橋事故废车），本批按 MC 20:20 指令建图纸有的 3 辆子集。文件序按修正规则 [末车，中間车升序，首车]。不映射（映射另案）。</p>
+<p class="stat">466批 · 2026-12-05 · 本页 1 卡 · 1 slug／5 辆（4 辆客车入编组＋EF65 机车单车）· index 892</p>
+<p>本页用途（一句话）：466批（MC 16:01 新口径“有图就直接做”）14系「みやび」R2 返工图：客车 4 辆子集（两端皆真端车）＋EF65 1115 机车单车图，MC 定夺是否通过。只放建成图，不放返工前／对比图。</p>
+<p>⚠️ 实车为 1986 年和風客車 7 辆编成＋EF65 牵引、已退役（余部鉄橋事故废车），本批按 MC 23:16“尽量按照现实当中的做”补齐：客车 4 辆入编组（缺オロ14 802／804／805 无图不建）；EF65 已建好已推，但因站内加载器长度口径（见卡片说明）暂无法同编组挂接，挂接需 MC 定加载器方案。文件序按修正规则 [末车，中間车升序，首车]。不映射（映射另案）。</p>
 </header>
 <div class="filters" id="filters">
 <button data-f="all" class="on">全部 1</button>
@@ -72,16 +72,20 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
   <div class="cnote">MC 2026-12-05 21:22 verdict（466批）：返工（其他：检查编组，司机室应该在整全列列车的首尾两头）。</div>
   <div class="cnote">MC 2026-12-05 23:04 verdict（466批 R1 诊断后）：“那就按照现实当中的做”——主会话初判为 A（按现状通过），23:08 曾翻 ✅。</div>
   <div class="cnote">MC 2026-12-05 23:16 追补：“那就尽量按照现实当中的做”——主会话认定为纠正：需动手按实车编成补齐（B 补 EF65＋C 换端车 802），故 ✅ 撤回、恢复 🔧，R2 返工进行中。</div>
-  <div class="cnote">新建 3 辆。consist [car3,car2,car1]，显示序 [car1,car2,car3]，全长 64.98 m（14系「みやび」和風客車 3 辆子集（スロフ14 801／オロ14 801／オロ14 803 遊車））。只放建成图。</div>
-<div class="cnote">新 GLB car1 a7514549／car2 0611ff35／car3 6fc6b914，consist 93e8398e，index 892（891→892）。文件序按修正规则 [末车，中間车升序，首车]；三辆皆貫通端客车、无司机室。</div>
-<div class="cnote">orientation 关卡 NEEDS-REVIEW 人工签收：三辆皆貫通端、无司机端裙板材质；探针实测 car1 特征端 gang1t 在 min-z（显示外端 −z）、car3 特征端 gang3t 在 max-z（显示外端 +z），两端特征端朝外；car3 大窗经 SIDE_SWAP 置于 +X 面（审核侧视可见），门仍在 max-z 端、无镜像；car1 FLIP_Y180={1} 已 baked in GLB。</div>
-<div class="cnote">披露：实车 7 辆编成（1986-04-01 运行，1986-12-28 余部鉄橋事故全车大破、1987-02-10 废车，已退役），本批建图纸有的 3 辆子集（缺オロ14 802／804／805＋スロフ14 802，无图不建；无机车）；车号 801 页序推定、图纸无明文；p3 空调 5 台 vs 实车 4 台（按图纸建）；台车中心距 +9.5%（图纸拉伸）；car1 gang1t cover-fit 横向 1.33×（正视比例自然）；car3 gang3t 脸底 1–2 px 细白缝（零填充口径，不填）；p2 不是寝台车（窗为座席车大窗，图纸说明文为 14系通用说明）；不映射（映射另案）。</div>
+  <div class="cnote">R2（2026-12-05 23:19 派出）已做：C 完成——新 car4 スロフ14 802（克隆 car1 绕 Y 转 180°，三窗端朝外，md5 1ad2ac25），编成 3→4 辆 [801／オロ14 801／オロ14 803／802]，两端皆真端车；B 完成一半——EF65 1115 已新建已推（car5，md5 e85ecad1，16.53 m，特急色，车号图纸像素拼 "1115"），单车图见本卡下方。⚠️ EF65 未入编组：站内加载器 loadConsist 只认端车／中間车两种长度（app.js L13342 lenOf），两端车须同长；16.53 m 机车与 21.33 m 客车同编组必拉伸／压缩其一（EF65 拉 29% 或 802 压 22%），故本次只推 4 辆客车编组、机车单车待挂。挂接三选一等 MC 定：①修加载器认逐车 length_m（1 行改动、向后兼容，同修 Q28 等长度案）②EF65 独立 slug、客车编组保持 4 辆 ③接受拉伸／压缩（不推荐）。</div>
+  <div class="cnote">新建 4 辆客车＋1 辆机车。consist [car4,car2,car3,car1]，显示序 [car1,car2,car3,car4]，全长 86.80 m（14系「みやび」和風客車 4 辆子集（スロフ14 801／オロ14 801／オロ14 803 遊車／スロフ14 802））。只放建成图。</div>
+<div class="cnote">新 GLB car1 a7514549／car2 0611ff35／car3 6fc6b914（均未动）／car4 1ad2ac25（新，克隆 car1 绕 Y 180°）／car5 EF65 e85ecad1（新，16.53 m），consist 2038d233（4 辆），index 892 不变。文件序按修正规则 [末车，中間车升序，首车]；四辆客车皆貫通端、无司机室；机车两端皆司机室。</div>
+<div class="cnote">orientation 关卡 NEEDS-REVIEW 人工签收：四辆客车皆貫通端、无司机端裙板材质；探针实测 car1 特征端 gang1t 在 min-z（显示外端 −z）、car4 特征端 gang1t 在 max-z（显示外端 +z），两端特征端朝外；car4 为 car1 绕 Y 转 180° 克隆（贴图零改动，两侧面视觉几乎相同）；car3 大窗经 SIDE_SWAP 置于 +X 面（审核侧视可见），门仍在 max-z 端、无镜像；car1 FLIP_Y180={1} 已 baked in GLB。EF65 单车探针通过（两端皆司机端，外端 cab1b 在 min-z、连挂端 cab1t 在 max-z；入编后关卡可判）。</div>
+<div class="cnote">披露：实车 7 辆客车＋EF65 牵引（1986-04-01 运行，1986-12-28 余部鉄橋事故全车大破、1987-02-10 废车，已退役）；本轮客车 4 辆子集（缺オロ14 802／804／805 无图不建）；802 无图纸、由 801 克隆（外观相同，差异在室内天花板；car1 贴图无 "801" 数字像素，无需改号）；EF65 1115 为 JR 东日本车（任务书 "JR 西日本" 有误）；"1986 年牵引みやび"按 R1 诊断，未独立找到直接出处；EF65 图纸车号 1041，车号用图纸内 "EF65" 的 "5" 拼成 "1115"（图纸像素，无照片像素）；EF65 与 car1 间 Y_BOT 有 0.15 m 台阶（机车 1.0 m／客车 0.85 m，图纸优先）；p3 空调 5 台 vs 实车 4 台（按图纸建）；台车中心距 +9.5%（图纸拉伸）；car1 gang1t cover-fit 横向 1.33×（正视比例自然）；car3 gang3t 脸底 1–2 px 细白缝（零填充口径，不填）；p2 不是寝台车；不映射（映射另案）。</div>
 <div class="q">请 MC 定夺：建成图是否通过？</div>
-  <div class="cimg"><img loading="lazy" src="img/01_jr-west-14-miyabi_side.png" alt="整列侧面（+X，显示序，左 car3 遊車／中 car2／右 car1）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（+X，显示序，左 car3 遊車／中 car2／右 car1）</div></div>
-  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_oblique.png" alt="斜视角（car3 遊車在近端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">斜视角（car3 遊車在近端）</div></div>
-  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_3dform.png" alt="三维形态（车顶 5 台空调×3）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">三维形态（车顶 5 台空调×3）</div></div>
+  <div class="cimg"><img loading="lazy" src="img/01_jr-west-14-miyabi_side.png" alt="整列侧面（+X，显示序，左 car4 802／car3 遊車／car2／右 car1 801）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（+X，显示序，左 car4 802／car3 遊車／car2／右 car1 801）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_oblique.png" alt="斜视角（car4 802 在近端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">斜视角（car4 802 在近端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_3dform.png" alt="三维形态（4 辆编组，车顶在位）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">三维形态（4 辆编组，车顶在位）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_car1_end.png" alt="car1 外端正视（スロフ14 801 三窗端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">car1 外端正视（スロフ14 801 三窗端）</div></div>
-  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_car3_end.png" alt="car3 外端正视（オロ14 803 遊車 gang3t 端）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">car3 外端正视（オロ14 803 遊車 gang3t 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-west-14-miyabi_car4_end.png" alt="car4 外端正视（スロフ14 802 三窗端，克隆 car1）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">car4 外端正视（スロフ14 802 三窗端，克隆 car1）</div></div>
+  <div class="cev"><div class="cevlab">EF65 1115 单车图（已建好已推，暂未入编组——见卡片说明）</div><img loading="lazy" src="img/02_ef65_1115_face.png" alt="EF65 1115 外端正视（特急色，EF65 1115）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">EF65 1115 外端正视（特急色，"EF65 1115"）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_ef65_1115_side.png" alt="EF65 1115 侧视（蓝身奶油端，JR 标志）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">EF65 1115 侧视（蓝身奶油端，JR 标志）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/02_ef65_1115_oblique.png" alt="EF65 1115 斜视角（两端司机脸、受电弓在位）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">EF65 1115 斜视角（两端司机脸、受电弓在位）</div></div>
 <div class="cbtns">
     <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
     <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
