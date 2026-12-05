@@ -21,20 +21,21 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <p><b>组数口径</b>：未覆盖组数＝缺口核实 universe.json（b-demand-universe）主站引擎（names→lines→rules，v2）下的该线未覆盖 trip group 数。<b>各线组数不可直接相加</b>（一个 trip group 可跨多条线）；总数只计键数，不计组数。</p>
 <h2>总数（先说答案）</h2>
 <table><thead><tr><th>表</th><th>内容</th><th>数量</th></tr></thead><tbody>
-<tr><td>表①</td><td>待加 <b>lines 键</b></td><td><b>46 条</b>（§2 的 32 条＋新增核实 14 条）</td></tr>
-<tr><td>表②</td><td>待加 <b>names 键</b></td><td><b>4 个</b></td></tr>
-<tr><td>表③</td><td>改指现有键（re-point，改目标）</td><td><b>6 条</b>（八高線 1＋東武 5）</td></tr>
-<tr><td>表④</td><td>死键修复（改名／删除）</td><td><b>7 个</b>（改名 2＋删除 5）</td></tr>
+<tr><td>表①</td><td>待加 <b>lines 键</b></td><td><b>44 条</b>（原 46 条：#2 改指 8300、#45／#46 改指 227-500；#11 田沢湖線、#27 築港線暂不加）</td></tr>
+<tr><td>表②</td><td>待加 <b>names 键</b></td><td><b>3 个</b>（原 4 个：#3 やまびこ不新增）</td></tr>
+<tr><td>表③</td><td>改指现有键（re-point，改目标）</td><td><b>5 条</b>（原 6 条：#1 八高線不改指）</td></tr>
+<tr><td>表④</td><td>死键修复（改名／删除）</td><td><b>7 个</b>（改名 2＋删除 5；#6 接替目标改为 227-500）</td></tr>
 <tr><td>表⑤</td><td>已完成对照（465 已加）</td><td><b>1 条</b>（但键名形式有误，见备注）</td></tr>
 <tr><td>表⑥</td><td>不列入／待定</td><td><b>6 项</b></td></tr>
-<tr><td><b>合计数据动作</b></td><td><b>表①＋②＋③＋④</b></td><td><b>63 个</b></td></tr>
+<tr><td><b>合计数据动作</b></td><td><b>表①＋②＋③＋④</b></td><td><b>59 个</b>（原 63 个；复核修正后可直接执行）</td></tr>
 </tbody></table>
+<p>&gt; <b>复核修正（2026-12-05 20:47，MC 20:37 指令）</b>：本清单已按网上信息逐项复核，✅ 确认 49 项、⚠️ 纠正 8 项、❓ 查不清 0 项。<b>最要紧的两处纠正</b>：① 八高線改指不成立——HB-E220 只跑高麗川–高崎非电化段，八王子–高麗川电化段现役仍为 E231-3000，改指会把整段误指；② 山陽線／山陽本線目标应为 227-500「Urara」而非 225-100（225 只到上郡，岡山地区主力是 Urara）。另：京都線・千里線・嵐山線→8300（1300系 8両固定无法入嵐山線）；築港線无模型（9100 不在库）；田沢湖線番台错（库里 701 是狭轨 1000番台，线用标准轨 5000番台）；やまびこ不新增 names 键（E5 为主役）；福塩線 105系结论不变（前提纠正：105 仍在跑）。详见末尾“复核修正”节。</p>
 <hr>
 <h2>表① 待加 lines 键（46 条）</h2>
 <h3>①-A 缺口核实 §2 的 32 条（全部仍待加，逐键核实无一已加）</h3>
 <table><thead><tr><th>#</th><th>线（tmaps 裸名）</th><th>目标 slug</th><th>slug 在库</th><th>未覆盖组数（主站）</th><th>备注</th></tr></thead><tbody>
 <tr><td>1</td><td>小田原線・江ノ島線</td><td>odakyu-3000</td><td>✅ consist 在</td><td>589</td><td></td></tr>
-<tr><td>2</td><td>京都線・千里線・嵐山線</td><td>hankyu-1300</td><td>✅</td><td>484</td><td></td></tr>
+<tr><td>2</td><td>京都線・千里線・嵐山線</td><td>hankyu-8300</td><td>✅</td><td>484</td><td><b>复核修正</b>：原 hankyu-1300 错——1300系 8両固定編成，嵐山線通常 4両編成无法入线；8300系跑京都本線・千里線・嵐山線＋堺筋線（嵐山線 4連×4本，2026-04-14 起営業運転）。hankyu-8300 在库</td></tr>
 <tr><td>3</td><td>東北線</td><td>jr-east-series-e233-3000</td><td>✅</td><td>841</td><td></td></tr>
 <tr><td>4</td><td>本線・網干線</td><td>sanyo-6000</td><td>✅</td><td>557</td><td></td></tr>
 <tr><td>5</td><td>東北本線</td><td>jr-east-series-e233-3000</td><td>✅</td><td>339</td><td>与 #3 同 slug</td></tr>
@@ -43,7 +44,7 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td>8</td><td>名城線・名港線</td><td>nagoyasub-2000</td><td>✅</td><td>127</td><td></td></tr>
 <tr><td>9</td><td>総武本線</td><td>jr-east-e235-1000-series</td><td>✅</td><td>122</td><td>与 #6 同 slug</td></tr>
 <tr><td>10</td><td>宇野線</td><td>jr-west-213</td><td>✅</td><td>110</td><td></td></tr>
-<tr><td>11</td><td>田沢湖線</td><td>jr-east-701</td><td>✅</td><td>268</td><td></td></tr>
+<tr><td>11</td><td>田沢湖線</td><td>—（暂不加）</td><td>⚠️</td><td>268</td><td><b>复核修正</b>：原 jr-east-701 错——库里 701 是「701系1000番台 仙台色」狭轨 2 辆；田沢湖線 1997 年标准轨化后只用 701系5000番台，库里无 5000番台模型。待 MC 定（接受 1000番台暂代须披露／另建 5000番台）</td></tr>
 <tr><td>12</td><td>城端線</td><td>jr-west-kiha47</td><td>✅</td><td>74</td><td></td></tr>
 <tr><td>13</td><td>呉線</td><td>jrw227-0</td><td>✅</td><td>324</td><td></td></tr>
 <tr><td>14</td><td>大阪モノレール線・国際文化公園都市モノレール線（彩都線）</td><td>osakamono-3000</td><td>✅</td><td>61</td><td>与 #24 同 slug 不同键名</td></tr>
@@ -52,20 +53,20 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td>17</td><td>阪急京都本線</td><td>hankyu-1300</td><td>✅</td><td>39</td><td>与 #2 同 slug</td></tr>
 <tr><td>18</td><td>近鉄山田線</td><td>kintetsu-2610</td><td>✅</td><td>36</td><td></td></tr>
 <tr><td>19</td><td>西神線・山手線・北神線</td><td>tf2-kobe-6000-6car</td><td>✅（tf2 占位）</td><td>34</td><td>tf2 模型按口径算已覆盖</td></tr>
-<tr><td>20</td><td>福塩線</td><td>jr-west-105</td><td>✅</td><td>39</td><td></td></tr>
+<tr><td>20</td><td>福塩線</td><td>jr-west-105</td><td>✅</td><td>39</td><td><b>复核前提纠正</b>：2019 年被 227系取代的是和歌山／广岛地区 105系；福塩線岡山地区 105系 0番台截至 2026年11月仍在跑，227-500 不跑福塩線。结论 ✅ 不变</td></tr>
 <tr><td>21</td><td>氷見線</td><td>jr-west-kiha40</td><td>✅</td><td>25</td><td></td></tr>
 <tr><td>22</td><td>境線</td><td>jr-west-kiha40</td><td>✅</td><td>24</td><td>与 #21 同 slug</td></tr>
 <tr><td>23</td><td>金沢シーサイドライン</td><td>yokohamaseaside-2000</td><td>✅</td><td>21</td><td></td></tr>
 <tr><td>24</td><td>大阪モノレール線</td><td>osakamono-3000</td><td>✅</td><td>20</td><td>与 #14 同 slug；注意主站名是“大阪モノレール線”，现行键是“大阪モノレール本線／彩都線”（osakamono-3000），与本条键名不同，需另加</td></tr>
 <tr><td>25</td><td>小野田線</td><td>jr-west-123</td><td>✅</td><td>9</td><td></td></tr>
 <tr><td>26</td><td>各務原線</td><td>meitetsu-9500-series</td><td>✅</td><td>6</td><td></td></tr>
-<tr><td>27</td><td>築港線</td><td>meitetsu-100</td><td>✅</td><td>6</td><td></td></tr>
+<tr><td>27</td><td>築港線</td><td>—（暂不加）</td><td>⚠️</td><td>6</td><td><b>复核修正</b>：原 meitetsu-100 错——100系为地下鉄直通 6両固定，只跑犬山線・豊田線・鶴舞線直通，不跑築港線；正确目标 meitetsu-9100（9100系 2両編成）不在 index（无图纸）。该键暂无法落地，另案</td></tr>
 <tr><td>28</td><td>会津鬼怒川線</td><td>aidu-at700</td><td>✅</td><td>6</td><td></td></tr>
 <tr><td>29</td><td>伊勢線</td><td>ise-ise3</td><td>✅</td><td>71</td><td></td></tr>
 <tr><td>30</td><td>藤崎線</td><td>kumamotodentetu-01</td><td>✅</td><td>4</td><td></td></tr>
 <tr><td>31</td><td>ユーカリが丘線</td><td>yamaman-1000</td><td>✅</td><td>3</td><td></td></tr>
 <tr><td>32</td><td>岩徳線</td><td>jr-west-kiha40</td><td>✅</td><td>46</td><td>与 #21 同 slug</td></tr>
-<tr><td><b>小计</b></td><td><b>32 条线</b></td><td><b>26 个 distinct slug</b></td><td><b>全部在库</b></td><td><b>4,953 组（各线合计，非严格相加）</b></td><td></td></tr>
+<tr><td><b>小计</b></td><td><b>32 条线（可直接加 30 条；#11 田沢湖線、#27 築港線暂不加）</b></td><td><b>26 个 distinct slug</b></td><td><b>全部在库</b></td><td><b>4,953 组（各线合计，非严格相加）</b></td><td></td></tr>
 </tbody></table>
 <h3>①-B 新增核实 14 条（缺口核实后纠正＋464/465/HB-E220 新模型）</h3>
 <table><thead><tr><th>#</th><th>线（tmaps 裸名）</th><th>目标 slug</th><th>slug 在库</th><th>未覆盖组数（主站）</th><th>备注</th></tr></thead><tbody>
@@ -81,30 +82,30 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td>42</td><td>筑波山鋼索鉄道線</td><td>tsukuba-cable</td><td>✅</td><td>6</td><td>模型已建、0 引用</td></tr>
 <tr><td>43</td><td>可部線</td><td>jrw227-0</td><td>✅</td><td>179</td><td>错映射修正：缺口核实 §3 称“规则 23 兜底显示 225-100”，但系统数据不支持——rules[23] 仅覆盖 100 组且全是山陽本線；universe：可部線 179/179 组未覆盖（主站＋测试站皆然），reconciliation 分类为 A 类真缺口。本条是“加键即纠正”</td></tr>
 <tr><td>44</td><td>成田空港線</td><td>jr-east-e259-series-n-ex-1683535411-jr-east-e259-series-nex-crp-6cf9a67b</td><td>✅（12 辆实模）</td><td>0（规则兜底但车型错）</td><td>错映射修正：现经规则显示 E235-1000／209，应为 N&#x27;EX E259。取 12 辆版，与既有 names 键“成田エクスプレス”所指同一 slug 保持一致（6 辆版 jr-east-e259-series-n-ex 为备选）</td></tr>
-<tr><td>45</td><td>山陽線</td><td>jrw225-100-aaloc-4cars</td><td>✅</td><td><b>1,800</b></td><td><b>本次最大单项</b>：缺口核实 §3 称“规则 23 兜底”，但 rules[23] 的 all 只有“山陽本線”，不匹配“山陽線”；universe：山陽線 2,434 组中 1,800 组未覆盖；reconciliation 分类为 B2 类真缺口（短名，主站用全名但全名亦无键）。与 rules[23] 目标同一 slug，保持一致</td></tr>
-<tr><td>46</td><td>山陽本線</td><td>jrw225-100-aaloc-4cars</td><td>✅</td><td>0（规则已覆盖）</td><td>双保险：现行 rules[23] 已覆盖其 100 组；加 lines 键防规则失效。与 rules[23] 目标同一 slug。注意死键“山陽本線 (A)”指向另一车型 223-2000-8，见表④ #6（须二选一）</td></tr>
+<tr><td>45</td><td>山陽線</td><td>jrw227-500</td><td>✅</td><td><b>1,800</b></td><td><b>复核修正</b>：原 jrw225-100 错——225系山陽本線定期运用只到上郡（兵庫县），不进岡山地区；岡山地区（姫路–三原）现役主力是 227系500番台「Urara」（2023-07-22 起）。jrw227-500 在库（consist「227系500番台「Urara」」，3 辆）</td></tr>
+<tr><td>46</td><td>山陽本線</td><td>jrw227-500</td><td>✅</td><td>0（规则已覆盖）</td><td><b>复核修正</b>：原 jrw225-100 改为 jrw227-500（与 #45 一致）。双保险：现行 rules[23] 已覆盖其 100 组；加 lines 键防规则失效。注意死键“山陽本線 (A)”指向另一车型 223-2000-8，见表④ #6（须二选一——复核结论：两者皆非岡山地区代表，二选一不成立，接替目标改为 227-500）</td></tr>
 <tr><td><b>小计</b></td><td><b>14 条线</b></td><td></td><td></td><td><b>约 2,091 组（①-A 外新增覆盖；成田／宇都宮／山陽本線／黒部峡谷 0 组）</b></td><td></td></tr>
 </tbody></table>
-<p><b>表①合计：46 条 lines 键。</b></p>
+<p><b>表①合计：44 条 lines 键可直接加（原 46 条；#11 田沢湖線、#27 築港線暂不加）。</b></p>
 <hr>
 <h2>表② 待加 names 键（4 个）</h2>
 <table><thead><tr><th>#</th><th>车次名</th><th>目标 slug</th><th>slug 在库</th><th>备注</th></tr></thead><tbody>
 <tr><td>1</td><td>アルペン特急</td><td>toyamatihou-14760</td><td>✅ consist 在</td><td>缺口核实 §2 原列；names 无此键。注意 slug 是 toyamatihou-14760（两 u），与 toyamatiho-10030（一 u）不要混淆</td></tr>
 <tr><td>2</td><td>SLばんえつ</td><td>jr-east-12-slbanetsu</td><td>✅（465 已补齐 7 辆）</td><td>12系客車已建并通过（465 P2）；C57 本体仍无模型无图——本 names 键先指客車模型（牵引机待 C57 图纸），须 MC 知悉</td></tr>
-<tr><td>3</td><td>やまびこ</td><td>jr-east-e2-1000</td><td>✅（464 新建，R1 鼻型已通过）</td><td>E2 已建并通过；names 无此键</td></tr>
+<tr><td>3</td><td>やまびこ</td><td>—（不新增）</td><td>⚠️</td><td><b>复核修正</b>：E2 确实跑やまびこ，但只是少数（2026-03-14 改正后定期 99／72 号两班＋临時，后扩至约 9 班）；やまびこ使用车种 E2／E5／E6 三种，<b>E5 为主役</b>。blanket names 键会把绝大多数 E5 担当的やまびこ误指为 E2——不新增，やまびこ沿用東北新幹線 rules→E5</td></tr>
 <tr><td>4</td><td>なすの</td><td>jr-east-e2-1000</td><td>✅</td><td>与 #3 同 slug；E2 与やまびこ共用 J 编成</td></tr>
-<tr><td><b>小计</b></td><td><b>4 个 names 键</b></td><td></td><td></td><td>SL冬の湿原不在此表（模型未齐，见表⑥）</td></tr>
+<tr><td><b>小计</b></td><td><b>3 个 names 键可直接加</b>（原 4 个；#3 やまびこ不新增）</td><td></td><td></td><td>SL冬の湿原不在此表（模型未齐，见表⑥）</td></tr>
 </tbody></table>
 <hr>
 <h2>表③ 改指现有键（6 条，改目标、不新增键）</h2>
 <table><thead><tr><th>#</th><th>键（lines）</th><th>现指</th><th>改指</th><th>备注</th></tr></thead><tbody>
-<tr><td>1</td><td>八高線</td><td>jr-east-e231-3000-series</td><td><b>jr-east-hb-e220</b></td><td>HB-E220 返工已通过（19:48）。注意 rules[19] 亦指 E231-3000（八高線）：改 lines 键后 lines 优先，显示即纠正；为彻底一致，rules[19] 亦应同步改指（或注明保留作兜底）</td></tr>
+<tr><td>1</td><td>八高線</td><td>jr-east-e231-3000-series</td><td><b>不改指，维持 E231-3000</b></td><td><b>复核修正（最严重的一处）</b>：HB-E220 是混合动力柴油车，只跑<b>高麗川–高崎非电化段</b>（2025-12-01 起，置换キハ110系）；E231-3000 是直流电车，跑<b>八王子–高麗川电化段</b>，截至 2025/03/15 改正仍现役 6 编成 24 辆，无撤出记录。两者运用区间互不重叠；若执行改指，八王子–高麗川段全部班次将被误指为 HB-E220。HB-E220 映射须另案分段处理（高麗川–高崎段分段键／规则）</td></tr>
 <tr><td>2</td><td>亀戸線</td><td>tobu-8000</td><td><b>tobu-10000-2cars</b></td><td>463 prep 核实：8000系 8500型 2 辆已于 2025-07-22 运用終了；10000系 2両版已建并通过（465 P3）。越生線不动（仍为 8000系）</td></tr>
 <tr><td>3</td><td>東武大師線</td><td>tobu-8000</td><td><b>tobu-10000-2cars</b></td><td>同上。注意本键是带前缀的既有键名，改键时按现行键名改，不要改名</td></tr>
 <tr><td>4</td><td>佐野線</td><td>tobu-8000</td><td><b>tobu-10000-2cars</b></td><td>同上</td></tr>
 <tr><td>5</td><td>小泉線</td><td>tobu-8000</td><td><b>tobu-10000-2cars</b></td><td>同上</td></tr>
 <tr><td>6</td><td>桐生線</td><td>tobu-8000</td><td><b>tobu-10000-2cars</b></td><td>同上</td></tr>
-<tr><td><b>小计</b></td><td><b>6 条改指</b></td><td></td><td></td><td>均标注“待 MC 批”（463 交付时约定建完通过后另派数据专案；现建模已通过）</td></tr>
+<tr><td><b>小计</b></td><td><b>5 条改指可直接执行</b>（原 6 条；#1 八高線不改指）</td><td></td><td></td><td>均标注“待 MC 批”（463 交付时约定建完通过后另派数据专案；现建模已通过）</td></tr>
 </tbody></table>
 <hr>
 <h2>表④ 死键修复（7 个）</h2>
@@ -115,7 +116,7 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td>3</td><td>御岳登山ケーブル</td><td>mitaketozan</td><td><b>删除</b></td><td>—</td><td>御岳登山鉄道／御岳山／御岳登山ヶーブル均不在 tmaps 需求全集内（无班次）；改名也无处可去。模型 mitaketozan 留在 index，不动</td></tr>
 <tr><td>4</td><td>川越線(川越-高麗川間)</td><td>jr-east-e231-3000-series</td><td><b>删除</b></td><td>—</td><td>川越線已有 rules[20]→E231-3000（与死键同型）＋rules[6] 赤羽線→e233-7000（埼京直通）。<b>改名为“川越線”是错的</b>：lines 键优先于 rules，会把埼京直通班次也改成 E231-3000（回归）。删键即可，显示不变</td></tr>
 <tr><td>5</td><td>福知山線 (福知山 =&gt; 尼崎)</td><td>jrw207n-haloc-4-3-cars</td><td><b>删除</b></td><td>—</td><td>纯重复：裸名“福知山線”已存在且指同一 slug（jrw207n-haloc-4-3-cars，tmaps 611 组已覆盖）。删死键，显示不变</td></tr>
-<tr><td>6</td><td>山陽本線 (A)</td><td>223-2000-8</td><td><b>删除</b>（与表① #46 二选一）</td><td>由表① #46 接替</td><td>本死键若改名为“山陽本線”会指向 223-2000-8，与 rules[23] 目标 jrw225-100-aaloc-4cars 冲突。推荐：删死键、按表① #46 加 山陽本線→jrw225-100-aaloc-4cars（与规则一致；rules[23] 注释亦称“223/225 混在，取 225-100”）。若 MC 要 223-2000-8，则反过来</td></tr>
+<tr><td>6</td><td>山陽本線 (A)</td><td>223-2000-8</td><td><b>删除</b>（二选一不成立）</td><td>由表① #46 接替（目标改为 jrw227-500）。<b>复核修正</b>：223系1000／2000番台山陽本線定期运用亦只到上郡，与 225系同一区间、共通运用——两者皆非岡山地区代表。山陽本線现役分段：米原–上郡 223／225 共通运用；姫路–三原 227-500 Urara；福山–新山口 227-0 Red Wing；岩国–下关 227-500「Kizashi」。删死键、按表① #46 加 山陽本線→jrw227-500</td></tr>
 <tr><td>7</td><td>南海電気鉄道空港線 (関西空港 =&gt; 泉佐野)</td><td>tf2-nankai-8300-4car</td><td><b>删除</b></td><td>—</td><td>南海空港線／南海電気鉄道空港線均不在 tmaps 需求全集内；改名无处可去。南海机场线班次若有，应在 南海本線（已指 nankai9513、已覆盖）或 関西空港線（表① #36）名下</td></tr>
 <tr><td><b>小计</b></td><td><b>7 个</b></td><td></td><td><b>改名 2＋删除 5</b></td><td></td><td></td></tr>
 </tbody></table>
@@ -139,4 +140,12 @@ code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:12px}
 <ol><li><b>山陽線不是“已兜底”，是真缺口（最大单项）</b>：GAP-LIST §3 称山陽線由 rules[23] 兜底，但 rules[23] 的 all 只有“山陽本線”，不匹配“山陽線”；universe：山陽線 2,434 组中 1,800 组未覆盖；reconciliation 分类为 B2 类真缺口（短名，主站用全名但全名亦无键）。表① #45 按真缺口列入。</li><li><b>可部線不是“规则兜底显示 225-100”，是真缺口</b>：GAP-LIST §3／REPORT L79 称可部線经规则 23 显示 225-100，但 rule:23 在主站引擎下仅覆盖 100 组且全是山陽本線；universe：可部線 179/179 组未覆盖（主站＋测试站皆然），reconciliation 分类为 A 类真缺口。表① #43 按真缺口列入（加键即纠正）。</li><li><b>465 的井川線键名形式有误</b>：465 加的是“大井川鐵道井川線”（运营商前缀名），但 tmaps 线名是裸名“井川線”（universe：井川線 has_key=false、27 组未覆盖）。该键不命中，须补裸名键（表① #39）。教训与 12-02 大翻案相同：lines 键必须用 tmaps 裸名。</li><li><b>任务书拟的缆车键名不是 tmaps 名</b>：任务书拟的“坂本ケーブル線／高野山ケーブル線／箱根登山ケーブル／筑波山ケーブル”均不在 tmaps 需求全集内。实测 tmaps 名：坂本→<b>比叡山鉄道線</b>、箱根→<b>箱根登山ヶーブル</b>（ヶ）、筑波山→<b>筑波山鋼索鉄道線</b>；高野山无独立 tmaps 名，在通用“鋼索線”组内（见表⑥ #3）。表① 按实测名列入。</li><li><b>成田空港線 E259 取 12 辆版</b>：既有 names 键“成田エクスプレス”所指是 12 辆版 slug（jr-east-e259-series-n-ex-…-crp-6cf9a67b）；lines 键取同一 slug，保持名／线一致。6 辆版 jr-east-e259-series-n-ex 为备选。</li></ol>
 <h2>核实方法（总账）</h2>
 <ul><li>基线：models-pipeline HEAD 08f4e9c2；model_map lines 623／names 45／rules 25；index 891。</li><li>逐键核实：Python 脚本逐条查 model_map（键存在与否＋现值）＋index（slug 在库＋consist.json 存在）。§2 的 32 条全部确认仍待加；新增 14 条逐条确认键不存在、slug 在库。</li><li>需求侧：缺口核实 universe.json（513 条 tmaps 线）逐线取未覆盖组数；reconciliation 分类（A/B2 真缺口）交叉核对。</li><li>811：子专员上网核实 ja.wikipedia 811系运用节＋en.wikipedia 佐世保線条目（结论 B，见 REPORT.md）。</li><li>未逐条核实的：§2 各线的组／班数沿用缺口核实值（已用 universe 逐线复核未覆盖组数）；爱称缺口全量未算（journey 无爱称字段，GAP-LIST 已注明）。</li></ul>
+<h2>复核修正（2026-12-05 20:47，MC 20:37 指令“结合网上的信息，查清楚复核”）</h2>
+<p>复核方法：5 组并行（A JR东／B JR西／C 大手私铁・地铁／D 地方私铁・缆车・巴士／E 九州＋车次名＋東武改指），每项查目标车型日文 Wikipedia「運用」节（优先 ja.wikipedia）或运营商资料，确认该车型现役是否真跑对应线路；总协调员另做独立核查。<b>结论：57 项（58 个键动作）中 ✅ 确认 49 项（50 个键动作）、⚠️ 纠正 8 项、❓ 查不清 0 项。</b> 纠正后可直接执行的动作由 63 个减为 <b>59 个</b>（表① 44 条＋表② 3 个＋表③ 5 条＋表④ 7 个），另有 4 项不执行／待定。</p>
+<h3>8 项纠正</h3>
+<ol><li><b>八高線改指不成立（表③ #1，最严重）</b>：HB-E220 只跑高麗川–高崎非电化段（2025-12-01 起，置换キハ110系）；E231-3000 跑八王子–高麗川电化段，截至 2025/03/15 改正仍现役 6 编成 24 辆。两者区间互不重叠；改指会把八王子–高麗川全部班次误指为 HB-E220。<b>不改指，维持 E231-3000</b>；HB-E220 映射另案分段处理。出处：en.wikipedia HB-E220（Lines served Hachikō Line (Komagawa – Takasaki)）；ja.wikipedia 八高線；4gousya 八高線・川越線编成表。</li><li><b>山陽線／山陽本線目标错（表① #45／#46，最大单项 1,800 组）</b>：225系山陽本線定期运用只到上郡，不进岡山地区；岡山地区（姫路–三原）现役主力是 227系500番台「Urara」（2023-07-22 起）。<b>两条键均改指 jrw227-500</b>（在库，consist「227系500番台「Urara」」，3 辆）。出处：ja.wikipedia 225系「運用」2026-03-14 定期运用表；ja／zh 227系 500番台节；tmaps 数据：主导线为山陽線的 202 个 tmap 中岡山 74／倉敷 61／広島 59，岡山地区占主导。</li><li><b>山陽本線二选一本身不成立（表④ #6）</b>：223系1000／2000番台山陽本線亦只到上郡，与 225系同一区间、共通运用——两者皆非岡山地区代表。<b>删死键不变，接替目标改为 jrw227-500</b>（与 #46 一致）。</li><li><b>京都線・千里線・嵐山線改指 8300系（表① #2）</b>：1300系为 8両固定編成，嵐山線通常 4両編成，1300系无法入线。8300系跑京都本線・千里線・嵐山線＋堺筋線（嵐山線 4連×4本，2026-04-14 起営業運転）。<b>改指 hankyu-8300</b>（在库）。#17 阪急京都本線→hankyu-1300 不变。</li><li><b>築港線无模型（表① #27）</b>：meitetsu-100 为地下鉄直通 6両固定，不跑築港線；正确目标 meitetsu-9100（9100系 2両編成）不在 index（无图纸）。<b>该键暂无法落地，另案</b>。</li><li><b>田沢湖線番台错误（表① #11）</b>：jr-east-701 consist 名为「701系1000番台 仙台色」（狭轨）；田沢湖線 1997 年标准轨化后只用 701系5000番台，库里无 5000番台模型。<b>该键暂不加，待 MC 定</b>（接受 1000番台暂代须披露／另建 5000番台）。</li><li><b>やまびこ names 键不新增（表② #3）</b>：E2 确实跑やまびこ，但只是少数（定期 99／72 号两班＋临時，后扩至约 9 班）；やまびこ使用车种 E2／E5／E6 三种，<b>E5 为主役</b>。<b>不新增 blanket names 键</b>，やまびこ沿用東北新幹線 rules→E5。なすの→E2-1000 ✅ 保留（なすの是 E2 中心运用）。</li><li><b>福塩線 105系前提纠正（结论 ✅ 不变）</b>：任务书前提「105系已于 2019–2020 年由 227系取代」是错的——2019 年被取代的是和歌山／广岛地区 105系；福塩線岡山地区 105系 0番台截至 2026年11月仍在跑，227-500 不跑福塩線。福塩線→105 ✅ 成立。</li></ol>
+<h3>其余注记（不改结论，执行／另案时须知道）</h3>
+<ul><li>odakyu-3000 模型是 3000形（2代）通勤型，非 30000形 EXE；线键 ✅ 成立的理由是通勤型跑两线普通／急行。</li><li>8000系8500型撤出日期“2025-07-22”未能在来源中直接证实（最后营业运用 7月21日、废车回送 7月23日）；建议改为“2025年7月下旬”或删去具体日期。不影响東武 5 线改指。</li><li>分段另案：E235-1000（総武本線只到成東）、E233-3000（東北本線只到宇都宮）、総武線键名定义（快速线 vs 中央・総武緩行線）。</li><li>rules[20] 川越線适用范围：裸线名全线适用会把大宮–川越段误指为 E231-3000（实为 E233-7000），建议另案核对。</li><li>宇野線未来：213系现役 ✅，但 227-500 自 2023-07-22 起同区间运行、逐步取代；未来追求主力代表性时改指 227-500，现阶段不纠正。</li><li>DD20 版本暂代：井川線 ✅，但模型是国铁原型机、井川線现役是 DD201–DD206——对应关系成立，版本差异属已知暂代（MC 16:01 口径），加键时须披露。</li><li>箱根 tmaps 拼写「箱根登山ヶーブル」（ヶ）未在维基页面独立核实，车型↔线路对应 ✅，不影响加键。</li><li>时效性：105／213／115系均处于被 227-500 逐步取代中；城端／氷見線 2028 年换车移管——本表结论以 2026-12-05 查到的最新页面为准。</li></ul>
+<h3>未决项（须 MC 定，8 项）</h3>
+<ol><li>纠正后 59 个动作是否执行（表① 44 条＋表② 3 个＋表③ 5 条＋表④ 7 个；目标已按纠正更新）。</li><li>田沢湖線：接受 1000番台暂代（须披露）还是另建 5000番台模型。</li><li>築港線：接受现状（不加键）还是另寻 9100 图纸／用其他 2両編成车型暂代。</li><li>HB-E220 分段：高麗川–高崎段如何映射（分段键／规则另案）；八王子–高麗川段维持 E231-3000。</li><li>やまびこ：不新增 names 键（沿用 rules→E5）；按班次分流另案。</li><li>rules[20] 川越線适用范围另案核对。</li><li>宇野線未来改指 227-500（现阶段不纠正）。</li><li>分段另案：E235-1000／E233-3000／総武線键名定义。</li></ol>
 </body></html>
