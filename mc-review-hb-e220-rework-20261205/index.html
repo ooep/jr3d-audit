@@ -73,8 +73,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <div class="cnote">返工内容（MC 2026-12-05 18:41 报“HB-E220系司机室贴图上下颠倒了”，主会话核实属实）：两辆车 front 司机脸下半部上下颠倒——图纸脸件本身下半部印反，模型照图纸原样裁切即错。修法：front 贴图行 77–462 整行倒序（行先表示器以下翻正，车顶＋行先不动；整张翻是错的）。car1 新 GLB 4fd3832e（提交 25237b0b）、car2 新 GLB a0e80d7a（提交 dea87fd8）；两车新 front 贴图逐字节相同（aef05e03）。</div>
 <div class="cnote">翻转后实测：标示灯行 90–97（行先正下方、窗户上方）、风挡行 107–277（上半部）、绿带行 275–350（裾部），与实车照片逐项一致；其余 7 张贴图、几何、consist 均未动。关卡 check_orientation.py PASS（car1 司机端 +z、car2 司机端 −z，两头朝外）。</div>
 <div class="cnote">披露：模型尚未映射（八高線现仍指 E231-3000），映射另案；本返工只改两辆 GLB 的 front 贴图，未动 model_map。</div>
+<div class="cnote">MC 2026-12-05 19:23 要求补正脸图：已加两张返工后正脸大图（car1／car2 各一，见下）。</div>
 <div class="q">请 MC 定夺：返工后图是否通过？</div>
   <div class="cimg"><img loading="lazy" src="img/01_jr-east-hb-e220_side.png" alt="整列侧面（−X，显示序）— 返工后" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧面（−X，显示序）— 返工后</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-east-hb-e220_face_car1.png" alt="正脸大图 car1（返工后）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸大图 car1 — 返工后（标示灯在窗上、风挡在上、绿带在裾部）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-east-hb-e220_face_car2.png" alt="正脸大图 car2（返工后）" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">正脸大图 car2 — 返工后（标示灯在窗上、风挡在上、绿带在裾部）</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-east-hb-e220_oblique.png" alt="斜视角（car2 司机端在近端）— 返工后" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">斜视角（car2 司机端在近端）— 返工后</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/01_jr-east-hb-e220_3dform.png" alt="三维形态 — 返工后" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">三维形态 — 返工后</div></div>
 <div class="cbtns">
