@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-1" data-num="1" data-slug="jr-west-14-miyabi" data-orig="466批" data-v="batch466" data-status="pending">
   <div class="chead"><span class="num">#1</span> <span class="orig">466批</span> <span class="slug">jr-west-14-miyabi</span>
-  <span class="badge pushed">✅ 通过</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">MC 2026-12-05 21:22 verdict（466批）：返工（其他：检查编组，司机室应该在整全列列车的首尾两头）。</div>
-  <div class="cnote">MC 2026-12-05 23:04 verdict（466批 R1 诊断后）：“那就按照现实当中的做”——诊断证实编成与实车一致（机车牵引客车、无司机室、两端貫通端），按实车标准通过。</div>
+  <div class="cnote">MC 2026-12-05 23:04 verdict（466批 R1 诊断后）：“那就按照现实当中的做”——主会话初判为 A（按现状通过），23:08 曾翻 ✅。</div>
+  <div class="cnote">MC 2026-12-05 23:16 追补：“那就尽量按照现实当中的做”——主会话认定为纠正：需动手按实车编成补齐（B 补 EF65＋C 换端车 802），故 ✅ 撤回、恢复 🔧，R2 返工进行中。</div>
   <div class="cnote">新建 3 辆。consist [car3,car2,car1]，显示序 [car1,car2,car3]，全长 64.98 m（14系「みやび」和風客車 3 辆子集（スロフ14 801／オロ14 801／オロ14 803 遊車））。只放建成图。</div>
 <div class="cnote">新 GLB car1 a7514549／car2 0611ff35／car3 6fc6b914，consist 93e8398e，index 892（891→892）。文件序按修正规则 [末车，中間车升序，首车]；三辆皆貫通端客车、无司机室。</div>
 <div class="cnote">orientation 关卡 NEEDS-REVIEW 人工签收：三辆皆貫通端、无司机端裙板材质；探针实测 car1 特征端 gang1t 在 min-z（显示外端 −z）、car3 特征端 gang3t 在 max-z（显示外端 +z），两端特征端朝外；car3 大窗经 SIDE_SWAP 置于 +X 面（审核侧视可见），门仍在 max-z 端、无镜像；car1 FLIP_Y180={1} 已 baked in GLB。</div>
