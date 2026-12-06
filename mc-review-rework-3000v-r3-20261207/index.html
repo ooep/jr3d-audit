@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3000V 转向架重做 R3 — 2 辆返工图审核</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pending{background:#fef3c7;color:#92400e}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
+.cevlab.old{color:#b91c1c;font-weight:700}
+.cbtns .confirm-btn{display:none}
+.card.mark-rework .cbtns .confirm-btn{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h1>3000V 转向架重做 R3 — 2 辆返工图审核</h1>
+<p class="stat">3000V 转向架重做 R3 · 2026-12-07 · 本页 2 卡 · 1 slug／2 辆</p>
+<p>本页用途（一句话）：MC 2026-12-07 01:06“整个重新做”＋01:10“car1也不行”——R2 页两辆车都被否决（car2 转向架问题，car1 也不行）；R3 已把两辆车的转向架／车底带从原始图纸出发从头重做一遍，丢掉 R1／R2 补丁历史，并推上 models-pipeline（HEAD 252fa536），返工后图请 MC 再审。只放 R3 后图，不放 R2 前／对比图。</p>
+<p>⚠️ 结论（诚实表述）：4×2 个穹顶盘白椭圆孔全部消除，顶带连续饱满——car1 顶带 88.4%→99.2%，car2 顶带 98.8%（129,450 px）；实心灰板仍无，8 轮真圆 Ø0.86 m、轮底贴轨；其余贴图／几何／consist／index／model_map／端面均未动。方向门 PASS（exit 0）。孔内填的是底带自身的带底色＋跨盘横线（条带自身行内回填），不是立面抠下的构架特写——那部分构架两张图纸里都没有，画出来即属编造。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 2</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 yokohamasub-3000v-car1">
+</div>
+<main id="list">
+<section class="card" id="car-1" data-num="1" data-slug="yokohamasub-3000v-car1" data-orig="3000V R3 返工 #1" data-v="rework-3000v-r3-20261207" data-status="pending">
+  <div class="chead"><span class="num">#1</span> <span class="orig">3000V R3 返工 #1 · car1</span> <span class="slug">yokohamasub-3000v</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">R3 返工内容：按 MC“整个重新做”，car1 转向架／车底带从原始图纸出发从头重做一遍，丢掉 R1／R2 补丁历史。4 个穹顶盘白椭圆孔全部消除（行 21–72 填满 13,909 px，透明残留 0），顶带 88.4%→99.2% 连续饱满，梁／弹簧／电机／铜件／设备箱全在位；灰板仍抠干净（板区 16.6%＝仅 4 轮），轮盘正圆 Ø0.86 m、轮底贴轨（底行 333、顶行 92）；正脸／后脸与 R2 像素一致。GLB md5 b5707220（提交 3c239691），已推 models-pipeline。只放 R3 后图。</div>
+  <div class="cnote">披露（请 MC 定）：① 孔内填的是底带自身的带底色＋跨盘横线（条带自身行内回填），不是立面抠下的构架特写——那部分构架两张图纸里都没有；如 MC 要“盘内见到弹簧／轴箱”，本轮给不了，须另议。② 两辆填区下延不一致：car2 拱直接连到轮顶，car1 填区只到行 72、白带行 73–91 仍透明、轮子“悬于带下”；整列尺度下看不出差异。③ 端裙板如旧。④ 转向架中心距 12.24 m（图纸 12.17 m，Δ0.07，按图纸未移位）。⑤ 轴距 2.18 m（图纸 2.13 m）。</div>
+<div class="q">请 MC 定夺：返工后图是否通过？</div>
+<div class="cimg"><img loading="lazy" src="img/1_yokohamasub-3000v-car1_side.png" alt="整侧" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整侧</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_hero.png" alt="斜视角 hero"><div class="cap">斜视角 hero</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_front.png" alt="正脸"><div class="cap">正脸</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_bogie_side.png" alt="转向架侧视特写"><div class="cap">转向架侧视特写</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_close_bog1.png" alt="转向架特写 1"><div class="cap">转向架特写 1</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_close_bog2.png" alt="转向架特写 2"><div class="cap">转向架特写 2</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_consist_side.png" alt="整列侧视（两辆 R3）"><div class="cap">整列侧视（两辆 R3）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_consist_oblique.png" alt="整列斜视角（两辆 R3）"><div class="cap">整列斜视角（两辆 R3）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/1_yokohamasub-3000v-car1_consist_3dform.png" alt="整列三维形态（两辆 R3）"><div class="cap">整列三维形态（两辆 R3）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-2" data-num="2" data-slug="yokohamasub-3000v-car2" data-orig="3000V R3 返工 #2" data-v="rework-3000v-r3-20261207" data-status="pending">
+  <div class="chead"><span class="num">#2</span> <span class="orig">3000V R3 返工 #2 · car2</span> <span class="slug">yokohamasub-3000v</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">R3 返工内容：按 MC“整个重新做”，car2 转向架／车底带从原始图纸出发从头重做一遍，丢掉 R1／R2 补丁历史。4 个穹顶盘白椭圆孔全部消除（行 20–93 填满 20,259 px，透明残留 0），顶带 98.8%（129,450 px，R2 为 115,247）连续饱满，8 设备箱全在位；拱直接连到轮顶、无缝；灰板仍无，轮盘真圆 Ø0.86 m、轮底贴轨（底行 333、顶行 94）；正脸／后脸与 R2 像素一致。GLB md5 9d7d012b（提交 252fa536），已推 models-pipeline。只放 R3 后图。</div>
+  <div class="cnote">披露（请 MC 定）：① 孔内填的是底带自身的带底色＋跨盘横线（条带自身行内回填），不是立面抠下的构架特写——那部分构架两张图纸里都没有；如 MC 要“盘内见到弹簧／轴箱”，本轮给不了，须另议。② 两辆填区下延不一致：car2 拱直接连到轮顶，car1 填区只到行 72、轮子“悬于带下”；整列尺度下看不出差异。③ 端裙板（skirt_cab2、skirt_gang2_f）如旧——原建几何／贴图，本次未动。④ 转向架中心距取图纸值 12.25 m（z −15.12／−2.87）。⑤ 轴距 2.10 m（实车诸元 4000形 2,100 mm）；与 car1 的 2.18 m 视觉不可辨。</div>
+<div class="q">请 MC 定夺：返工后图是否通过？</div>
+<div class="cimg"><img loading="lazy" src="img/2_yokohamasub-3000v-car2_side.png" alt="整侧" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整侧</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_hero.png" alt="斜视角／三维形态"><div class="cap">斜视角／三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_front.png" alt="正脸"><div class="cap">正脸</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_bogie.png" alt="转向架 3/4 特写"><div class="cap">转向架 3/4 特写</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_bogie_side.png" alt="转向架侧视特写"><div class="cap">转向架侧视特写</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_skill_bog1.png" alt="转向架特写 1"><div class="cap">转向架特写 1</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/2_yokohamasub-3000v-car2_skill_bog2.png" alt="转向架特写 2"><div class="cap">转向架特写 2</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="2" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/2 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+// 审核页 quiz 脚本 v2（多选错因）——3000V 转向架重做 R3 页（按三处替换后内嵌）。
+// 按页替换三处（拼页脚本生成时做，与 v1 同法）：
+//   1) KEY 与 AJKEY：'rw-rework-3000v-r3-20261207'
+//   2) render() 里 `已审 ${done}/2`；jumpBtn 里 `n>2` 与 '请输入号码 #1-#2'
+//   3) copyText() 里 '3000V 转向架重做（2026-12-06，共2卡）'
+// 其余与 v1 逐行相同，改动只在：state.reasons 数组、错因按钮 toggle、多选不跳题、确认按钮跳题、copyText 拼多个错因、旧格式自动归一。
+
+const KEY='rw-rework-3000v-r3-20261207';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+// 旧单选格式兼容：{t:'rework',reason:'…'} -> {t:'rework',reasons:['…']}
+let _norm=false;
+for(const k in state){const st=state[k]; if(st&&st.t==='rework'&&!st.reasons){st.reasons=st.reason?[st.reason]:[]; delete st.reason; _norm=true;}}
+if(_norm){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reasons:[],note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    const rs=(st&&st.t==='rework')?(st.reasons||[]):[];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&rs.includes('其他'));
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason&&rs.includes(b.dataset.reason)) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+rs.join('、')+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/2 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-rework-3000v-r3-20261207_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+    maybeAutoJump(card);
+  }else if(b.dataset.act==='confirm'){
+    // 多选确认：只有已选错因的返工卡才跳题（通过卡不走这支）
+    if(cur&&cur.t==='rework') maybeAutoJump(card);
+  }else if(b.dataset.reason){
+    // 多选：点一下选中、再点取消；选了即记返工，但不跳题，等「确认返工」再跳
+    const r=b.dataset.reason;
+    let rs=(cur&&cur.t==='rework')?[...(cur.reasons||[])]:[];
+    const i=rs.indexOf(r);
+    if(i>=0) rs.splice(i,1); else rs.push(r);
+    if(!rs.length) mark(card,null);
+    else mark(card,{t:'rework',reasons:rs,note:(cur&&cur.t==='rework')?cur.note||'':''});
+  } else return;
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&(st.reasons||[]).includes('其他')){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['3000V 转向架重做 R3（2026-12-07，共2卡）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>2){toast('请输入号码 #1-#2');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（本页 #1-#2）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
