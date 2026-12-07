@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-81" data-num="81" data-slug="jr-shikoku-1000" data-orig="全部列车审核 g2 #81 返工" data-v="rw-all-trains-g1-rework-jr-shikoku-1000-r4-20261207" data-status="pending">
   <div class="chead"><span class="num">#81</span> <span class="orig">全部列车审核 g2 #81 返工</span> <span class="slug">jr-shikoku-1000</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge pushed">✅ 通过</span></div>
   <div class="cnote">jr-shikoku-1000：编组 1 辆，全长 20.80 m（单车 20.80 m），GLB md5 car1:72be5048。MC verdict（2026-12-07 19:06，第 3 轮返工页）：其他：车钩怎么感觉被左右水平压缩了？不要这样啊对齐车头驾驶室左右两边就行（MC 2026-12-07 19:06 对第 3 轮返工页的 verdict）；本次返工：实测找准问题再动手：渲染图里显示的车钩暗块（底黑带+X 框+跳线）来自裙板网格（mat 5/6，y 0-0.94 m），不是司机脸贴图底行——端盖 UV v 只到 0.754（脸贴图行 0-384），行 385+ 根本不可见（第 4 轮初版改脸贴图底行、重渲与 R3 逐字节一致，已废弃）。裙板贴图 bv5/bv6 里的暗块横向仅 x=73..470（前裙）／40..437（后裙），均为端盖宽度的 78%，两侧 flank 为纯白纸，渲染中暗块只占脸宽约 63%，两侧浅灰三角——正是 MC 说的“左右水平压缩”；实车 1021 号照片裙板通体满宽。修复：只改裙板贴图 bv5/bv6（bv2/bv3 脸贴图不动），按 R1/R2 行内回填法（图纸自身像素）把暗块两侧延展到端面左右边：前裙行 25-124、后裙行 19-116，每行用本行平板区中值（中部暗灰 84，横带行按行取）涂满 flank；X 框、跳线等中央细节、脸面、侧面、车顶、裙板形状、几何、编组、consist 均未动；方向用 display 顺序重渲核实（render_display_consist.py），两端正脸暗块现为满宽（渲染图 x=177..522，与风挡 178..521 对齐）＋整列／斜视角／三维形态均已放大目检通过。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC 2026-12-07 19:30 verdict（全部列车审核 g1 返工 jr-shikoku-1000 第 4 轮）：通过。</div>
 <div class="cimg"><img loading="lazy" src="img/81_jr-shikoku-1000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/81_jr-shikoku-1000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/81_jr-shikoku-1000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
