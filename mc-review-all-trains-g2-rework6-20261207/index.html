@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-20" data-num="20" data-slug="jr-east-e131-200" data-orig="全部列车审核 g2 返工第 6 轮" data-v="rw-all-trains-g2-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#20</span> <span class="orig">全部列车审核 g2 返工第 6 轮</span> <span class="slug">jr-east-e131-200</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-east-e131-200：编组 3 辆，全长 60.70 m（单车 20.00＋20.00＋20.00 m，间隙 0.35 m），GLB md5 car1:1075960c, car2:1ad0a27c, car3:49b08c77。MC verdict（g2 R5 页，2026-12-08）：返工——整个车删了重做；本次返工（commit 07825446）：car1 Mc 删了重做——图纸重新抽图，几何按原 loft 参数重跑（确定性重建、几何与 live 逐字节相同），脸部从 PDF 重新实现；两处修复：thru 门洞排除中值、白纸边缘 5 px 清理（风挡右缘 L>150 像素 86→0）。披露：LED 空白框／风挡深灰平板为图纸极限（照片像素口子选项 C 仍等 MC 批）；Tc 脸仍含照片像素（car3 未动）。等 MC 定：选项 C、其余 R5 待定沿用。本卡正脸（+Z）是 Tc（未改），正脸（−Z）是 Mc（已删了重做）；显示序 [car1,car2,car3]，−z 端为 car1 Mc、+z 端为 car3 Tc。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+  <div class="cnote">MC verdict（g2 R6 页，2026-12-08 23:04）：返工——整个车删了重做。</div>
 <div class="cimg"><img loading="lazy" src="img/20_jr-east-e131-200_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -85,9 +86,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" id="car-36" data-num="36" data-slug="jr-ef81" data-orig="全部列车审核 g2 返工第 6 轮" data-v="rw-all-trains-g2-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#36</span> <span class="orig">全部列车审核 g2 返工第 6 轮</span> <span class="slug">jr-ef81</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-ef81：编组 1 辆，全长 18.60 m（单车 18.60 m），GLB md5 car1:ab82ef50。MC verdict（g2 R5 页，2026-12-08）：返工——司机面的右侧还有一点胶耳没有裁剪掉；本次返工（commit 050c7485）：−Z 端司机面右侧体色胶耳已清——耳在图纸右侧折叠翼 x=660–670、11 px≈0.22 m、与脸同色红 (136,71,75)，故历次白像素探针漏检；修法 skill 1.2.44 逐行填除（不重裁、不改 UV），只动 end1 一张贴图；−Z 脸新渲 df63ab99 通过，其余四图与 live 逐像素相同；门禁 PASS。披露：+Z 脸左侧有镜像耳（front 贴图 cols 0–32），本轮未修（verdict 只指右侧），须另轮同法处理、等 MC 定。等 MC 定：+Z 白带加否、前灯／风挡按图纸还是实车、两端红灰分界、白带厚度（R4 遗留沿用）。本卡正脸（+Z）未变，正脸（−Z）已清胶耳。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+  <div class="cnote">MC verdict（g2 R6 页，2026-12-08 23:04）：返工——整个司机室的贴图重新截取重新贴一下。</div>
 <div class="cimg"><img loading="lazy" src="img/36_jr-ef81_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/36_jr-ef81_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/36_jr-ef81_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -102,9 +104,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" id="car-43" data-num="43" data-slug="jr-hokkaido-785" data-orig="全部列车审核 g2 返工第 6 轮" data-v="rw-all-trains-g2-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g2 返工第 6 轮</span> <span class="slug">jr-hokkaido-785</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-hokkaido-785：编组 2 辆，全长 41.95 m（单车 20.80＋20.80 m，间隙 0.35 m），GLB md5 car1:ec77cd6e, car2:e28b9f0d。MC verdict（g2 R5 页，2026-12-08）：返工——车钩那一块，你不要自己乱弄，直接就用原本图纸上面的贴图贴上去；本次返工（commit 900da14e）：车钩区恢复图纸原图——撤掉 R5 的 521 px 底角纸白填充（图纸原图此处确为纸白）＋R2 门底补丁侵入车钩罩顶沿的 625 px（补丁改为自 rows 71 起）；车钩罩本体／白 ▽／底角小矩形核实已是图纸原图，未动；新渲侧视／斜视角／三维形态与基线逐字节相同（零回归），两端正脸各差 605 px（0.12%）只在脸底车钩区。等 MC 定：本轮是否通过；纸白角去留；门底补丁边界台阶（rows 70→71 交界 [16]→[205]，只在 2× 放大可见）；底角小矩形去留；脸顶行先显示／顶灯缺失。本卡正脸（+Z）是 car1，正脸（−Z）是 car2。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+  <div class="cnote">MC verdict（g2 R6 页，2026-12-08 23:04）：返工——整个司机室的贴图重新截取重新贴一下。</div>
 <div class="cimg"><img loading="lazy" src="img/43_jr-hokkaido-785_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_jr-hokkaido-785_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_jr-hokkaido-785_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -119,9 +122,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" id="car-100" data-num="100" data-slug="jr-tokai-371" data-orig="全部列车审核 g2 返工第 6 轮" data-v="rw-all-trains-g2-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#100</span> <span class="orig">全部列车审核 g2 返工第 6 轮</span> <span class="slug">jr-tokai-371</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-tokai-371：编组 7 辆，全长 143.35 m（单车 21.25＋19.75＋19.75＋19.75＋19.75＋19.75＋21.25 m，间隙 0.35 m），GLB md5 car1:15d530b6, car2:091f74a9, car3:1790bc73, car4:871716bb, car5:8fa0e9cb, car6:c41d29d1, car7:e58df358。MC verdict（g2 R5 页，2026-12-08）：返工——整个车删了重做；本次返工（commit a96a181a）：两鼻锥端车删了重做——鼻锥由 R5 平直立面改为真流线楔形（loft 重建，tip 3.44→1.50 m、(1−s)^1.5 凸曲线、nose_w 0.82、脸部按高度贴到斜面上）；脸部贴图与 R5 字节相同（nose 77662d8f、skirt 7e705da7）。披露：脸部贴图 4 个问题仍在（玻璃只占脸高约 47%、黑梯形独立黑带、白雨刮横贯、蓝弧下灰白分界）——全在图纸里，按红线不能动；本轮修的是几何不是贴图；另有 under 贴图漂移（只在隐藏面）、鼻侧首窗落在斜鼻侧面、鼻根 6 cm 前盖纹理过渡段、裙板端面渲染浅灰（R5 同款）。等 MC 定：R5 六项沿用，另加楔形重建结果请 MC 按 12:45 过关标准 verdict；若脸部 4 个问题仍不过关，须他批 C 或另定方案。本卡正脸（+Z）是 car1，正脸（−Z）是 car7。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+  <div class="cnote">MC verdict（g2 R6 页，2026-12-08 23:04）：返工——重新做。</div>
 <div class="cimg"><img loading="lazy" src="img/100_jr-tokai-371_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/100_jr-tokai-371_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/100_jr-tokai-371_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
