@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全部列车审核 g5 返工第 1 轮 — 16 辆</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pending{background:#fef3c7;color:#92400e}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
+.cevlab.old{color:#b91c1c;font-weight:700}
+.cbtns .confirm-btn{display:none}
+.card.mark-rework .cbtns .confirm-btn{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h1>全部列车审核 g5 返工第 1 轮 — 16 辆</h1>
+<p class="stat">全部列车审核 g5 返工第 1 轮 · 2026-12-08 · 本页 16 卡 · #4 nankai-8000 … #97 sotetsu-21000（按 g5 原号）</p>
+<p>本页用途（一句话）：MC 2026-12-08 对 g5 页 100 卡判了通过 84、返工 16、未审 0；本页只审 16 辆返工车。15 辆已返工并推上 models-pipeline，#35 oigawa-oha35 为诊断轮、无模型改动（图为现 live 模型 display-order 重渲，等 MC 定夺）。每卡 5 图：整列侧视、斜视角、三维形态图、两端正脸，均为返工后 GLB 新渲，只放返工后图，无 before／对比图；#35 另附 D-BT2 整列图 1 张。</p>
+<p>⚠️ 渲染口径：本页全部按站内显示顺序（display order）渲染——加载器首尾对调＋consist flip（render_display_consist.py），绝不用 render_net（g1 第 1 轮 fujikyu-8500 页图就是 render_net 渲出的镜像，把正确的车画反了）。编组间隙 0.35 m；每张图均已过 ≥2% 边距检查，整列完整入镜、两端留边。卡片 cnote 写明 MC 原 verdict 原因、本次改了什么、编组辆数、全长与各车 GLB md5；诊断轮卡片（#35）如实写明无改动。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 16</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 nankai-8000">
+</div>
+<main id="list">
+<section class="card" data-num="4" data-slug="nankai-8000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#4</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">nankai-8000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">nankai-8000（南海8000系） · 编组 4 辆 · 全长 83.78 m · GLB md5 car1:ae046da7、car2:7f8d5241、car3:ec2366a4、car4:13aec3e6。MC verdict（2026-12-08）：返工——这个车侧面的贴图有一段多余的白色，把它给剪掉。；本次返工：4 辆车两侧面贴图左缘各删 84 列白纸（图纸裁切框超出车体轮廓线芯），侧面全高白带全消，车体图案横向挤压 4.2% 同步恢复。已推 models-pipeline 45f53f68。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/4_nankai-8000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/4_nankai-8000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/4_nankai-8000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/4_nankai-8000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/4_nankai-8000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="16" data-slug="nisitetu-6000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#16</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">nisitetu-6000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">nisitetu-6000（西鉄6000形） · 编组 4 辆 · 全长 78.3 m · GLB md5 car1:a267b269、car2:51b0fa57、car3:7e111523、car4:6a9fab93。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：8 张端面贴图按脸板轮廓横向重裁，清掉梯形粘贴耳（薄荷绿、与车身同色）＋端面底角白纸三角，4 辆已推。已推 models-pipeline b778030f。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/16_nisitetu-6000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_nisitetu-6000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_nisitetu-6000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_nisitetu-6000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/16_nisitetu-6000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">nisitetu-6050</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:540075fc、car2:ff92e754、car3:31feb62c。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：5 个貫通端端面里面的白纸印刷缝（门右缘白竖条＋两侧窗横白条＋门顶／底白亮点）手术式纹理替换，3 辆已推；司机脸干净未动。已推 models-pipeline 9d058c12。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="19" data-slug="nisitetu-8000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#19</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">nisitetu-8000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">nisitetu-8000（西鉄8000形） · 编组 6 辆 · 全长 117.9 m · GLB md5 car1:c731749e、car2:95dd0166、car3:597df470、car4:62807c20、car5:a6e27e18、car6:8796e996。MC verdict（2026-12-08）：返工——贴图颠倒。；本次返工：颠倒的是两端司机脸（car1 front／car6 frontf），整张上下颠倒——图纸脸件本身倒着印；TEXCOORD_0 做 v→1−v 原位取反，贴图像素不动；car2–car5 未动。已推 models-pipeline f011a4ad。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/19_nisitetu-8000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/19_nisitetu-8000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/19_nisitetu-8000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/19_nisitetu-8000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/19_nisitetu-8000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="28" data-slug="odakyu-60000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#28</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">odakyu-60000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">odakyu-60000（小田急60000形） · 编组 2 辆 · 全长 39.54 m · GLB md5 car1:2242dfc5、car2:58d0be9b。MC verdict（2026-12-08）：返工——司机室的贴图重新截取重新贴一下。；本次返工：司机脸从图纸原图重截重贴（新 front 600×579，p0 クハ60550 鼻件），风挡上方黑带＋两侧深色侧板已消；残留鼻尖拱形细线为帽盖几何比图纸鼻件宽的 UV／几何错位、纯贴图去不掉，等 MC 定。已推 models-pipeline f19277cd。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/28_odakyu-60000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/28_odakyu-60000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/28_odakyu-60000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/28_odakyu-60000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/28_odakyu-60000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="35" data-slug="oigawa-oha35" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#35</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">oigawa-oha35</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">oigawa-oha35（大井川鐵道オハ35形） · 编组 3 辆 · 全长 60.2 m · GLB md5 car1:861dff62、car2:341fed9f、car3:6bef871d。MC verdict（2026-12-08）：返工——这一个是不是之前那个有一辆，就是额外让你挂了一个车头的那一个？；本轮为诊断卡，无模型改动——是 D-BT2 那三辆：oha35 三辆客车即 D-BT2（oigawa-e31）编组中间三辆，两端各挂一台机车（E32 在前、ED31 4 在后），共 5 辆；oha35 本身无缺陷。图为现 live 模型 display-order 重渲（oha35 三辆＋D-BT2 整列）。未推（诊断轮）。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/35_oigawa-oha35_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/35_oigawa-oha35_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/35_oigawa-oha35_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/35_oigawa-oha35_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/35_oigawa-oha35_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/35_oigawa-oha35_e31side.png" alt="D-BT2 整列侧视（oigawa-e31，5 辆）"><div class="cap">D-BT2 整列侧视（oigawa-e31，5 辆）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:ef78f3a9、car2:ee89635f、car3:82c82cac、car4:7dab9564。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：两处白纸残留（司机脸顶角浅灰楔形＋底角浅灰边）逐行延展邻接面色填充 10 张贴图共 55,084 px，4 辆已推。已推 models-pipeline be52fbb4。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="45" data-slug="osakyu-5000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#45</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">osakyu-5000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">osakyu-5000（小田急5000形） · 编组 2 辆 · 全长 40.9 m · GLB md5 car1:bbbdf38f、car2:4a2cd987。MC verdict（2026-12-08）：返工——司机室的贴图重新截取重新贴一下。；本次返工：司机脸按“整个”口径从图纸原图从头重裁重贴（新框 (496,277,623,483)，旋转 180° 沿用），两车共用同一张新脸。已推 models-pipeline 352b28e7。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/45_osakyu-5000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/45_osakyu-5000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/45_osakyu-5000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/45_osakyu-5000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/45_osakyu-5000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="47" data-slug="oumi-200" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#47</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">oumi-200</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">oumi-200（近江鉄道200形201編成） · 编组 2 辆 · 全长 40.1 m · GLB md5 car1:97f4a756、car2:b4d1042c。MC verdict（2026-12-08）：返工——端面方向反了。；本次返工：只改 consist 文件序 [car1,car2]→[car2,car1]，GLB 未动、无 flip；两端现均为完整司机脸。已推 models-pipeline 56b008ca。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/47_oumi-200_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/47_oumi-200_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/47_oumi-200_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/47_oumi-200_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/47_oumi-200_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="62" data-slug="sapporosiden-1100" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#62</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">sapporosiden-1100</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">sapporosiden-1100（札幌市電1100形「シリウス」） · 编组 1 辆 · 全长 13.0 m · GLB md5 car1:5d03da0d。MC verdict（2026-12-08）：返工——贴图颠倒。；本次返工：颠倒的是司机脸（front／end1 两张贴图），两端皆然；根因图纸净片成对端面件折叠镜像画法、正确件是下件；只换两张脸贴图（图纸下件原图重裁）。已推 models-pipeline 00cef8f1。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/62_sapporosiden-1100_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/62_sapporosiden-1100_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/62_sapporosiden-1100_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/62_sapporosiden-1100_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/62_sapporosiden-1100_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="70" data-slug="sat721-500" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#70</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">sat721-500</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">sat721-500（仙台空港鉄道SAT721系） · 编组 2 辆 · 全长 39.14 m · GLB md5 sat721-1:945bbed6（两车共用一件 GLB）。MC verdict（2026-12-08）：返工——检查这列列车整列的首和尾车厢的头，那个位置是不是都是司机室？；本次返工：修前两端都不是司机室——两端全是貫通門、两个司机脸朝内在中部对着；根因 consist 两处 flip 全写反；只改 consist（file[0] true→false、file[1] false→true），GLB 未动；修后两端均为司机脸。已推 models-pipeline b6a7abf2。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/70_sat721-500_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/70_sat721-500_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/70_sat721-500_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/70_sat721-500_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/70_sat721-500_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="77" data-slug="seibu-30000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#77</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">seibu-30000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">seibu-30000（西武30000系） · 编组 8 辆 · 全长 160.7 m · GLB md5 car1:03529cdf、car2:3fe5f49c、car3:3fe5f49c、car4:4780831a、car5:4780831a、car6:3fe5f49c、car7:3fe5f49c、car8:b0005f77。MC verdict（2026-12-08）：返工——贴图颠倒。；本次返工：颠倒的是司机脸（front＋skirt_front，car1／car8 共用）；图纸脸件本身倒着印；front 行 136..515 原地旋转 180°，圆顶与白下巴不动；skirt_front 按原构造重建。car8 端黑带字为镜像（共用纹理＋镜像几何既有局限），请 MC 定。已推 models-pipeline f6d1094f。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/77_seibu-30000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/77_seibu-30000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/77_seibu-30000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/77_seibu-30000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/77_seibu-30000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="79" data-slug="seibu-6000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#79</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">seibu-6000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">seibu-6000（西武6000系） · 编组 2 辆 · 全长 39.41 m · GLB md5 car1:b71ebd1c、car2:976a2b39。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：三处图纸纸白——貫通端面两侧纸白列、司机脸右侧纸白列、裙板同列纸白；front 裁切 489→391 px、end1 裁切 531→392 px，裙板逐行填充。已推 models-pipeline 8ac88099。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/79_seibu-6000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/79_seibu-6000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/79_seibu-6000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/79_seibu-6000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/79_seibu-6000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="82" data-slug="senboku-7020" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#82</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">senboku-7020</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">senboku-7020（泉北7020系） · 编组 3 辆 · 全长 62.575 m · GLB md5 car1:b97f3d11、car2:94c268a8、car3:ecfcfa3a。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：六张端面贴图含纯白梯形粘贴耳（两侧各约 69–77 px），逐行填充轮廓外侧（邻接面色众数），脸面内部改动 0 像素；裙板白纸残留同步清。已推 models-pipeline e526a1b4。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/82_senboku-7020_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/82_senboku-7020_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/82_senboku-7020_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/82_senboku-7020_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/82_senboku-7020_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="91" data-slug="sinano-sr1" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#91</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">sinano-sr1</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">sinano-sr1（しなの鉄道SR1系100番台） · 编组 2 辆 · 全长 40.1 m · GLB md5 car1:60870ede、car2:9a4f593c。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：耳为两端面顶部两角纯白纸三角＋貫通端裙板右下角同类白条；4 张端面贴图＋2 张裙板贴图逐行填邻接面蓝。已推 models-pipeline 653e94cc。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/91_sinano-sr1_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/91_sinano-sr1_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/91_sinano-sr1_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/91_sinano-sr1_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/91_sinano-sr1_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="97" data-slug="sotetsu-21000" data-orig="全部列车审核 g5 返工第 1 轮" data-v="rw-all-trains-g5-rework1-20261207" data-status="pending">
+  <div class="chead"><span class="num">#97</span> <span class="orig">全部列车审核 g5 返工第 1 轮</span> <span class="slug">sotetsu-21000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">sotetsu-21000（相鉄21000系） · 编组 3 辆 · 全长 61.14 m · GLB md5 car1:e61699ac、car2:45c7bda2、car3:020159d2。MC verdict（2026-12-08）：返工——胶耳未清。；本次返工：端面贴图裁切框把纸模粘贴耳＋白纸底整个框进贴图、又按整张贴满端盖；逐行填充邻接面色（4 张端面＋2 张侧面贴图）。已推 models-pipeline ef15d7f0。</div>
+<div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cimg"><img loading="lazy" src="img/97_sotetsu-21000_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/97_sotetsu-21000_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/97_sotetsu-21000_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/97_sotetsu-21000_front.png" alt="正脸（＋z 端）"><div class="cap">正脸（＋z 端）</div></div>
+  <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/97_sotetsu-21000_back.png" alt="正脸（−z 端）"><div class="cap">正脸（−z 端）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="100" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/16 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+// 审核页 quiz 脚本 v2（多选错因）——全部列车审核 g5 返工第 1 轮 返工页（按三处替换后内嵌）。
+// 按页替换三处（拼页脚本生成时做，与 v1 同法）：
+//   1) KEY 与 AJKEY：'rw-all-trains-g5-rework1-20261207'
+//   2) render() 里 `已审 ${done}/16`；jumpBtn 里 `n>100` 与 '请输入号码（本页 #4、#16、#17、#19、#28、#35、#43、#45、#47、#62、#70、#77、#79、#82、#91、#97）'
+//   3) copyText() 里 '全部列车审核 g5 返工第 1 轮（2026-12-08，共16卡）'
+// 其余与 v1 逐行相同，改动只在：state.reasons 数组、错因按钮 toggle、多选不跳题、确认按钮跳题、copyText 拼多个错因、旧格式自动归一。
+
+const KEY='rw-all-trains-g5-rework1-20261207';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+// 旧单选格式兼容：{t:'rework',reason:'…'} -> {t:'rework',reasons:['…']}
+let _norm=false;
+for(const k in state){const st=state[k]; if(st&&st.t==='rework'&&!st.reasons){st.reasons=st.reason?[st.reason]:[]; delete st.reason; _norm=true;}}
+if(_norm){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reasons:[],note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    const rs=(st&&st.t==='rework')?(st.reasons||[]):[];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&rs.includes('其他'));
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason&&rs.includes(b.dataset.reason)) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+rs.join('、')+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/16 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-all-trains-g5-rework1-20261207_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+    maybeAutoJump(card);
+  }else if(b.dataset.act==='confirm'){
+    // 多选确认：只有已选错因的返工卡才跳题（通过卡不走这支）
+    if(cur&&cur.t==='rework') maybeAutoJump(card);
+  }else if(b.dataset.reason){
+    // 多选：点一下选中、再点取消；选了即记返工，但不跳题，等「确认返工」再跳
+    const r=b.dataset.reason;
+    let rs=(cur&&cur.t==='rework')?[...(cur.reasons||[])]:[];
+    const i=rs.indexOf(r);
+    if(i>=0) rs.splice(i,1); else rs.push(r);
+    if(!rs.length) mark(card,null);
+    else mark(card,{t:'rework',reasons:rs,note:(cur&&cur.t==='rework')?cur.note||'':''});
+  } else return;
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&(st.reasons||[]).includes('其他')){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['全部列车审核 g5 返工第 1 轮（2026-12-08，共16卡）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>100){toast('请输入号码（本页 #4、#16、#17、#19、#28、#35、#43、#45、#47、#62、#70、#77、#79、#82、#91、#97）');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（本页仅 #4、#16、#17、#19、#28、#35、#43、#45、#47、#62、#70、#77、#79、#82、#91、#97）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
