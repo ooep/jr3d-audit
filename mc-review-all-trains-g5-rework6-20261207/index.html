@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 6 轮" data-v="rw-all-trains-g5-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 6 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:7b95c477→6be64529、car2:3661cac5 未动、car3:9e99f82a 未动。MC verdict（2026-12-09，任务 7536242502876524424）：返工第 6 轮——胶耳未清。；本次返工：全量白像素普查（24 张纹理连通域分析＋5 张渲染图）——耳就是两只灯罩。灯罩形状／位置是实车真特征，但底色被纸模画成近白（纹理 219，实车银灰约 168），在脸上像两块贴上去的白纸。R5 只证了灯罩形状／位置是真的，没核亮度：模型灯罩填色纹理 (219,219,220)、渲染 (194,194,195)／(207,207,207)，是脸上最亮的大面积色块；实车 6002 照片灯罩中位数仅 (168,171,169)——模型亮约 50 级。五次“胶耳未清”只能是指它。改底色是向实车靠拢（偏离从 ＋51 级收窄为 −10 级），不是删实车特征。只改 car1_front.png 两灯罩框内近灰且 min≥150、距 4 只灯心 >19 px 的像素 7,486 px（左 3,715／右 3,771）→ 同贴图既有裙板灰 (158,152,162)；红灯、白灯透镜、灯圈全部保留。纹理 ≥200 由 6,846→527（剩余仅两灯芯 305 px＋红灯高光＋车钩三角）。正脸新图灯罩已是中灰金属矩形、红＋白灯在位，与实车 6002 照片观感一致；其余 4 图与 R5 逐字节相同。MC 兜底（删整张车头图重做）不必执行（已精确定位到 7,486 px）。待定：白灯透镜留不留（脸上仅剩的白色，正脸渲染 20 px；若他指的就是它，一句话改银）；貫通端红带补不补（R4 遗留）；3 辆子集（Tc2 6550 缺）仍等图纸；车底白线清不清（真白纸残留但在车底面、5 张渲染图 0 处显白）；侧面底边淡线。图为返工后 GLB display-order 渲染。已推 models-pipeline b023b4aa。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536276478974491784）：#17 nisitetu-6050 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -85,9 +86,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 6 轮" data-v="rw-all-trains-g5-rework6-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 6 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:b86b6ab3→470151e2、car2:925924b9 未动、car3:2af30087 未动、car4:3985783f→f4c9c598。MC verdict（2026-12-09，任务 7536242502876524424）：返工第 6 轮——胶耳未清。；本次返工：全量白像素普查（全部 26 张贴图 UV 占用率 rasterization＋空间连通域分析＋5 张渲染图亮像素簇分析）——耳就是两端司机脸底部通长横贯的脸下银带。贴图约 206–230 的亮灰、两条平行细带（上带 y375–376、主带 y382–388/391），渲染里全脸宽一条平直亮带。R1–R5 从未动过它（脸角／侧门／窗条／车底缝／前灯），与 MC“还是一模一样”吻合。行先窗「新宿」白字、odakyu 白字标志是可读文字标志，灰裙板是带车钩的立体裙部——三者均排除。实车 1061／1161 大图证明脸下确有一条宽亮银带——但模型带子画得又细又平、边缘生硬，渲染里就是横贴脸底的一条白纸；MC 的眼睛是判据。两带内近中性亮像素（min≥180 且 max−min≤30）改成同贴图既有中灰 (157,155,154)，共 6,730 px（car1 front 3,220、car4 end1 3,510）；红脸、暗分隔线、车门、标志、裙板全不动；无新色、无纯黑、无拉伸、无填充。R4 under 填暗方案未动，其否决权仍在 MC。修后侧视／斜视角／三维形态与 live 0 差异；两端面差异只在银带带区（+Z 1,977 px、−Z 2,129 px，y444–461）；+Z 端 ≥200 亮像素 175→154、≥180：1,306→831，−Z 端 ≥180 仍为 0。待定：银带改中灰可否决重派；若耳仍不是银带，请他指认（脸部剩余亮物只剩「新宿」白字、odakyu 标志、灰裙板＋两端裙板亮度不对称）；全部门改银、点亮灯淡黄光晕口子、R4 浅灰带否决权、貫通端亮边、车号缺失（实车有白字 1061／1161，模型无）。图为返工后 GLB display-order 渲染。已推 models-pipeline 49711b32／56ab5e56。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536276478974491784）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
