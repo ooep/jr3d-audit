@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-20" data-num="20" data-slug="jr-east-e131-200" data-orig="全部列车审核 g2 返工第 12 轮" data-v="rw-all-trains-g2-rework12-20261207" data-status="pending">
   <div class="chead"><span class="num">#20</span> <span class="orig">全部列车审核 g2 返工第 12 轮</span> <span class="slug">jr-east-e131-200</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-east-e131-200：编组 3 辆，全长 60.70 m（单车 20.00＋20.00＋20.00 m，间隙 0.35 m），GLB md5 car1:fb88b585, car2:bc591cf9, car3:941223a0。MC verdict（g2 R11 页，2026-12-09）：返工——重做；本轮已重做并推上（car1 commit 7cdba7f5、car3 commit 33daf32a；car2 重建后与 live 逐字节相同、未推）。①雪山点阵已翻正（尖朝上、白雪顶在上、蓝底在下，R6–R11 六轮全漏的“不行”；总协调员像素探针复核：R11 脸 row 360 蓝宽 589→row 380 蓝宽 485 倒三角，R12 脸 row 360 蓝宽 485→row 380 蓝宽 591 正三角，翻转属实）②LED 仍居中、Tc 深色门保留、两端现完全一致③仍待 MC 定：F3 LED 偏小约 1.4 倍、F4 风挡偏宽（31% vs 实车约 25%）＋点阵左右不对称（包围盒左 273 px vs 右 194 px），须重 warp／拉伸口子（本轮按禁令未动）④car2 未推（重建逐字节相同，md5 bc591cf9）⑤黑带翻转方法口径请 MC 确认：黑带 rows 308–433 整体垂直翻转属均匀刚体镜像（行序倒置、像素 1:1、零新像素），与 MC 已通过的 283 整脸翻正同类操作。本卡正脸（+Z）是 Tc，正脸（−Z）是 Mc；显示序 [car1,car2,car3]，−z 端为 car1 Mc、+z 端为 car3 Tc；每端正脸后附 2× 放大图。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536276563380585736）：返工——“全部都得返工啊，我发现不是。我的意思是说啊，让你去我们那个PDF的图纸上重新把他的那个车头的图重新剪下来，重新贴上去，而不是说让你去网上找一个现实中这个车的样子给它贴上去”。</div>
 <div class="cimg"><img loading="lazy" src="img/20_jr-east-e131-200_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -87,9 +88,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" id="car-43" data-num="43" data-slug="jr-hokkaido-785" data-orig="全部列车审核 g2 返工第 12 轮" data-v="rw-all-trains-g2-rework12-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g2 返工第 12 轮</span> <span class="slug">jr-hokkaido-785</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-hokkaido-785：编组 2 辆，全长 41.95 m（单车 20.80＋20.80 m，间隙 0.35 m），GLB md5 car1:2657ca18, car2:eb00b65e。MC verdict（g2 R11 页，2026-12-09）：返工——重做；本轮已重做并推上（car1 commit 9fe0e81a、car2 commit 7a821ce6；“重做”即批准照片像素口子执行）。①整张脸按 R11 §6 目标布局、用 P1 实车照片像素重做（仅 front／end1＋skirt_front，几何／UV／侧面不动）②风挡回高位、脸顶双灯点亮、右窗内黄色 KAMUI、左窗「NE-4」、小圆灯、貫通门、银鼻、车钩黑盒（白▽已删）、裙板 3 圆孔、车顶通体深灰；灰矩／风挡上方灯盒已删③两处执行说明：改 skirt_front 是必要的（品红实验证实 front rows 0–212 被裙板遮挡，车钩／裙孔在裙板区）；end1 未改是正确的（end1 是内端貫通端，两外端均用 front）④「785-5」车号无法加上（P3／P1 均无可读车号，绝不合成文字），请 MC 定留空／另寻照片／接受无号版⑤车顶色调校正（×0.75）与车钩雪堆 inpaint 已披露，回退版 front e523f99a 在档。本卡正脸（+Z）是 car1，正脸（−Z）是 car2；显示序 [car2,car1]。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536276563380585736）：返工——“全部都得返工啊，我发现不是。我的意思是说啊，让你去我们那个PDF的图纸上重新把他的那个车头的图重新剪下来，重新贴上去，而不是说让你去网上找一个现实中这个车的样子给它贴上去”。</div>
 <div class="cimg"><img loading="lazy" src="img/43_jr-hokkaido-785_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_jr-hokkaido-785_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_jr-hokkaido-785_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
