@@ -68,10 +68,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 7 轮" data-v="rw-all-trains-g5-rework7-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 7 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:6be64529→3881c5a7（commit 32142a3f）、car2:3661cac5→ecec4630（commit e93df95e）、car3:9e99f82a 未动。MC verdict（2026-12-09，任务 7536276478974491784）：返工第 7 轮——胶耳未清（第六次，R1–R6 均因此被否）。本次改动：①白灯透镜芯改银——纹理 305 px → 同贴图既有银灰 (168,163,174)；正脸渲染亮像素 20→0，两灯芯现为银灰透镜、红灯在位，脸上再无白色。②车底白纸缝合上——car1＋car2 各 952 px，RGB→(0,0,0)、alpha→255；RGBA 保真 v2（v1 RGB 版丢 alpha、整张 under 变不透明、side 差异膨胀到 5,005 px，已作废永不推）。后脸图与 R6 逐字节相同。待 MC 定：貫通端红带、3 辆子集、car3 车底缝、透镜光晕 87 px、其余亮物请指认、侧面底边淡线。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536276478974491784）：#17 nisitetu-6050 返工（胶耳未清）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536285991119069832）：#17 nisitetu-6050 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -86,10 +87,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 7 轮" data-v="rw-all-trains-g5-rework7-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 7 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:470151e2→51c52923（commit 0b575493）、car2:925924b9 未动、car3:2af30087 未动、car4:f4c9c598 未动。MC verdict（2026-12-09，任务 7536276478974491784）：返工第 7 轮——胶耳未清（第五次，R2–R6 均因此被否）。本次改动：+Z 端灰裙板改中灰——car1 cabskirt 贴图 3,742 px (207–209)→同贴图既有中灰 (178,178,178)；+Z 裙板区 ≥180：535→0；整车 +Z 端 ≥180：831→296。修后 +Z 端裙板为均匀中灰大板。新发现：①R6 误标纠正——R6 称 +Z 端 ≥200 最大簇是“裙板右面板”，本轮单车归因渲染证明 +Z ≥200 的 155 px 全是 odakyu 标志（菱形 105 px＋字母笔画），裙板 ≥200 段为 0 px。②两端亮度不对称机理：渲染器光照 +z 系数 0.814／−z 0.705，标志纹理 254 → +Z 207／−Z 179 逐数吻合；裙板不对称＝光照差 × 贴图混色差。−Z 端图与 live 逐字节相同。待 MC 定：odakyu 标志改灰还是留白（头号剩余嫌疑）、裙板改中灰可否决重派、行先字、全部门改银、R4 浅灰带否决权、貫通端亮边、车号缺失、点亮灯淡黄光晕口子。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536276478974491784）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536285991119069832）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/43_side_fixed.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_oblique_fixed.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_3dform_fixed.png" alt="三维形态"><div class="cap">三维形态</div></div>
