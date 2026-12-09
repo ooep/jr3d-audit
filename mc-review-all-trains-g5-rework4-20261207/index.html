@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 4 轮" data-v="rw-all-trains-g5-rework4-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 4 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:36d1d4a9→6284c361、car2:d2b43fc9→3661cac5、car3:c320f080→9e99f82a。MC verdict（2026-12-09 08:23，任务 7536223863083254536）：返工第 4 轮——胶耳未清。；本次返工：耳就是貫通端银门框＋银门（R2 第 2 嫌疑；24 张纹理全量普查，侧窗白框零残留；5 张貫通端纹理银门叶＋银框每张约 26,000–27,000 px，avg 约 (199,201,202)）。实车照片证实：西鉄6002 正面貫通扉通体薄荷绿、红带横贯并印车号；且本模型司机脸纹理里同一扇门画的就是绿色——图纸两处自相矛盾，照片裁决绿的是对的。门叶＋框改纹理里已有的车身绿 (160,215,202)，两遍共 187,408 px；未用纯黑、未引入新颜色、未补画红带；深色门窗／框线／横杆、侧窗、司机脸、红带、车钩未动。后脸门已绿＝车身绿，正脸与改前逐像素相同。待定：貫通端红带补不补（图纸端件没画、实车貫通端被幌遮住无法核实；要补另派）；3 辆子集（Tc2 6550 缺）仍等图纸。图为返工后 GLB display-order 渲染。已推 models-pipeline 973e6c89／038a2799／efd4b678。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">verdict（g5 R4 页，2026-12-09，任务 7536236029853178248）：返工——胶耳未清。MC 附加：“还是一模一样的问题，实在不行你就把车头的图删掉，重新做。”</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -85,9 +86,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 4 轮" data-v="rw-all-trains-g5-rework4-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 4 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:bf77b60e→8eade07e、car2:1d3ccc03→925924b9、car3:48510ede→2af30087、car4:71b4968f→6885b657。MC verdict（2026-12-09 08:23，任务 7536223863083254536）：返工第 4 轮——胶耳未清。；本次返工：MC 的耳不是脸耳（R1 已清）也不是窗条（R3 已清），而是侧视图里红车身底下一条通长亮线——侧视 y=178 行 99% 为精确背景色 (239,240,242)，贯通整列。推翻 R2 诊断：几何 side 底 0.900 m vs under 顶 0.902 m（重叠 2 mm，无几何缝）；真因是贴图 alpha：under 贴图 RGBA 顶行 rows 0–7 全透明，under 材质 alphaMode=MASK／cutoff 0.5 真镂空，侧墙顶（V=0）正好采样 row 0；其下 rows 8–R 还有一条通长浅灰带（183–204），两者合成约 3 px 亮线。只改 4 张 under 贴图顶带（逐行取其下暗裙色中位数填暗 19–47，无纯黑、alpha 置 255）；UV、几何、consist 未动。修后侧视缝行背景 94%→0.6%，两端面 0 差异。待定：全部门要不要按实车改银（1060／1061 照片：不锈钢银色门，另案涂装专案）；浅灰带填暗方案若 MC 认为应保留可否决重派。图为返工后 GLB display-order 渲染。已推 models-pipeline b18fc4ac／21c5b53e／f5b46504／1f9282e2。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">verdict（g5 R4 页，2026-12-09，任务 7536236029853178248）：返工——胶耳未清。MC 附加：“还是一模一样的问题，实在不行你就把车头的图删掉，重新做。”</div>
 <div class="cimg"><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_osakyu-1000_hakonetozan_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
