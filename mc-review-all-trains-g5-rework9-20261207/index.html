@@ -68,10 +68,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 9 轮" data-v="rw-all-trains-g5-rework9-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 9 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:d488bf56→71cef078（commit 34b70ea0）、car2:af9f64f8→dab791af（commit 109999f3）、car3:b0ab0d83→f74f3a1c（commit 939e186b）。全 32 位：car1 71cef078013c6d9da2621ff742e577a8、car2 dab791afd35441c96c513a034f33ec03、car3 f74f3a1c29fd75c437876cfe8af5961e。MC verdict（2026-12-09，任务 7536296066009248776）：返工第 9 轮——胶耳还是没有清理干净（第八次，R1–R8 均因此被否）。本次改动：耳不在脸上，在车顶——①车顶白像素 2,419 px 改车顶灰（三车 roof 贴图，medoid 取同贴图既有车顶灰，无新色）：受电弓绝缘子纸白块 4 处＋风扇毂白心＋散点白点；受电弓黑框／X 撑／金属杆原样，仍是清晰的黑色受电弓；②司机门奶油踏板 912 px 改车门绿 (160,214,201)（car1_side／sideN，纹理级；渲染里踏板本就因插值偏暗、肉眼几无变化）；③侧面散点 9 px 同法改灰。改后 5 张渲染图 ≥200 全部归 0（原侧视 5／斜视 5／三维 1／正脸 0／后脸 0）；正脸／后脸图与 R8 逐字节相同（未动脸部纹理）。光照机理：车顶是全车最亮的面（光照系数 0.937），车顶贴图纸白 255 渲染到 234–239，所以 R8 之后仍看得见——白像素真实存在于纹理里，光照只是放大器。披露（可否决重派，重推 R8 件即恢复）：①实车受电弓绝缘子确为白色陶瓷，改后变车顶灰；②司机门踏板是真实台阶、只是颜色由米色改车门绿。待 MC 定：貫通端红带补不补、3 辆子集（Tc2 6550 缺）、侧面 y=240 的 1 px 浅绿灰底边画线、若仍看到白请指认（under 设备亮线、貫通端门上 2×2 亮点、y=240 画线、转向架 2 px 螺栓高光、车顶带抗锯齿边缘像素最高 186）。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536296066009248776）：#17 nisitetu-6050 返工（胶耳还是没有清理干净）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536305205213112712）：#17 nisitetu-6050 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -86,10 +87,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 9 轮" data-v="rw-all-trains-g5-rework9-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 9 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:609617ae→bd02bbdb（commit 90fa042e）、car2:925924b9→8c47b06c（commit b2d4eca8）、car3:2af30087→fcdf1632（commit 23cc5665）、car4:290161de→bcbcf714（commit 9c514d8d）。全 32 位：car1 bd02bbdbd9c6e106d56b9451ebedb092、car2 8c47b06c64ee98f2a45fe7f40ecaef38、car3 fcdf16327c20ae728386183c663f42e2、car4 bcbcf71462f4965e1f1f9f3bebd50754。MC verdict（2026-12-09，任务 7536296066009248776）：返工第 9 轮——胶耳还是没有清理干净（第七次，R2–R8 均因此被否）。本次改动：耳找到了——不在脸部，在车底。四车 under 贴图有 15–24% 透明像素（设备间竖缝＋大块镂空＋底部近全透明行），alphaMode=MASK 把它们丢弃，页面背景色 (239,240,242) 便从车底带透出来（侧视 y=183 行 179 px 成线）。改法：under＋skirt 贴图全部 alpha&lt;128 的像素用同一张贴图里最近的深色不透明像素补上（最近邻 inpainting，供体 min-channel&lt;110，填充后最大 109、无新白点；car1 41,056 px、car2 39,544 px、car3 38,080 px、car4 25,839 px，skirt 各 128 px）。改后封闭背景像素：侧视 453→0、三维形态 250→0、斜视角 359→22（残留 22 px 是两条 1 px 宽的车间隙竖线、真空隙）；车底带现为连续深色底盘，设备形状仍在；亮像素普查逐数不变（侧视 ≥200 仍 336，全是车顶边高光线）。R8“几何缝”结论已推翻：品红归因渲染证实车底面在缝行真实存在（22,516 px），R8 的“品红 0 px”是计数方法错误（光照系数使品红渲染为 (199,0,199)，永远不等于 (255,0,255)）；洞在贴图透明处，不在接缝上，无须几何改动、几何未动。车顶边 1 px 高光线是光照（纯灰顶重渲后顶行仍最亮），不动。待 MC 定：标志改灰可否决重派、行先字、−Z 裙板 max 161、全部门改银、浅灰带、貫通端门框亮边、车号缺失、点亮灯淡黄光晕口子、car4 cabskirt 两端红三角、斜视角残留 22 px 车间隙、车顶边 1 px 高光线（若指的就是顶线，请定目标值再动手）。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536296066009248776）：#43 osakyu-1000_hakonetozan 返工（胶耳还是没有清理干净）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536305205213112712）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/43_side_fixed.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_oblique_fixed.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_3dform_fixed.png" alt="三维形态"><div class="cap">三维形态</div></div>
