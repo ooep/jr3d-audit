@@ -68,9 +68,10 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" id="car-20" data-num="20" data-slug="jr-east-e131-200" data-orig="全部列车审核 g2 返工第 16 轮" data-v="rw-all-trains-g2-rework16-20261207" data-status="pending">
   <div class="chead"><span class="num">#20</span> <span class="orig">全部列车审核 g2 返工第 16 轮</span> <span class="slug">jr-east-e131-200</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">jr-east-e131-200：编组 3 辆，全长 60.70 m（单车 20.00＋20.00＋20.00 m，间隙 0.35 m），GLB md5 car1:48f19992, car2:bc591cf9, car3:2e80be63（consist 3a20eafb）。MC verdict（g2 R15 页，2026-12-09）：返工——整个车完全删除，重新做；⚠️ 本页是重建收敛报告页，不是新版模型页：本轮整车从头重建（新写 build_r16.py，18 张贴图全部新鲜重推、几何从参数从头搭建），base 复现与 R12 逐字节相同、LED 1.3× 重做与 R15 已推版逐字节相同——流水线忠实、重做收敛到 R15，故未推新 GLB；本页 7 图为重建后渲染，与第 15 轮页逐字节相同（不是新版）。LED 维持 1.3×（盒 221 px、26.3% 脸宽、红字 51 px）；1.35× 已评估（盒 230 px、27.4%），数值上更近实车约 27%，但多盖门顶窗 2 行＋风挡角各 5 px、渲染肉眼几乎无差，故维持 1.3×。F5 点阵／F4 warp／雪顶维持否决（R16 新鲜实测复核：新增 1.1× 实验，均匀缩放即使只放大 1.1× 也已撞坏白柱——336→168、最长断档 56 行；平移改不了簇内相对位置；改扁须纵向拉伸、改歪须全脸重 warp、移雪顶点须逐点挪位，均须 MC 批口子）。待 MC 定 7 项：①收敛到 R15 是否判通过／另批口子 ②F5 是否批纵向拉伸口子 ③F4 是否批全脸重 warp 口子 ④脱离雪顶点是否批逐点挪位口子 ⑤LED 1.35× 是否采用（推荐维持 1.3×）⑥是否回纯图纸黑脸 ⑦Tc 脸仍含照片像素、280番台未建。回退：现行 live 即 R15 LED 版（car1 48f19992／car3 2e80be63），本轮未动任何模型，无需回退操作；若将来 MC 要改推 led135 版，只需换 car1／car3 两件（aaf5ec45／84ca9db7）。本卡正脸（−Z）是 Mc，正脸（+Z）是 Tc；显示序 [car1,car2,car3]，−z 端为 car1 Mc、+z 端为 car3 Tc。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
+<div class="cnote">MC verdict（2026-12-09）：#20 返工——重建收敛到第 15 轮仍不通过。MC 先回“还是都不行”（任务 7536356616231650312），主会话请他明确对象后，他回“两个都”（任务 7536357157313650824），即 g5 候选定位页与 g2 重建收敛页两页都不行。</div>
 <div class="cimg"><img loading="lazy" src="img/20_jr-east-e131-200_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/20_jr-east-e131-200_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
