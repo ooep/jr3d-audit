@@ -68,10 +68,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 10 轮" data-v="rw-all-trains-g5-rework10-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 10 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:71cef078→30a6f724（commit cee11721）、car2:dab791af→0c843b8f（commit 0cb09aea）、car3:f74f3a1c→2fa356c2（commit f547212f）。全 32 位：car1 30a6f7247c6cf5aa11ac16339fe91c98、car2 0c843b8f651cbb7aac70523b8624d9e9、car3 2fa356c2f75e48b9114a4da2bd58722e；改前 car1 71cef078013c6d9da2621ff742e577a8、car2 dab791afd35441c96c513a034f33ec03、car3 f74f3a1c29fd75c437876cfe8af5961e。MC verdict（2026-12-09，任务 7536305205213112712）：返工第 10 轮——胶耳还是没有清理干净（第九次，R1–R9 均因此被否）。本次改动：耳根本不是纹理里的亮像素，而是三辆车 under 贴图 23.7–23.9% 的透明像素：车底侧板下沿约 0.26 m 全是透明洞，页面背景白 (239,240,242) 从洞里透出来，在侧视／斜视／三维图里形成一整条白色底带（6,757／5,125／3,700 px）；历轮普查按设计排除了恰好等于背景色的像素，所以九轮都没查到。已按 #43 同法封洞：三车 under 透明像素 → 同贴图最近深色不透明供体（填色 mean RGB (37,30,28)／(32,25,23)／(78,70,68)，无新色）；改后三图背景白带逐数归零（与“under 不透明”预测逐数吻合）、正脸／后脸逐字节未动；改后 5 张图 ≥200 全部归 0。待 MC 定：貫通端红带补不补、3 辆子集（Tc2 6550 缺）、侧面 y=240 的 1 px 浅绿灰底边画线、受电弓绝缘子白块改灰可否决重派（R9 披露）、司机门踏板米色改绿可否决重派（R9 披露）、车底透光间隙可否决重派（本轮新增：实车车底确有透光间隙，本轮封成实色深灰底，若应保留透光，重推 R9 件即恢复）。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536305205213112712）：#17 nisitetu-6050 返工（胶耳还是没有清理干净）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536348453142973320）：#17 nisitetu-6050 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -86,10 +87,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 10 轮" data-v="rw-all-trains-g5-rework10-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 10 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:bd02bbdb（未动）、car2:8c47b06c（未动）、car3:fcdf1632（未动）、car4:bcbcf714→e61178e7（commit e006b987）。全 32 位：car1 bd02bbdbd9c6e106d56b9451ebedb092、car2 8c47b06c64ee98f2a45fe7f40ecaef38、car3 fcdf16327c20ae728386183c663f42e2、car4 e61178e7acf1d90f6bdc65f72c92a48e；改前 car4 bcbcf71462f4965e1f1f9f3bebd50754。MC verdict（2026-12-09，任务 7536305205213112712）：返工第 10 轮——胶耳还是没有清理干净（第八次，R2–R9 均因此被否）。本次改动：耳的唯一可修候选是 −Z 裙板（car4 cabskirt 贴图白底 mean 213＋红端块 1,221 px vs car1 灰底 178；实车裙角应为灰色，红三角与实车矛盾）。只推 car4 一辆：3,943 texel 改灰 178（2,678 偏白＋1,265 偏红；178 是 car1 裙板灰均值，且 car4 本贴图里本身就存在该灰值，无新色）。改后 −Z 裙板 max 161→125、≥150 4,389→66 px（仅剩裙顶沿线 52 px＋行先窗内 4 px＋散点）、红三角消失；+Z 端、侧视逐字节不变，斜视角／三维形态仅差 1／3 px。诚实披露：不能证明裙板就是 MC 看到的耳（max 只有 161，不是亮白色）；若本轮仍被否，剩下的候选只有车顶高光线（须他定目标值调暗整顶）与车间隙（须他定是否接受／改几何），两者都须他指认位置才能动手。待 MC 定：标志改灰否决权、行先字、−Z 裙板改灰可否决重派（本轮新增：重推 R9 件 car4 bcbcf71462…即恢复）、车顶高光线（光照，已证实；若指的就是顶线，请定目标值）、车间隙 22 px（0.35 m 真空隙，是否接受）、全部门改银、R4 浅灰带、貫通端亮边、车号缺失、点亮灯光晕。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536305205213112712）：#43 osakyu-1000_hakonetozan 返工（胶耳还是没有清理干净）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536348453142973320）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
 <div class="cimg"><img loading="lazy" src="img/43_side_fixed.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_oblique_fixed.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_3dform_fixed.png" alt="三维形态"><div class="cap">三维形态</div></div>
