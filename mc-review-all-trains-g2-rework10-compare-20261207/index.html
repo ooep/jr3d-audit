@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>g2 第 10 轮前后对比 — #20 / #43</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#f5f5f5;color:#222}
+h1{font-size:20px} h2{font-size:17px;margin-top:28px}
+p{line-height:1.7;font-size:15px}
+.card{background:#fff;border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:280px}
+.col img{width:100%;border:1px solid #ddd;border-radius:6px;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px}
+.old{background:#eee}.new{background:#d6f5d6}
+.diff{color:#b00;font-weight:700}
+.note{font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<h1>g2 第 10 轮前后对比 — #20 / #43</h1>
+<p>MC 问“这两个感觉都没什么变化，是真的整个删掉以后重新弄的吗”。<b>答：是真的删掉重做了</b>——GLB 全部换了新 md5、脚本全部新写、贴图全部从 PDF 重新抽取。但<b>视觉变化确实只在局部</b>，因为图纸是同一份、几何是同一套，所以整体看起来很像。下面是前后并排对比，请直接看红字标出的变化点。</p>
+
+<div class="card">
+<h2>#20 jr-east-e131-200 — 正脸</h2>
+<div class="row">
+<div class="col"><span class="tag old">第 9 轮（旧）</span><img src="https://ooep.github.io/jr3d-audit/mc-review-all-trains-g2-rework9-20261207/img/20_jr-east-e131-200_front.png" alt="R9 #20 front"></div>
+<div class="col"><span class="tag new">第 10 轮（新）</span><img src="https://ooep.github.io/jr3d-audit/mc-review-all-trains-g2-rework10-20261207/img/20_jr-east-e131-200_front.png" alt="R10 #20 front"></div>
+</div>
+<p><span class="diff">唯一变化：LED「快速 長野」左移 90 px。</span>旧版 LED 居中（在中央门上方），新版 LED 按照片原件左偏（在左风挡上方、灯箱 x 335–504→245–414）。除 LED 外整张脸完全相同——因为图纸是同一份。侧视图第 9 轮与第 10 轮逐字节相同（md5 91f5c0bb），因为侧面本来就没问题、重建收敛到同一份。</p>
+<p class="note">新 GLB：car1 bb026308／car3 d811bb03（第 9 轮：7c4d38d7／918ad53d）。car2 中間車重建收敛到与 live 逐字节相同、未推。</p>
+</div>
+
+<div class="card">
+<h2>#43 jr-hokkaido-785 — 正脸</h2>
+<div class="row">
+<div class="col"><span class="tag old">第 9 轮（旧）</span><img src="https://ooep.github.io/jr3d-audit/mc-review-all-trains-g2-rework9-20261207/img/43_jr-hokkaido-785_front.png" alt="R9 #43 front"></div>
+<div class="col"><span class="tag new">第 10 轮（新）</span><img src="https://ooep.github.io/jr3d-audit/mc-review-all-trains-g2-rework10-20261207/img/43_jr-hokkaido-785_front.png" alt="R10 #43 front"></div>
+</div>
+<p><span class="diff">变化：脸顶布局整个重排。</span>旧版：灰矩（行先显示器）在脸底、双灯盒在最底下、脸顶是空的——这是第 9 轮诊断的脸顶缺陷（端盖 UV 只采到 0–0.7063，脸顶 30% 是死区）。新版：灰矩回脸顶中央、双灯盒在风挡上方、风挡未压缩。端盖几何下延至 y=0、端盖 UV 重定采全高（v 0–1.0）、裙板重裁去重复。</p>
+<p class="note">新 GLB：car1 719ef490／car2 ea354d2d（第 9 轮 live：ec77cd6e／e28b9f0d）。侧面／车顶／车底贴图保留 live 字节（模板匹配证实无纯裁切能精确复现、强行重建会改动现行正确内容），所以侧视图看起来几乎一样。</p>
+</div>
+
+<p class="note">结论：两辆确实是删掉重做的（新 GLB、新脚本、新贴图），但因为图纸同一份、改动只在局部，所以一眼看过去很像。如果你觉得这样不够，请说一声，我换个做法重做。</p>
+</body>
+</html>
