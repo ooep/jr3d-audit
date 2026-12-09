@@ -68,10 +68,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 <main id="list">
 <section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 8 轮" data-v="rw-all-trains-g5-rework8-20261207" data-status="pending">
   <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 8 轮</span> <span class="slug">nisitetu-6050</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">nisitetu-6050（西鉄6050形） · 编组 3 辆 · 全长 57.2 m · GLB md5 car1:3881c5a7→d488bf56（commit fd41b2d0）、car2:ecec4630→af9f64f8（commit 6e2e88f9）、car3:9e99f82a→b0ab0d83（commit eafd08ef）。全 32 位：car1 d488bf566a1957ad6b40d708663303ee、car2 af9f64f8dbf840f0de4cc4fbf27ecea5、car3 b0ab0d8384ac173610c9e40110b7b9e4。MC verdict（2026-12-09，任务 7536285991119069832）：返工第 8 轮——胶耳未清（第七次，R1–R7 均因此被否）。本次改动：①透镜光晕 87 px 改银——同贴图既有银灰 (168,163,174)；②红灯高光 170 px（芯 89 px＋粉边 81 px）改深红——红灯自身主色 (113,30,32)，红灯现为均匀深红灯盘、无浅色点；③车钩三角 12 张贴图共 736 px 改暗灰（端面 6 张＋裙板 6 张；UV 核查证实屏上真正可见的是裙板那一份）；④car3 车底边透视缝合上——954 px alpha→255、RGB 原样，三车底边现统一为连续深色底线。改后 car1_front ≥200：222→0、6 张裙板 ≥200 全归 0。car1 中间版 619cce33（仅改 89 px 红灯芯）已被最终版 fd41b2d0 覆盖作废。待 MC 定：貫通端红带、3 辆子集、侧面底边淡线、若仍看到白请指认（奶油踏板、车顶受电弓／风扇高光、under y61..62 设备亮线、貫通端门上 2×2 亮点）。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536285991119069832）：#17 nisitetu-6050 返工（胶耳未清）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536296066009248776）：#17 nisitetu-6050 返工（胶耳还是没有清理干净）。</div>
 <div class="cimg"><img loading="lazy" src="img/17_nisitetu-6050_side.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/17_nisitetu-6050_3dform.png" alt="三维形态"><div class="cap">三维形态</div></div>
@@ -86,10 +87,11 @@ ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
 </section>
 <section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 8 轮" data-v="rw-all-trains-g5-rework8-20261207" data-status="pending">
   <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 8 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
-  <span class="badge pending">⏳ 待审</span></div>
+  <span class="badge unpushed">🔧 返工</span></div>
   <div class="cnote">osakyu-1000_hakonetozan（小田急1000形（箱根登山線版）） · 编组 4 辆 · 全长 78.6 m · GLB md5 car1:51c52923→609617ae（commit 5075de8f）、car2:925924b9 未动、car3:2af30087 未动、car4:f4c9c598→290161de（commit c3c3fa52）。全 32 位：car1 609617ae0a70f8179962e02b932dc0ec、car4 290161dee894f661bb36a18ac00789f1。MC verdict（2026-12-09，任务 7536285991119069832）：返工第 8 轮——胶耳未清（第六次，R2–R7 均因此被否）。本次改动：两端司机脸 odakyu 标志改灰——car1 548 px、car4 503 px → 同脸贴图既有中灰 (157,155,154)，白字变灰字、4× 放大仍可读“odakyu”＋菱形；改后 +Z 端 ≥200：154→2、≥180：296→17，−Z 端 ≥180 仍为 0，两端面 ≥220 均为 0，脸上再无白色。侧视／斜视角／三维形态与 live 逐字节相同。新发现：①R7 报告“侧视 ≥200：2 px”是错的，实为 336 px、全是车顶边 1 px 高光线（本轮精确背景排除重算）；②侧视底边 1 px 背景细缝（共 265 px）是车体底缘与车底架之间的几何缝，归因渲染证实与 under 贴图无关、贴图改色修不了。待 MC 定：侧视底边几何细缝修法、标志改灰可否决重派、行先字、−Z 裙板 max 161、全部门改银、R4 浅灰带否决权、貫通端亮边、车号缺失、点亮灯淡黄光晕口子、car4 cabskirt 两端红三角。图为返工后 GLB display-order 渲染。已推 models-pipeline。</div>
 <div class="q">请 MC 定夺：返工后这辆车是否通过？（点“通过”即通过；点返工原因即再返工）</div>
 <div class="cnote">MC verdict（2026-12-09，任务 7536285991119069832）：#43 osakyu-1000_hakonetozan 返工（胶耳未清）。</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536296066009248776）：#43 osakyu-1000_hakonetozan 返工（胶耳还是没有清理干净）。</div>
 <div class="cimg"><img loading="lazy" src="img/43_side_fixed.png" alt="整列侧视" onerror="this.parentElement.classList.add('imgerr');this.outerHTML='<div class=\'noimg\'>图加载失败</div>'"><div class="cap">整列侧视</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_oblique_fixed.png" alt="斜视角"><div class="cap">斜视角</div></div>
   <div class="cev"><div class="cevlab">对照图</div><img loading="lazy" src="img/43_3dform_fixed.png" alt="三维形态"><div class="cap">三维形态</div></div>
