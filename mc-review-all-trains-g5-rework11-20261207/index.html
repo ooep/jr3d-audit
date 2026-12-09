@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全部列车审核 g5 返工第 11 轮 — 候选定位 2 辆</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pending{background:#fef3c7;color:#92400e}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
+.cevlab.old{color:#b91c1c;font-weight:700}
+.cbtns .confirm-btn{display:none}
+.card.mark-rework .cbtns .confirm-btn{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h1>全部列车审核 g5 返工第 11 轮 — 候选定位 2 辆</h1>
+<p class="stat">全部列车审核 g5 返工第 11 轮 · 2026-12-09 · 本页 2 卡 · #17 nisitetu-6050、#43 osakyu-1000_hakonetozan（按 g5 原号）· 17 个候选</p>
+<p>⚠️ 本页是候选定位页，不是返工页：未改任何 GLB、未推任何 GLB。MC 2026-12-09（任务 7536348453142973320）判 g5 R10 页 #17 胶耳未清（第十次）、#43 胶耳未清（第九次）。R10 返工后全视图普查已归零、再做普查也找不出新的候选；两辆专员已在 R10 现行版渲染图上把全部剩余候选圈出定位（#17 6 个、#43 11 个，共 17 个），每候选一张放大裁图＋圈 bbox＋修法＋须 MC 批什么。请 MC 指认“胶耳”是下面哪个编号（或描述具体位置）；他指哪个我们修哪个；若 17 个候选全都不是，请他另指位置。</p>
+<p>⚠️ 底图口径：圈图底图均为 R10 现行版渲染图（未重渲），干净对照图与底图逐字节相同、与圈图并列对比；43-6 的底图是贴图裁切（貫通端面在审核图里不可见，已在卡内注明）。编组间隙 0.35 m；每张圈图／裁图均已逐张目检，圈的位置与候选实物一一对得上。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 2</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 nisitetu-6050">
+</div>
+<main id="list">
+<section class="card" data-num="17" data-slug="nisitetu-6050" data-orig="全部列车审核 g5 返工第 11 轮" data-v="rw-all-trains-g5-rework11-20261207" data-status="pending">
+  <div class="chead"><span class="num">#17</span> <span class="orig">全部列车审核 g5 返工第 11 轮</span> <span class="slug">nisitetu-6050</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">nisitetu-6050（西鉄6050形，3 辆）— 候选定位 — 本卡是候选定位卡，不是返工卡：未改任何 GLB、未推任何 GLB。底图为 R10 现行版渲染图（side c52b2ffc、oblique ba0423c3、3dform c345f2f0、front c5858efb、rear 3cb736a8，与 R10 建页终报逐一相符）。R10 返工后全视图普查已归零，再做普查也找不出新的候选；两辆专员已在 R10 现行版渲染图上圈出全部剩余候选：本车 6 个（17-1～17-6）。请 MC 指认“胶耳”是下面哪个编号（或描述具体位置）；他指哪个我们修哪个；若 6 个候选全都不是，请他另指位置。</div>
+<div class="q">请 MC 指认：下面哪个编号是您说的“胶耳”？（点“通过”即本卡候选定位完成；点返工原因请在备注里写编号，例如“17-6”）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536348453142973320）：#17 nisitetu-6050 返工（胶耳还是没有清理干净，第十次被否）。</div>
+<div class="cimg"><img loading="lazy" src="img/17_annotated_side.png" alt="整列侧视（圈图：17-2／17-3／17-5／17-6）"><div class="cap">整列侧视（圈图：17-2／17-3／17-5／17-6）</div></div>
+<div class="cev"><div class="cevlab">干净对照</div><img loading="lazy" src="img/17_clean_side.png" alt="整列侧视（干净对照，与圈图并列对比）"><div class="cap">整列侧视（干净对照，与圈图并列对比）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/17_annotated_oblique.png" alt="斜视角（圈图：17-4）"><div class="cap">斜视角（圈图：17-4）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/17_annotated_3dform.png" alt="三维形态图（圈图：17-4）"><div class="cap">三维形态图（圈图：17-4）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/17_annotated_front.png" alt="正脸（＋z 端，无候选，与底图相同）"><div class="cap">正脸（＋z 端，无候选，与底图相同）</div></div>
+<div class="cev"><div class="cevlab">干净对照</div><img loading="lazy" src="img/17_clean_front.png" alt="正脸（干净对照，与底图相同）"><div class="cap">正脸（干净对照，与底图相同）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/17_annotated_rear.png" alt="后脸（−z 端，圈图：17-1／17-2）"><div class="cap">后脸（−z 端，圈图：17-1／17-2）</div></div>
+<div class="cev"><div class="cevlab">候选 17-1 · 貫通端红带（R4 遗留）</div><img loading="lazy" src="img/17_crop_17-1.png" alt="候选 17-1 · 貫通端红带（R4 遗留）"><div class="cap">后脸门区 2×：红框正在红带应有高度，框内全绿无红</div></div>
+<div class="cnote">位置：后脸 rear 图，貫通端门红带高度区。圈 bbox (303,322)-(400,372)；门框实测 x311..318／x383..392（竖框线），门扇 y137..434（窗 y148..286、绿板 y286..434）。是什么：前脸红带横贯绿门是实车事实（前脸红带实测 y330..364，宽 112 px）；后脸貫通端绿门上全无红带（后脸红色像素总数 0）。图纸端件没画红带、实车貫通端又被幌遮住，无法核实红带是否绕过中間車端面。为什么是候选：R4 起遗留至今未决；若 MC 第十次指的就是“貫通端缺红带”，此处即是。修法：在貫通端门绿板上补画红带（与前脸同高 y330..364、同色），只动 car3 端面贴图。须 MC 批什么：补不补红带（图纸无画、实车被幌遮、无法核实——须他定夺才可动手）。</div>
+<div class="cev"><div class="cevlab">候选 17-2 · 3 辆子集（Tc2 6550 缺）</div><img loading="lazy" src="img/17_crop_17-2.png" alt="候选 17-2 · 3 辆子集（Tc2 6550 缺）"><div class="cap">后脸全幅 2×：整幅貫通端面，一眼可见无司机端</div></div>
+<div class="cnote">位置：整列侧视＋后脸。侧视圈 bbox (222,105)-(1577,208)（整列）；后脸圈 bbox (183,82)-(516,584)（整幅端面）。是什么：编组只有 3 辆 [Tc1 6050][M1 6250][M2 6350]，另一外端（−Z 端）是貫通端而非司机端（后脸图：中央貫通门＋两侧窗、无司机脸、无前照灯），缺 Tc2 6550。为什么是候选：若 MC 指的是“另一头缺司机端／编组不完整”，此处即是。R10 终报 §10 已说明：方向正确、门禁“两外端皆司机端”预期不适用于单司机室子集。修法：等图纸补 Tc2 6550（无图可建、不虚构），或接受 3 辆子集现状。须 MC 批什么：接受 3 辆子集，还是等图纸补车（无图纸、无时间表）。</div>
+<div class="cev"><div class="cevlab">候选 17-3 · 侧面 y=240 的 1 px 浅绿灰底边画线（R4／R5 遗留）</div><img loading="lazy" src="img/17_crop_17-3.png" alt="候选 17-3 · 侧面 y=240 的 1 px 浅绿灰底边画线（R4／R5 遗留）"><div class="cap">侧视红带下沿 4×：框内红带下沿＋细红线标 y=162 行</div></div>
+<div class="cnote">位置：整列侧视，红带下沿。圈 bbox (855,155)-(1055,170)（car2 中部一段）；线在渲染 y≈162（贴图 y=240 行）。是什么：贴图 car1_side.png y=240 行：min 均值 ~156、max ~181（R10 值；本轮抽样复测 min 均值 156、max 179），样值 (165,179,172)，比上下行车身绿 (160,215,202) 灰暗——图纸原画线。渲染 ~125–140（本轮实测：x=1000 列 y162 为 (117,163,155)；行均值 y162 (114,154,146) vs y164 (110,147,138)，呈平滑渐变的一部分）。定位依据：红带锚定——贴图红带 y208..238 ↔ 渲染 y155..161（x=1000 列实测），斜率约 0.2 渲染 px／贴图行 → 贴图 y240 → 渲染 y≈162，即红带下沿第一行。⚠️ 诚实说明：1 贴图行 ≈ 0.2 渲染 px，这条线在渲染里是亚像素、无法分辨为独立线条，只能看到红带下沿一带略灰的渐变。裁图里除红框外另画一条细红线标出 y=162 精确行位置（该红线是标注记号，不是候选本身）；若 MC 指的就是这条线，修法是抹掉该画线——但须说明抹掉后渲染几乎看不出变化。为什么是候选：R4／R5 起遗留，历轮“保留、不动”；是侧视上唯一未处理过的图纸画线。修法：抹掉贴图 y=240 画线（改三车 side 贴图）。须 MC 批什么：抹不抹这条图纸原画线。</div>
+<div class="cev"><div class="cevlab">候选 17-4 · 受电弓绝缘子白块改灰可否决重派（R9 新披露）</div><img loading="lazy" src="img/17_crop_17-4.png" alt="候选 17-4 · 受电弓绝缘子白块改灰可否决重派（R9 新披露）"><div class="cap">斜视受电弓区 4×：框内受电弓扁平框＋灰色绝缘子区清晰可见</div></div>
+<div class="cnote">位置：斜视角＋三维形态图车顶，car3 受电弓区。斜视圈 bbox (1180,328)-(1258,352)；三维圈 bbox (1090,335)-(1175,355)。是什么：car3 车顶受电弓为扁平画在车顶贴图上的框形（非立起的立体弓），6× 裁切可见深色框＋X 撑＋灰色绝缘子区。实车绝缘子确为白色陶瓷；R9 把绝缘子白块（car3_roof 4 处 125–181 px，x2168..2183／x2372..2383，y54..89／y250..287，共 1,673 px）改成车顶灰。为什么是候选：R9 新披露的可否决项；若 MC 认为绝缘子应恢复白色，此处即是。修法：重推 R9 件 car3 f74f3a1c29fd75c437876cfe8af5961e 即恢复（R10 未动绝缘子，R9 改动点全在 fix_r9.py 掩码记录里）。须 MC 批什么：绝缘子恢复白色，还是维持 R9 的车顶灰。</div>
+<div class="cev"><div class="cevlab">候选 17-5 · 司机门踏板米色改绿可否决重派（R9 新披露）</div><img loading="lazy" src="img/17_crop_17-5.png" alt="候选 17-5 · 司机门踏板米色改绿可否决重派（R9 新披露）"><div class="cap">侧视司机门踏板区 4×：框内门底＋踏板条＋门底深色描边线 y178</div></div>
+<div class="cnote">位置：整列侧视，car1（左车）司机门下。圈 bbox (236,168)-(266,186)；踏板本体实测 (244..257, 176..177)，像素值 (103,138,129)。是什么：car1 司机门（左端窄单门，门框 x≈238..260）底部的小台阶。R9 前为 76×6 px 米色渐变块（贴图 car1_side y304..309，中心 (248,237,208)），R9 改成车门绿 (160,214,201)；渲染里只占约 14×2 px，值 (103,138,129)，肉眼几乎看不出变化（R9 终报已如实记录）。为什么是候选：R9 新披露的可否决项；踏板是真实台阶、只是颜色改了。若 MC 认为应恢复米色，此处即是。修法：重推 R9 件 car1 71cef078013c6d9da2621ff742e577a8 即恢复（R10 未动踏板）。须 MC 批什么：踏板恢复米色，还是维持 R9 的车门绿。附注：任务书称“car1 两侧司机门踏板”——侧视只见一侧（+X 面），另一侧（−X 面，sideN 贴图同款 456 px）位置对称，图中不可见；圈出的是可见侧，文字说明覆盖两侧。</div>
+<div class="cev"><div class="cevlab">候选 17-6 · 车底透光间隙可否决重派（R10 新披露）</div><img loading="lazy" src="img/17_crop_17-6.png" alt="候选 17-6 · 车底透光间隙可否决重派（R10 新披露）"><div class="cap">侧视底带 4×：框内连续深灰底带＋两端转向架／轮子清晰可见</div></div>
+<div class="cnote">位置：整列侧视底带 y197..203（现为连续深灰）。圈 bbox (300,190)-(600,208)（car1 中部一段）；斜视底带 y415..461、三维底带 y406..455 同款（未另圈，见侧视）。是什么：实车车底两转向架之间确有透光间隙；R10 把三车 under 贴图 23.7–23.9% 的透明像素（75,968／76,344／76,450 px）用同贴图最近深色封洞，侧视底带现为连续深灰（改后背景白带 −6,757 px，与预测逐数吻合），轮子落在实色底上。做法与已通过的 chichibu-6000 同款。为什么是候选：R10 新披露的可否决项；若 MC 认为应保留透光间隙，此处即是（第十次“胶耳未清”最可能指的仍是这条底带——R10 前它是透背景白的横条，R10 后它是实色深灰横条，两版都在同一位置）。修法：重推 R9 件三辆（car1 71cef078…／car2 dab791af…／car3 f74f3a1c…）即恢复透光。须 MC 批什么：车底保留透光间隙，还是维持 R10 的实色深灰底。</div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" data-num="43" data-slug="osakyu-1000_hakonetozan" data-orig="全部列车审核 g5 返工第 11 轮" data-v="rw-all-trains-g5-rework11-20261207" data-status="pending">
+  <div class="chead"><span class="num">#43</span> <span class="orig">全部列车审核 g5 返工第 11 轮</span> <span class="slug">osakyu-1000_hakonetozan</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">osakyu-1000_hakonetozan（小田急1000形，4 辆）— 候选定位 — 本卡是候选定位卡，不是返工卡：未改任何 GLB、未推任何 GLB。底图为 R10 现行版渲染图（side a12dee7d、oblique 66668e31、3dform 04fdd50f、end_plusZ c4c4a5c8、end_minusZ 29b87a76，与 R10 建页终报逐一相符）。R10 返工后全视图普查已归零，再做普查也找不出新的候选；两辆专员已在 R10 现行版渲染图上圈出全部剩余候选：本车 11 个（43-1～43-11）。请 MC 指认“胶耳”是下面哪个编号（或描述具体位置）；他指哪个我们修哪个；若 11 个候选全都不是，请他另指位置。</div>
+<div class="q">请 MC 指认：下面哪个编号是您说的“胶耳”？（点“通过”即本卡候选定位完成；点返工原因请在备注里写编号，例如“17-6”）</div>
+<div class="cnote">MC verdict（2026-12-09，任务 7536348453142973320）：#43 osakyu-1000_hakonetozan 返工（胶耳还是没有清理干净，第九次被否）。</div>
+<div class="cimg"><img loading="lazy" src="img/43_annotated_side.png" alt="整列侧视（圈图：43-1 两处／43-4／43-5／43-11）"><div class="cap">整列侧视（圈图：43-1 两处／43-4／43-5／43-11）</div></div>
+<div class="cev"><div class="cevlab">干净对照</div><img loading="lazy" src="img/43_clean_side.png" alt="整列侧视（干净对照，与圈图并列对比）"><div class="cap">整列侧视（干净对照，与圈图并列对比）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/43_annotated_oblique.png" alt="斜视角（圈图：43-10）"><div class="cap">斜视角（圈图：43-10）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/43_annotated_3dform.png" alt="三维形态图（无候选，与底图相同）"><div class="cap">三维形态图（无候选，与底图相同）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/43_annotated_end_plusZ.png" alt="正脸（＋z 端，圈图：43-2／43-7／43-8）"><div class="cap">正脸（＋z 端，圈图：43-2／43-7／43-8）</div></div>
+<div class="cev"><div class="cevlab">干净对照</div><img loading="lazy" src="img/43_clean_end_plusZ.png" alt="正脸（＋z 端，干净对照）"><div class="cap">正脸（＋z 端，干净对照）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/43_annotated_end_minusZ.png" alt="正脸（−z 端，圈图：43-3／43-9 两处）"><div class="cap">正脸（−z 端，圈图：43-3／43-9 两处）</div></div>
+<div class="cev"><div class="cevlab">干净对照</div><img loading="lazy" src="img/43_clean_end_minusZ.png" alt="正脸（−z 端，干净对照）"><div class="cap">正脸（−z 端，干净对照）</div></div>
+<div class="cev"><div class="cevlab">圈图</div><img loading="lazy" src="img/43_annotated_through_end_texture.png" alt="貫通端贴图（圈图：43-6；貫通端面在审核图里不可见，底图为贴图裁切）"><div class="cap">貫通端贴图（圈图：43-6；貫通端面在审核图里不可见，底图为贴图裁切）</div></div>
+<div class="cev"><div class="cevlab">候选 43-1 · 标志改灰可否决重派（R8 遗留）</div><img loading="lazy" src="img/43_crop_43-1.png" alt="候选 43-1 · 标志改灰可否决重派（R8 遗留）"><div class="cap">侧视 car1 端门标志区 4×；car4 端标志与之同款，见圈图</div></div>
+<div class="cnote">位置：侧视两端门白标志。car1 左端门标志实测渲染坐标 x[210,222] y[139,153]（亮核 x[213,219] y[143,152]，mean 161.9）；car4 右端门标志 x[1578,1589] y[141,156]（亮核 x[1580,1587] y[145,154]）。注意：R10 专员终报 §2.2 #11 给的 x[193,245]／x[2601,2653] 是 side 贴图坐标（贴图 2844×381），不是渲染坐标；本轮按渲染实测重新定位，并用 R10 自带 mag/side_car1end_4x.png 与 mag/side_car4end_4x.png 逐像素比对确认（0 差异）。是什么：白色 odakyu 标志（鸟形＋odakyu 字），R8 为去“白纸感”改灰；实车标志是白字。为什么是候选：第九次被否后，侧视两端门上仅剩的两处白色字标；若 MC 指的就是这两处标志的白字，R8 改灰即是被否原因。修法／须 MC 批什么：若 MC 认为应恢复白字标志，重推 R8 件 car1／car4 的 front／end1 即可恢复（可否决重派，无须重建）。圈 bbox：侧视两处——car1 x[207,225] y[135,157]、car4 x[1574,1593] y[137,159]。</div>
+<div class="cev"><div class="cevlab">候选 43-2 · 行先字「新宿」</div><img loading="lazy" src="img/43_crop_43-2.png" alt="候选 43-2 · 行先字「新宿」"><div class="cap">+Z 端行先窗 4×：白字「新宿」放大后字形清晰</div></div>
+<div class="cnote">位置：两端面顶部行先窗内。+Z 端黑框实测 x[322,382] y[97,173]（三列探针黑段均为 y97–173）；白字「新宿」x[337,370] y[119,134]（≥120 共 91 px）。是什么：黑底行先窗里的白字幕，真特征；+Z 端仅 2 px ≥200、−Z 端 1 px ≥170。为什么是候选：两端面最亮的白字（行先窗内唯二 ≥200 px）；若 MC 指的就是行先窗白字，这是唯一可能的落点。修法／须 MC 批什么：改行先窗亮像素 → 同贴图既有深灰，字变灰、仍可读轮廓；须他批。圈 bbox：+Z 端 x[318,386] y[93,177]。</div>
+<div class="cev"><div class="cevlab">候选 43-3 · −Z 裙板改灰可否决重派（R10 新增）</div><img loading="lazy" src="img/43_crop_43-3.png" alt="候选 43-3 · −Z 裙板改灰可否决重派（R10 新增）"><div class="cap">−Z 端裙板 2×：现为均匀中灰</div></div>
+<div class="cnote">位置：−Z 端整个裙板，x[179,520] y[470,547]（R10 §5 改动区逐数一致：R9→R10 差异 19,986 px 恰在此区）。是什么：此处原为白底（mean 213）＋红端块，R10 改灰 178；改后 −Z 裙板 max 161→125、≥150 4,389→66 px。为什么是候选：R10 本轮唯一动过的大面；若 MC 认为裙板就该是白色／红三角就该留着，R10 改灰即是被否原因。修法／须 MC 批什么：若 MC 认为裙板就该是白色／红三角就该留着，重推 R9 件 car4 bcbcf71462f4965e1f1f9f3bebd50754 即恢复（可否决重派）。圈 bbox：−Z 端 x[175,524] y[466,551]（43-3 外框）。</div>
+<div class="cev"><div class="cevlab">候选 43-4 · 全部门改银（R2 遗留）</div><img loading="lazy" src="img/43_crop_43-4.png" alt="候选 43-4 · 全部门改银（R2 遗留）"><div class="cap">侧视中部车门 2×</div></div>
+<div class="cnote">位置：整列侧视各车门；圈出 car2 中部一扇双开门。门框立柱实测 x667／679／691（暗柱 y134–193），门板 x[663,695] y[130,172]（顶边 y134、底边约 y170）。是什么：门现为红色系；实车门是否为银色，要不要按实车把全部门改银。为什么是候选：全列共有的红色大面；若 MC 认为门该是银色，这是整列最显眼的色差候选。修法／须 MC 批什么：按实车改银须他批（改色范围为全部车门）。圈 bbox：侧视 x[663,695] y[130,172]。</div>
+<div class="cev"><div class="cevlab">候选 43-5 · R4 浅灰带否决权（R4 遗留）</div><img loading="lazy" src="img/43_crop_43-5.png" alt="候选 43-5 · R4 浅灰带否决权（R4 遗留）"><div class="cap">侧视车底顶带 4×：浅灰短横档放大可见</div></div>
+<div class="cnote">位置：整列侧视车底顶带。under 贴图顶沿浅色短横档（贴图 rows 12–14，约 200 px）渲染为侧视 y180–181 的浅灰短横档（实测：y181 横档 x[575,585]／[612,622]／[815,825]／[852,862]／[930,941]／[967,978]／[1171,1181]／[1207,1218]，约 10 px／段）。是什么：under 顶带浅灰带（不透明部分）未动；R9／R10 填的是透明洞与裙板色值，浅灰带本身未动。为什么是候选：R4 遗留的否决权项；若 MC 认为应保留原样（只封透明缝），本项即须否决重派。修法／须 MC 批什么：若 MC 认为应保留原样／只封透明缝，请否决（本项不主动改）。圈 bbox：侧视 x[800,990] y[178,184]（含 y181 横档 4 段）。</div>
+<div class="cev"><div class="cevlab">候选 43-6 · 貫通端亮边（门框亮边＋门底白带）</div><img loading="lazy" src="img/43_crop_43-6.png" alt="候选 43-6 · 貫通端亮边（门框亮边＋门底白带）"><div class="cap">贴图门右下角 2×：竖线与底带交汇处放大可见</div></div>
+<div class="cnote">位置：貫通端面（内端面），在五张审核图里完全不可见，故不在审核图上圈。本轮用贴图裁切作底：car2 front 贴图（567×396，已核对与 live car2.glb 提取字节一致，md5 a05a7fcb…；live car2 md5 8c47b06c…，R10 未动）。⚠️ 貫通端面在审核图里不可见，底图为贴图裁切（car2 front 贴图门区裁切 x[190,380] y[60,396] 的 2× 放大）。是什么：六端一致——门框右缘竖线 x[344,347]（纹理级，mean 222–226，亮列 344／345／346 计 196／226／225 px）、门底带 y[350,386]（亮像素 493 px，x[232,346]）。门框外沿约 x[221,347]、y[88,390]。为什么是候选：六个貫通端共有的亮边；MC 若在站内 3D 旋转时看到接缝处白线，落点即此处。审核图上不可见是本项的特殊性，已在图中注明。修法／须 MC 批什么：若 MC 在站内 3D 旋转时看到接缝处白线，请指出具体是哪一端；改法须他定（改贴图亮边）。圈 bbox（贴图坐标，car2 front 567×396）：门框右缘竖线 x[344,347] y[88,390]、门底带 x[232,347] y[350,386]。</div>
+<div class="cev"><div class="cevlab">候选 43-7 · 车号缺失</div><img loading="lazy" src="img/43_crop_43-7.png" alt="候选 43-7 · 车号缺失"><div class="cap">+Z 端门下区 4×：灰带空白、无车号</div></div>
+<div class="cnote">位置：两端面门下方空白区。+Z 端门框立柱实测 x320–323／382（门板 x[320,383]）；门正下方灰带 y456–462、裙板上沿至车钩盒顶 y~470。是什么：实车两端脸门下均有白字车号 1061／1161，模型无。为什么是候选：两端面门下空白处缺失实车必有的白字；若 MC 指的就是此处缺字，这是唯一缺失类候选。修法／须 MC 批什么：补车号须照片像素口子，须他批（e131 C 同款授权）。圈 bbox：+Z 端 x[316,386] y[442,470]——门正下方灰带及裙板上沿，车钩盒以上；车钩盒本身不在圈内。</div>
+<div class="cev"><div class="cevlab">候选 43-8 · 点亮灯淡黄光晕口子（R6 待定）</div><img loading="lazy" src="img/43_crop_43-8.png" alt="候选 43-8 · 点亮灯淡黄光晕口子（R6 待定）"><div class="cap">+Z 端前照灯 4×：灯芯暗橙、灰边清晰</div></div>
+<div class="cnote">位置：两端面前照灯。+Z 端左灯灯框实测 x[244,295] y[357,396]（灯芯橙色 x[248,291] y[365,386]）；右灯 x[407,459] y[357,396]。是什么：实车点亮灯的淡黄光晕更亮，模型灯芯为暗橙／暗灰。为什么是候选：R6 待定项；若 MC 认为灯该更亮更黄，落点即此处。修法／须 MC 批什么：取照片色须他批照片像素口子（e131 C 同款授权）。圈 bbox：+Z 端左灯 x[240,299] y[353,400]。</div>
+<div class="cev"><div class="cevlab">候选 43-9 · car4 红三角（R10 已移除）</div><img loading="lazy" src="img/43_crop_43-9.png" alt="候选 43-9 · car4 红三角（R10 已移除）"><div class="cap">−Z 端裙板左底角 4×；右底角为镜像同款，见圈图</div></div>
+<div class="cnote">位置：−Z 端裙板两底角（原红三角处）。以 R9 渲染图实测定位：左三角红簇 x[179,224] y[500,538]、右三角红簇 x[475,520] y[500,538]（R9 −Z 图内红像素聚类；R9 图 md5 40fb8675 与 R10 专员终报 §2 一致；R10 图同区已改灰 125，红簇归零）。是什么：此处原有红三角（贴图红端块 1,221 px 的渲染），R10 已改灰消除。为什么是候选：R10 本轮移除的另一处红色特征；若 MC 认为红三角就该留着，R10 改灰即是被否原因。修法／须 MC 批什么：若 MC 认为红三角就该留着，重推 R9 件 car4 bcbcf71462f4965e1f1f9f3bebd50754 即恢复（可否决重派，与 43-3 同一件）。圈 bbox：−Z 端两处——左 x[174,230] y[495,543]、右 x[470,526] y[495,543]（两处均标 43-9，在 43-3 外框内）。</div>
+<div class="cev"><div class="cevlab">候选 43-10 · 斜视角残留 22 px 车间隙（真空隙）</div><img loading="lazy" src="img/43_crop_43-10.png" alt="候选 43-10 · 斜视角残留 22 px 车间隙（真空隙）"><div class="cap">斜视车间隙区 4×：1 px 竖线放大后清晰可见</div></div>
+<div class="cnote">位置：斜视角 car1–car2 间隙处。两条 1 px 竖线 x=390（rows 402–417，16 px）与 x=386（rows 435–440，6 px），背景色；4× 裁图内白缝清晰可见。是什么：0.35 m 车间距的真空隙，全库通用；不是贴图问题。为什么是候选：斜视角唯一成簇的背景色竖线（22 px）；若 MC 指的就是车间白线，落点即此处。修法／须 MC 批什么：①接受现状（推荐，与站内间距一致）②改 consist 间距 ③几何上延端墙遮缝；后两者须他定。圈 bbox：斜视角 x[380,397] y[398,445]。</div>
+<div class="cev"><div class="cevlab">候选 43-11 · 车顶边 1 px 高光线（R9 遗留）</div><img loading="lazy" src="img/43_crop_43-11.png" alt="候选 43-11 · 车顶边 1 px 高光线（R9 遗留）"><div class="cap">侧视顶行 4×：顶行亮带放大可见</div></div>
+<div class="cnote">位置：整列侧视顶行 y122–123（≥200 共 336 px，mean 205–209）＋斜视角／三维形态顶冠 2–6 行亮带。是什么：已证实为光照（R9 §6 纯灰顶重渲梯度不变）；银灰顶受光，非贴图白块。为什么是候选：侧视整条顶行是最长的连续亮线；若 MC 指的就是顶线，这是唯一尚未动过的顶线候选。修法／须 MC 批什么：若 MC 指的就是顶线，须他定目标值（调暗整顶）再动手；本轮未擅自改。圈 bbox：侧视 x[700,1000] y[118,128]（顶行一段）。</div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="100" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/2 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+// 审核页 quiz 脚本 v2（多选错因）——全部列车审核 g5 返工第 11 轮 返工页（按三处替换后内嵌）。
+// 按页替换三处（拼页脚本生成时做，与 v1 同法）：
+//   1) KEY 与 AJKEY：'rw-all-trains-g5-rework11-20261207'
+//   2) render() 里 `已审 ${done}/2`；jumpBtn 里 `n>100` 与 '请输入号码（本页 #17、#43）'
+//   3) copyText() 里 '全部列车审核 g5 返工第 11 轮（2026-12-09，共2卡）'
+// 其余与 v1 逐行相同，改动只在：state.reasons 数组、错因按钮 toggle、多选不跳题、确认按钮跳题、copyText 拼多个错因、旧格式自动归一。
+
+const KEY='rw-all-trains-g5-rework11-20261207';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+// 旧单选格式兼容：{t:'rework',reason:'…'} -> {t:'rework',reasons:['…']}
+let _norm=false;
+for(const k in state){const st=state[k]; if(st&&st.t==='rework'&&!st.reasons){st.reasons=st.reason?[st.reason]:[]; delete st.reason; _norm=true;}}
+if(_norm){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reasons:[],note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    const rs=(st&&st.t==='rework')?(st.reasons||[]):[];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&rs.includes('其他'));
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason&&rs.includes(b.dataset.reason)) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+rs.join('、')+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/2 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-all-trains-g5-rework11-20261207_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+    maybeAutoJump(card);
+  }else if(b.dataset.act==='confirm'){
+    // 多选确认：只有已选错因的返工卡才跳题（通过卡不走这支）
+    if(cur&&cur.t==='rework') maybeAutoJump(card);
+  }else if(b.dataset.reason){
+    // 多选：点一下选中、再点取消；选了即记返工，但不跳题，等「确认返工」再跳
+    const r=b.dataset.reason;
+    let rs=(cur&&cur.t==='rework')?[...(cur.reasons||[])]:[];
+    const i=rs.indexOf(r);
+    if(i>=0) rs.splice(i,1); else rs.push(r);
+    if(!rs.length) mark(card,null);
+    else mark(card,{t:'rework',reasons:rs,note:(cur&&cur.t==='rework')?cur.note||'':''});
+  } else return;
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&(st.reasons||[]).includes('其他')){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['全部列车审核 g5 返工第 11 轮（2026-12-09，共2卡）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>100){toast('请输入号码（本页 #17、#43）');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（本页仅 #17、#43）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
