@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全部列车审核 g3 返工第 2 轮 — 10 辆</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f5;color:#222;padding-bottom:120px}
+header{background:#1f2937;color:#fff;padding:14px 16px 12px} header h1{margin:0 0 6px;font-size:19px} header p{margin:4px 0;font-size:14px;line-height:1.5;color:#d1d5db}
+header .stat b{color:#fff} .hl{color:#fbbf24}
+.filters{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px} .filters button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.filters input[type=search]{flex:1;min-width:120px;padding:7px 10px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+.card{background:#fff;margin:10px;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.card.unpushed-card{border:2px solid #dc2626}
+.card.mark-pass{border:2px solid #16a34a} .card.mark-rework{border:2px solid #dc2626}
+.card.mark-pass.unpushed-card{border:2px solid #16a34a}
+.chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .num{font-weight:700;font-size:17px} .slug{font-size:15px;word-break:break-all}
+.orig{font-size:12px;color:#888;white-space:nowrap}
+.badge{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge.pushed{background:#dcfce7;color:#166534} .badge.unpushed{background:#fee2e2;color:#991b1b}
+.badge.pending{background:#fef3c7;color:#92400e}
+.cnote{font-size:13px;color:#444;margin:6px 0 8px;line-height:1.45;min-height:0} .cnote:empty{display:none}
+.cmeta{font-size:13px;color:#666;margin:6px 0;line-height:1.45}
+.pushline{font-size:14px;line-height:1.6;margin:6px 0} .pushline.un{color:#991b1b;font-weight:700}
+.warnline{font-size:13px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+.cimg img{width:100%;display:block;border-radius:8px;background:#eee} .noimg{padding:36px 0;text-align:center;color:#999;background:#f3f4f6;border-radius:8px}
+.cap{font-size:13px;color:#666;text-align:center;margin-top:4px}
+.cev{margin-top:8px} .cevlab{font-size:13px;color:#666;margin-bottom:4px} .cev img{width:100%;display:block;border-radius:8px;background:#eee}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtns button{flex:1 1 30%;min-width:96px;padding:11px 4px;font-size:15px;border-radius:9px;border:1px solid #d1d5db;background:#f9fafb}
+.cbtns button.pb{background:#dcfce7;border-color:#86efac;font-weight:700}
+.cbtns button.sel-pass{background:#16a34a;color:#fff;border-color:#16a34a}
+.cbtns button.sel-rework{background:#dc2626;color:#fff;border-color:#dc2626}
+.cother{display:none;margin-top:8px} .cother input{width:100%;padding:9px 10px;font-size:15px;border:1px solid #f59e0b;border-radius:8px}
+.card.show-other .cother{display:block}
+.cmark{font-size:14px;font-weight:700;margin-top:8px;min-height:0} .cmark:empty{display:none}
+.cmark.pass{color:#15803d} .cmark.rework{color:#b91c1c}
+.note{font-size:13px;color:#888;line-height:1.7}
+code{font-size:12px;word-break:break-all}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111827;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar .prog{font-size:14px;white-space:nowrap} #bar .prog b{color:#fbbf24}
+#jump{display:flex;gap:6px;align-items:center} #jump input{width:74px;padding:9px 8px;font-size:16px;border-radius:8px;border:1px solid #555;background:#fff;color:#111;text-align:center}
+#jump button, #copyBtn, #clearBtn{padding:10px 14px;font-size:15px;border-radius:9px;border:none}
+#jump button{background:#374151;color:#fff} #autoJumpBtn{background:#7c3aed;color:#fff} #autoJumpBtn.off{background:#374151;color:#d1d5db} #copyBtn{background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:120px} #clearBtn{background:transparent;color:#9ca3af;border:1px solid #4b5563!important}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:40;white-space:nowrap}
+.jump-flash{animation:fl 1.2s ease} @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.55)}}
+ul{margin:6px 0} li{font-size:14px;line-height:1.6} a{color:#93c5fd}
+.q{font-size:14px;font-weight:700;color:#1f2937;margin:6px 0 8px;line-height:1.5}
+.cevlab.old{color:#b91c1c;font-weight:700}
+.cbtns .confirm-btn{display:none}
+.card.mark-rework .cbtns .confirm-btn{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h1>全部列车审核 g3 返工第 2 轮 — 10 辆</h1>
+<p class="stat">全部列车审核 g3 返工第 2 轮 · 2026-12-11 · 本页 10 卡 · #7、#9、#12、#19、#53、#54、#57、#70、#74、#97（按 g3 原号）</p>
+<p>⚠️ 本轮返工：MC 2026-12-08 verdict（任务 7536053673343287304）：g3 返工第 1 轮 25 辆中 15 辆通过、10 辆返工。本轮 6 辆已修好并推上 models-pipeline（#12、#19、#53、#54、#70、#97），4 辆为诊断轮、未改模型（#7、#9、#57、#74），诊断结论与待定事项见各卡。</p>
+<p>请 MC 按过关标准审：对着实车照片一眼看过去像、没有一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。已推 6 辆的 5 图全部为已推 GLB display-order 新鲜渲染；诊断-only 4 辆用诊断图（live GLB 渲染／诊断对照图），修了什么／定位到什么见 cnote。</p>
+</header>
+<div class="filters" id="filters">
+<button data-f="all" class="on">全部 10</button>
+<button data-f="unreviewed">未审</button>
+<button data-f="reviewed">已审</button>
+<input type="search" id="q" placeholder="搜 slug，如 keihan-7000">
+</div>
+<main id="list">
+<section class="card unpushed-card" id="car-7" data-num="7" data-slug="jr-tokai-kiya95" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#7</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">jr-tokai-kiya95</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［JR東海キヤ95系「ドクター東海」］诊断-only，未改模型，未推送。MC verdict：整个司机室的贴图重新截取重新贴一下。R2 诊断轮逐边实测重核：R1 裁切框 (490,285,622,395) 已是图纸上最大干净矩形框（模板匹配 NCC 0.9964）；唯一可改处是顶部多取 2 px 黄带（亚可见且有暗线风险），按 MC“修的跟没修一样就是没修好”的标准属 token 改动，不推。live GLB 未变：car1 7887e4f8／car2 3ff50807，consist 未动。</div><div class="cmeta">待 MC 定：①2 辆子集（实车 3 辆，缺キサヤ94-101，无图）②风挡 2 枚 vs 实车 3 枚（图纸原样）③裙板平灰、无车钩造型（图纸原样）④上灯 3+3 vs 实车 2 标识灯（图纸原样）⑤后续出路三选一：A 接受现状／B 另寻图纸（3 风挡实车脸／带车钩的裙板图）／C 批几何改动（cap 底角按图纸曲线修圆，须另立案）。方向关卡 PASS。回退：无改动，无须回退。</div><div class="pushline un">⚠️ 诊断-only：模型未改、未推送（诊断结论见 cnote）</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。（诊断-only：模型未改，请审诊断结论与待定事项。）</div>
+<div class="cimg"><img loading="lazy" src="img/7_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/7_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/7_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/7_front.png" alt="正脸（−z 端，car2）"><div class="cap">正脸（−z 端，car2）</div></div><div class="cev"><img loading="lazy" src="img/7_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card unpushed-card" id="car-9" data-num="9" data-slug="jr-west-103-3500" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#9</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">jr-west-103-3500</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［103系3500番台 播但線色］诊断-only，未改模型，未推送。MC 第二次“胶耳未清”已定位——不是司机脸四角白楔（R1 已清干净，复核仍干净），而是三维形态图里沿整列侧底的一圈白色锯齿（3,373 px）。根因是审核渲染器 model.preview 的背面剔除误判（顶点平均法线 vs 几何法线），模型几何本身闭合、站内不会出现；关剔除重渲后齿 3,373→2 px（对照图在下）。live GLB 未变：car1 08cd9dad／car2 5eaeaa6f，consist 未动。</div><div class="cmeta">待 MC 定：①修渲染器立案否（cull 判据改用几何面法线、或 form3d 改 cull=False 重渲），修好后重渲本卡 form3d 图即可翻 ✅ ②“54C”号牌三选一：A 接受现状（图纸原样）／B 填黑无字／C 填黑加白字 ③car2 end1 右缘 3–4 px 纯白竖条（内侧端面，整列视图不可见）须另立案否。方向关卡 PASS。回退：无改动，无须回退。</div><div class="pushline un">⚠️ 诊断-only：模型未改、未推送（诊断结论见 cnote）</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。（诊断-only：模型未改，请审诊断结论与待定事项。）</div>
+<div class="cimg"><img loading="lazy" src="img/9_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/9_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/9_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/9_front.png" alt="正脸（−z 端，car2）"><div class="cap">正脸（−z 端，car2）</div></div><div class="cev"><img loading="lazy" src="img/9_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div><div class="cev"><img loading="lazy" src="img/9_3dform_nocull.png" alt="三维形态图（关剔除对照：白齿消失）"><div class="cap">三维形态图（关剔除对照：白齿消失）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-12" data-num="12" data-slug="jr-west-113" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#12</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">jr-west-113</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［113系5300番台］R2 已修好并推上。MC 判“胶耳未清”的根源是 R1 漏掉的三处：①车底带 under 贴图约 68% 透明（MASK 丢弃后整条车底透白底，form3d 白梳齿＋侧视白场）②内侧貫通端 end1 边缘白纸（两车各约 7,350 采样内纸像素）③司机脸左缘 col 0 底段 29 px 纯白；另两裙板各 4 列透明一并补 alpha。五张贴图手术式补丁，只换图像 bufferView，几何／UV／consist 零动。新 GLB：car1 5a7200c0／car2 599bb58e（models-pipeline facf90ac，父 f0240d8a）。</div><div class="cmeta">披露：①V 形白斜纹是 113系5300番台湘南色涂装特征（cream No.1），不是耳，未动；如 MC 指的正是这两道白线，须他定夺（涂装白线 vs 纸边）②侧／底接缝 1 px 发丝白线（几何，侧面与车底盒在 y=1.16 共边、顶点不共享），修法须动几何，超出本轮贴图范围、须另立案＋MC 定 ③车底设备与车体间空隙（R1 已披露，几何问题）仍在。方向关卡 NEEDS-REVIEW（无探针材质，盲区）＋人工复核通过。回退：重推 R1 live 件 car1 81b33a36／car2 9dd37f66。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/12_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/12_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/12_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/12_front.png" alt="正脸（−z 端，car2）"><div class="cap">正脸（−z 端，car2）</div></div><div class="cev"><img loading="lazy" src="img/12_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-19" data-num="19" data-slug="jr-west-227-500-kizashi" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#19</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">jr-west-227-500-kizashi</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［227系500番台「Kizashi」］R2 已修好并推上。R1 白纸边确实清净，本次残留不是白纸，而是 R1 填充本身留下的两条暗竖带——R1 取种自暗描边（亮度约 97–122），带比脸内暗 40–135 级；本轮取种改到描边内 6 px 重延展，带区已与脸内接续；另清三辆侧面底黄线（rows 349–357 各 2,430 px→0）与 car1 车顶米白块（34,648 px→0）。只换内嵌贴图，几何／UV／编组／consist 零动。新 GLB：car1 85531eba／car2 85b4eb40／car3 0cf78ad3（models-pipeline 9d710809，父 30a53da2）。</div><div class="cmeta">披露：①car2 几何 z 长 19.50 m（car1／car3 为 19.57 m），live 即有 ②car2／car3 车顶已排除同款米白块（列均值 137，>200 为 0 px；左端 >150 约 24,000 px 是车顶灰面肋线，不是纸）③方向关卡 NEEDS-REVIEW（无探针材质）＋三路人工复核通过。待 MC 定：本车是否通过。回退：重推 R1 live 件 car1 7025d0d4／car2 fd328b43／car3 e14ff508。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/19_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/19_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/19_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/19_front.png" alt="正脸（−z 端，car3）"><div class="cap">正脸（−z 端，car3）</div></div><div class="cev"><img loading="lazy" src="img/19_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-53" data-num="53" data-slug="keihan-7000" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#53</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">keihan-7000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［京阪7000系］R2 已修好并推上。残留的耳是 car1 司机脸风挡段左右耳带——R1 填充色取错（右侧过深约 20 级），已按逐行中值重填，左右缘与脸内一致，风挡四格均匀。只改 car1 front 贴图，几何／UV／consist 未动；car2／car3 未动。新 GLB：car1 ae15fe72（models-pipeline 08d8716a）。</div><div class="cmeta">披露：①首推 blob 损坏已修正（首推 1ee7632e 用 -f content=@file 存了 16 字节乱码；改走 --input JSON 重建，远端 md5 已核实无误；作废提交留历史中）②car3 外端无司机脸（两端均为貫通门贴图，列车 −z 外端显示貫通门；3 辆子集原建设计，未虚构）③顶角白三角是背景透过轮廓缺口（R1 已清零）。待 MC 定：car3 外端貫通门接受现状、还是另立案。方向关卡 NEEDS-REVIEW（car3 无探针信号，预期内）＋人工探针通过。回退：重推 R1 live 件 car1 cd5081e1。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/53_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/53_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/53_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/53_front.png" alt="正脸（−z 端，car3）"><div class="cap">正脸（−z 端，car3）</div></div><div class="cev"><img loading="lazy" src="img/53_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-54" data-num="54" data-slug="keihan-7200" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#54</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">keihan-7200</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［京阪7200系］R2 已修好并推上。耳是下角耳复合体（六端面全有）——司机脸两侧绿耳楔＋白纸三角、貫通端带行两角绿耳残留、貫通端裙板顶角绿耳尖＋底角白纸三角、司机裙顶白细线、貫通端左缘白线；全部只用图纸自身像素延展填白清除，无纯色填充、无拉伸、无生成。只换图像 bufferViews，几何逐字节相同。新 GLB：car1 00288af5／car2 5d832718／car3 cf4c30e0（models-pipeline 7776f1b5）。</div><div class="cmeta">披露：①3 辆子集（实车 7 辆编组），远端为貫通端而非第二司机端，按原建设计，未虚构 ②裙板三角归一化为面自身印刷白 (247,248,250)，不是填黑；中央暗条完整保留 ③R1 顶部修复全部保留 ④未动既存现象：minusZ 左上角车顶前缘白锯齿、form3d 侧底白锯齿（live 即有，非胶耳）。待 MC 定：①裙板三角体白口径是否接受（替代方案填黑未做）②minusZ 车顶前缘白锯齿修不修。方向关卡 NEEDS-REVIEW（与 live 相同）＋人工复核通过。回退：重推 R1 live 件 car1 60cc2e18／car2 8fdb3cd5／car3 6ae3b15c。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/54_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/54_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/54_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/54_front.png" alt="正脸（−z 端，car3）"><div class="cap">正脸（−z 端，car3）</div></div><div class="cev"><img loading="lazy" src="img/54_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card unpushed-card" id="car-57" data-num="57" data-slug="keihan-9000" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#57</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">keihan-9000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［京阪9000系］诊断-only，未改模型，未推送。R1 清掉的四角白三角经核实确实已清（六端面角部亮像素 0 个）；剩余唯一大块白色“耳状物”是侧底白锯齿——三组隔离实验证实它来自侧面贴图底行，但根因是审核页软件渲染器（model.preview）的像素渗漏（0.1 m × 0.7 m 底带细长三角形在掠射角下 float32 重心坐标漏出亚像素），不是模型缺陷；GPU（live 站）用精确边方程不会漏。live GLB 未变：car1 591b4954／car2 eb3ce9e8／car3 84aa0d23，consist 未动。</div><div class="cmeta">待 MC 定：①锯齿是否即他看到的“耳”——请他确认在哪张图／哪个视角看到的（若是三维形态／斜视角的侧底白齿，则为渲染器渗漏，模型不动、修渲染器；若是正脸上的某块，请指明位置）②live 站核实（有浏览器权限的会话在 live 站 GPU 查看三维视图，预期无齿）③渲染器修复是否立案（改 float64 或剔除近退化细长片）④裙板侧翼灰条修不修（另派）。方向关卡 NEEDS-REVIEW（与 R1 相同，非 FAIL）。回退：无改动，无须回退。</div><div class="pushline un">⚠️ 诊断-only：模型未改、未推送（诊断结论见 cnote）</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。（诊断-only：模型未改，请审诊断结论与待定事项。）</div>
+<div class="cimg"><img loading="lazy" src="img/57_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/57_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/57_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/57_front.png" alt="正脸（−z 端，car3）"><div class="cap">正脸（−z 端，car3）</div></div><div class="cev"><img loading="lazy" src="img/57_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-70" data-num="70" data-slug="keio-8000" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#70</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">keio-8000</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［京王8000系］R2 已修好并推上。几何按 R1 验证方案重建（DOME 0.525→0.834，肩线 2.556→3.531 m、圆弧 1.499→0.524 m，卤蛋形已去、车已做方）；司机室贴图从图纸原图整张重裁并清掉顶角白纸（front 白像素 2188→562）；check 0/0/0、bbox／三角数与 live 一致。只推 car1.glb，consist／index 未动。新 GLB：car1 6e17c99b（models-pipeline f0240d8a，父 96796e95）。</div><div class="cmeta">披露：①R1 记录的 live md5 有误（实测 7756f04931544f47…，R1 称 7756f0493154dab…，疑转录笔误；blob sha 一致，内容未变）②貫通端面 frontf 仍有白纸 13,639 px（batch50 原建即有，本轮范围外，未动；渲染中未见白线）③司机脸裙段 496 px 振铃亮点（live 即有，渲染不可见）④单辆车子集（实车 8／10 辆编成）。待 MC 定：①frontf 白纸清不清（另派一轮）②裙段振铃亮点清不清。方向关卡 NEEDS-REVIEW（与 live 基线相同，盲区）＋书面三路人工复核通过。回退：重推 R1 live 件 car1 7756f049。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/70_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/70_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/70_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/70_front.png" alt="正脸（−z 端，car1）"><div class="cap">正脸（−z 端，car1）</div></div><div class="cev"><img loading="lazy" src="img/70_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card unpushed-card" id="car-74" data-num="74" data-slug="keisei-3400" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#74</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">keisei-3400</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［京成3400形3408編成］诊断-only，未改模型，未推送。整列首尾不是都是驾驶室——独立实测与 R1 结论完全一致：只有 −z 端（3408 端）是驾驶室，+z 端（3406 外端）是貫通門；错不在文件序、不在 flip、不在贴图——3406（T 车）两端本来就没有司机端，实车里它的外端连着 3405。consist 文件序 [car1,car2,car3]＝[末车，中間，首车]合规，无 flip。live GLB 未变：car1 62c11cda／car2 160919b6／car3 15d6482d，consist 未动。</div><div class="cmeta">待 MC 定二选一：方案 A（满足 verdict 的唯一出路）：加一辆 3401（M2c）镜像先头车，编成改为 4 辆 [3401][3406][3407][3408]（实车 1、6、7、8 号车子集），两头均为驾驶室；新建模任务（3401 用 3408 净片镜像建，须重做车号 3408→3401、行先板改成田空港方向、新 consist、index 893→894，须另派＋实车照片核实）。方案 B（接受现状）：保留 3 辆，披露 3406 外端为编成中部貫通門（实车如此），作为截断子集继续展示；“两头驾驶室”标准在此子集上不适用。方向关卡 NEEDS-REVIEW（与 R1 逐字一致，非 FAIL）。回退：无改动，无须回退。</div><div class="pushline un">⚠️ 诊断-only：模型未改、未推送（诊断结论见 cnote）</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。（诊断-only：模型未改，请审诊断结论与待定事项。）</div>
+<div class="cimg"><img loading="lazy" src="img/74_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/74_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/74_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/74_front.png" alt="正脸（−z 端，car3）"><div class="cap">正脸（−z 端，car3）</div></div><div class="cev"><img loading="lazy" src="img/74_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+<section class="card" id="car-97" data-num="97" data-slug="kintetsu-3200" data-orig="全部列车审核 g3 返工第 2 轮" data-v="rw-all-trains-g3-rework2-20261207" data-status="pending">
+  <div class="chead"><span class="num">#97</span> <span class="orig">全部列车审核 g3 返工第 1 轮</span> <span class="slug">kintetsu-3200</span>
+  <span class="badge pending">⏳ 待审</span></div>
+  <div class="cnote">［近鉄3200系］R2 已修好并推上。司机脸两条竖直白条（主因，R1 只探贴边纸漏了内部竖条）＋貫通端面顶角白纸三角（R1 只修底角未碰顶角）＋貫通端面左侧竖直折线条（本轮新发现），全部用本行邻接红中位填色清掉；手术式 GLB 补丁（只换含改贴图的 image bufferView，其余 37 个字节相同；几何／UV／consist 零动）。整列侧视 live vs 终版 0 px 不同。新 GLB：car1 4c8be8d2／car2 050dc9d9／car3 c7c183eb／car4 3a849409／car5 f6726ba6／car6 993e0ba4（models-pipeline e62d94a8）。</div><div class="cmeta">披露：①两端司机脸同为车号 3104（live 即有）②司机脸银带比侧面银带亮约 30 级（扫描曝光差）③端面顶角白缺口为端盖圆角几何露背景，未填 ④车顶残留纸约 105 px 亚像素，留作现状 ⑤car1 貫通端底缘残留 12 px，已接受、不再追。方向关卡 NEEDS-REVIEW（盲区）＋书面三路复核。回退：重推 R1 live 件 car1 51c0b1f0／car2 cfca4c7d／car3 0f066a0c／car4 6e4bb95b／car5 6667dbee／car6 abc89be5。</div>
+<div class="q">请 MC 审：对着实车照片一眼看过去像、无一眼能看出的毛病即通过；有问题点返工原因并在备注里写清位置。</div>
+<div class="cimg"><img loading="lazy" src="img/97_side.png" alt="整列侧视"><div class="cap">整列侧视</div></div><div class="cev"><img loading="lazy" src="img/97_oblique.png" alt="斜视角"><div class="cap">斜视角</div></div><div class="cev"><img loading="lazy" src="img/97_3dform.png" alt="三维形态图"><div class="cap">三维形态图</div></div><div class="cev"><img loading="lazy" src="img/97_front.png" alt="正脸（−z 端，car6）"><div class="cap">正脸（−z 端，car6）</div></div><div class="cev"><img loading="lazy" src="img/97_rear.png" alt="正脸（＋z 端，car1）"><div class="cap">正脸（＋z 端，car1）</div></div>
+<div class="cbtns">
+    <button type="button" class="pb" data-act="pass">✅ 通过</button><button type="button" class="cb confirm-btn" data-act="confirm">✔ 确认返工（跳下一题）</button>
+    <button type="button" class="rb" data-reason="胶耳未清">胶耳未清</button><button type="button" class="rb" data-reason="贴图颠倒">贴图颠倒</button><button type="button" class="rb" data-reason="端面方向反了">端面方向反了</button><button type="button" class="rb" data-reason="转向架问题">转向架问题</button><button type="button" class="rb" data-reason="编组错误">编组错误</button><button type="button" class="rb" data-reason="头型">头型</button><button type="button" class="rb" data-reason="其他">其他</button>
+  </div>
+  <div class="cother"><input type="text" placeholder="其他原因备注（点“其他”后填这里）"></div>
+  <div class="cmark"></div>
+</section>
+</main>
+<div id="bar">
+  <div id="jump"><span>#</span><input id="jumpN" type="number" min="1" max="97" inputmode="numeric" placeholder="号码"><button id="jumpBtn">跳转</button></div>
+  <div class="prog" id="prog">已审 0/10 · 通过 0 · 返工 0</div>
+  <button id="autoJumpBtn">⏭ 自动跳下一题：开</button>
+  <button id="copyBtn">📋 复制结果</button>
+  <button id="clearBtn">清空</button>
+</div>
+<div id="toast"></div>
+<script>
+// 审核页 quiz 脚本 v2（多选错因）——全部列车审核 g3 返工第 2 轮 返工页（按三处替换后内嵌）。
+// 按页替换三处（拼页脚本生成时做，与 v1 同法）：
+//   1) KEY 与 AJKEY：'rw-all-trains-g3-rework2-20261207'
+//   2) render() 里 `已审 ${done}/10`；jumpBtn 里 `n>97` 与 '请输入号码（本页 #7、#9、#12、#19、#53、#54、#57、#70、#74、#97）'
+//   3) copyText() 里 '全部列车审核 g3 返工第 2 轮（2026-12-11，共10卡）'
+// 其余与 v1 逐行相同，改动只在：state.reasons 数组、错因按钮 toggle、多选不跳题、确认按钮跳题、copyText 拼多个错因、旧格式自动归一。
+
+const KEY='rw-all-trains-g3-rework2-20261207';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+// 旧单选格式兼容：{t:'rework',reason:'…'} -> {t:'rework',reasons:['…']}
+let _norm=false;
+for(const k in state){const st=state[k]; if(st&&st.t==='rework'&&!st.reasons){st.reasons=st.reason?[st.reason]:[]; delete st.reason; _norm=true;}}
+if(_norm){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function mark(card,st){ // st: null | {t:'pass'} | {t:'rework',reasons:[],note}
+  const slug=card.dataset.slug;
+  if(!st) delete state[slug]; else state[slug]=st;
+  save();
+}
+function render(){
+  let done=0,pass=0,rw=0;
+  cards.forEach(c=>{
+    const st=state[c.dataset.slug];
+    const rs=(st&&st.t==='rework')?(st.reasons||[]):[];
+    c.classList.toggle('mark-pass',!!st&&st.t==='pass');
+    c.classList.toggle('mark-rework',!!st&&st.t==='rework');
+    c.classList.toggle('show-other',!!st&&st.t==='rework'&&rs.includes('其他'));
+    c.querySelectorAll('.cbtns button').forEach(b=>{
+      b.classList.remove('sel-pass','sel-rework');
+      if(st&&st.t==='pass'&&b.dataset.act==='pass') b.classList.add('sel-pass');
+      if(st&&st.t==='rework'&&b.dataset.reason&&rs.includes(b.dataset.reason)) b.classList.add('sel-rework');
+    });
+    const mk=c.querySelector('.cmark');
+    if(st&&st.t==='pass'){mk.textContent='✅ 通过';mk.className='cmark pass';pass++;done++}
+    else if(st&&st.t==='rework'){mk.textContent='🔧 返工：'+rs.join('、')+(st.note?'（'+st.note+'）':'');mk.className='cmark rework';rw++;done++}
+    else {mk.textContent='';mk.className='cmark'}
+    const inp=c.querySelector('.cother input');
+    if(st&&st.t==='rework'&&rs.includes('其他')) inp.value=st.note||'';
+  });
+  document.getElementById('prog').textContent=`已审 ${done}/10 · 通过 ${pass} · 返工 ${rw}`;
+}
+// ---- 自动跳下一题（多邻国式，默认开；开关存在本机）----
+const AJKEY='rw-all-trains-g3-rework2-20261207_autojump';
+let autoJump=true; try{const v=localStorage.getItem(AJKEY); if(v!==null) autoJump=(v==='1')}catch(e){}
+function setAutoJump(on){autoJump=on; try{localStorage.setItem(AJKEY,on?'1':'0')}catch(e){}
+  const b=document.getElementById('autoJumpBtn');
+  b.textContent=on?'⏭ 自动跳下一题：开':'⏭ 自动跳下一题：关'; b.classList.toggle('off',!on);}
+function nextUnreviewed(afterNum){
+  let wrap=null;
+  for(const c of cards){
+    const n=+c.dataset.num;
+    if(!state[c.dataset.slug]){
+      if(n>afterNum) return c;
+      if(!wrap) wrap=c;
+    }
+  }
+  return wrap; // null = 已全部审完
+}
+function jumpToCard(el){
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+}
+function maybeAutoJump(card){
+  if(!autoJump) return;
+  const next=nextUnreviewed(+card.dataset.num);
+  if(next) setTimeout(()=>jumpToCard(next),350);
+  else { toast('🎉 已全部审完！'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+document.getElementById('autoJumpBtn').addEventListener('click',()=>setAutoJump(!autoJump));
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const card=e.target.closest('.card'); if(!card) return;
+  const slug=card.dataset.slug, cur=state[slug];
+  if(b.dataset.act==='pass'){
+    mark(card,(cur&&cur.t==='pass')?null:{t:'pass'});
+    maybeAutoJump(card);
+  }else if(b.dataset.act==='confirm'){
+    // 多选确认：只有已选错因的返工卡才跳题（通过卡不走这支）
+    if(cur&&cur.t==='rework') maybeAutoJump(card);
+  }else if(b.dataset.reason){
+    // 多选：点一下选中、再点取消；选了即记返工，但不跳题，等「确认返工」再跳
+    const r=b.dataset.reason;
+    let rs=(cur&&cur.t==='rework')?[...(cur.reasons||[])]:[];
+    const i=rs.indexOf(r);
+    if(i>=0) rs.splice(i,1); else rs.push(r);
+    if(!rs.length) mark(card,null);
+    else mark(card,{t:'rework',reasons:rs,note:(cur&&cur.t==='rework')?cur.note||'':''});
+  } else return;
+});
+document.getElementById('list').addEventListener('input',e=>{
+  const inp=e.target.closest('.cother input'); if(!inp) return;
+  const card=inp.closest('.card'), st=state[card.dataset.slug];
+  if(st&&st.t==='rework'&&(st.reasons||[]).includes('其他')){st.note=inp.value;save()}
+});
+function ranges(nums){ // [2,4,5,19,21] -> "#2、#4-#5、#19、#21"
+  if(!nums.length) return '无';
+  nums=[...nums].sort((a,b)=>a-b); const out=[]; let s=nums[0],p=nums[0];
+  for(let i=1;i<=nums.length;i++){ if(nums[i]===p+1){p=nums[i];continue} out.push(s===p?('#'+s):('#'+s+'-#'+p)); s=nums[i]; p=nums[i]; }
+  return out.join('、');
+}
+function copyText(){
+  const pass=[], rw=[], un=[];
+  cards.forEach(c=>{
+    const n=+c.dataset.num, st=state[c.dataset.slug];
+    if(!st) un.push(n);
+    else if(st.t==='pass') pass.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug);
+    else rw.push('#'+n+'（'+c.dataset.orig+'）'+c.dataset.slug+'（'+(st.reasons||[]).join('、')+(st.note?'：'+st.note:'')+'）');
+  });
+  const lines=['全部列车审核 g3 返工第 2 轮（2026-12-11，共10卡）',
+    '通过（'+pass.length+'辆）：'+(pass.length?pass.join('、'):'无'),
+    '返工（'+rw.length+'辆）：'+(rw.length?'':'无')];
+  rw.forEach(r=>lines.push(r));
+  lines.push('未审（'+un.length+'辆）：'+ranges(un));
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=copyText();
+  try{await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴')}catch(e){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('已复制，去微信粘贴')}catch(e2){toast('复制失败，请长按全选复制')} ta.remove();
+  }
+});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.getElementById('jumpBtn').addEventListener('click',()=>{
+  const n=+document.getElementById('jumpN').value;
+  if(!n||n<1||n>97){toast('请输入号码（本页 #7、#9、#12、#19、#53、#54、#57、#70、#74、#97）');return}
+  const el=document.getElementById('car-'+n);
+  if(!el){toast('该号码不在本页（本页仅 #7、#9、#12、#19、#53、#54、#57、#70、#74、#97）');return}
+  showAll();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+});
+document.getElementById('jumpN').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('jumpBtn').click()});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!Object.keys(state).length){toast('还没有任何标记');return}
+  if(confirm('清空全部 '+Object.keys(state).length+' 条标记？')){state={};save();toast('已清空')}
+});
+let curF='all';
+function showAll(){curF='all';document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));applyFilter()}
+function applyFilter(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    let ok=true;
+    if(curF==='unreviewed') ok=!state[c.dataset.slug];
+    else if(curF==='reviewed') ok=!!state[c.dataset.slug];
+    if(ok&&q) ok=c.dataset.slug.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  curF=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+});
+document.getElementById('q').addEventListener('input',applyFilter);
+setAutoJump(autoJump);
+render();
+</script>
+</body>
+</html>
